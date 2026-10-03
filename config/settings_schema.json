@@ -25,6 +25,12 @@
       { "type": "color", "id": "color_teal", "label": "Teal — primary, headlines, header & footer", "default": "#1F4D45" },
       { "type": "color", "id": "color_apricot", "label": "Apricot — accents & badges", "default": "#FFB84D" },
       { "type": "color", "id": "color_coral", "label": "Coral — primary calls to action only", "default": "#FF6B4A" },
+      {
+        "type": "select", "id": "coral_text", "label": "Text on coral buttons",
+        "options": [{ "value": "ink", "label": "Ink (meets WCAG AA contrast)" }, { "value": "cream", "label": "Cream (Canva look, low contrast)" }],
+        "default": "ink",
+        "info": "Cream text on the default coral is 2.7:1 — below the 4.5:1 accessibility minimum. Ink is 5.2:1."
+      },
       { "type": "color", "id": "color_mint", "label": "Mint — soft cards & tints", "default": "#CFEBE2" },
       { "type": "color", "id": "color_ink", "label": "Ink — body text", "default": "#1E2A28" },
       { "type": "header", "content": "Details" },

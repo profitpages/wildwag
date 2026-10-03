@@ -17,7 +17,7 @@
         {%- if s.show_shipping_bar -%}{%- render 'free-shipping-bar' -%}{%- endif -%}
         <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" novalidate>
           <ul class="cart-lines" role="list">
-            {%- for item in cart.items -%}{%- render 'cart-line', item: item, index: forloop.index, size: 'lg' -%}{%- endfor -%}
+            {%- for item in cart.items -%}{%- render 'cart-line', item: item, index: forloop.index, size: 'lg', id_prefix: 'Page' -%}{%- endfor -%}
           </ul>
           <noscript><button class="button button--ghost" type="submit" name="update">{{ 'cart.update' | t }}</button></noscript>
         </form>
@@ -39,7 +39,7 @@
         {%- if settings.cart_reassurance != blank -%}<p class="cart-drawer__reassure">{{ settings.cart_reassurance | escape }}</p>{%- endif -%}
         {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
           <ul class="cart-page__pay" role="list" aria-label="{{ 'sections.footer.payment' | t }}">
-            {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'pay-icon' }}</li>{%- endfor -%}
+            {%- for type in shop.enabled_payment_types -%}<li><img class="pay-icon" src="{{ type | payment_type_img_url }}" width="38" height="24" alt="{{ type | replace: '_', ' ' | capitalize }}" loading="lazy"></li>{%- endfor -%}
           </ul>
         {%- endif -%}
       </aside>

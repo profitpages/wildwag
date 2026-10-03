@@ -1,12 +1,12 @@
 {%- comment -%} Newsletter (Canva 13_Newsletter): teal panel, Shopify customer form (tags subscribers "newsletter"), art slot. {%- endcomment -%}
 {{ 'section-panels.css' | asset_url | stylesheet_tag }}
 {%- assign s = section.settings -%}
-<section class="section section--panel" aria-labelledby="Newsletter-{{ section.id }}">
+<section class="section section--panel" aria-labelledby="NewsletterTitle-{{ section.id }}">
   <div class="page-width">
     <div class="panel split split--newsletter tone-{{ s.tone }}" data-reveal>
       <div class="split__copy">
         {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
-        <h2 class="h2" id="Newsletter-{{ section.id }}">{{ s.heading | escape }}</h2>
+        <h2 class="h2" id="NewsletterTitle-{{ section.id }}">{{ s.heading | escape }}</h2>
         {%- if s.text != blank -%}<div class="lead rte">{{ s.text }}</div>{%- endif -%}
         {%- render 'newsletter-form', form_id: section.id, button_label: s.button_label, success: s.success, show_label: true -%}
         {%- if s.fine_print != blank -%}<div class="split__fine rte">{{ s.fine_print }}</div>{%- endif -%}

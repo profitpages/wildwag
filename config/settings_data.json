@@ -11,7 +11,8 @@
       "color_ink": "#1E2A28",
       "font_source": "bundled",
       "cart_type": "drawer",
-      "free_shipping_threshold": 49
+      "free_shipping_threshold": 49,
+      "coral_text": "ink"
     }
   }
 }

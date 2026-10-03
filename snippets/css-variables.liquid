@@ -48,6 +48,7 @@
     --color-teal: {{ settings.color_teal }};
     --color-apricot: {{ settings.color_apricot }};
     --color-coral: {{ settings.color_coral }};
+    --on-coral: {% if settings.coral_text == 'cream' %}{{ settings.color_cream }}{% else %}{{ settings.color_ink }}{% endif %};
     --color-mint: {{ settings.color_mint }};
     --color-ink: {{ settings.color_ink }};
     --color-stars: {{ settings.color_stars }};

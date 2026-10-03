@@ -40,7 +40,7 @@
           {%- for media in product.media -%}
             <li>
               <button class="gallery__thumb{% if media.id == featured.id %} is-active{% endif %}" type="button" data-thumb="{{ forloop.index0 }}" aria-label="{{ 'products.gallery.show' | t: index: forloop.index, count: media_count }}"{% if media.id == featured.id %} aria-current="true"{% endif %}>
-                {{ media.preview_image | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '72px', alt: '', loading: 'lazy' }}
+                {%- if forloop.index <= 5 -%}{{ media.preview_image | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '72px', alt: '', loading: 'eager' }}{%- else -%}{{ media.preview_image | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '72px', alt: '', loading: 'lazy' }}{%- endif -%}
                 {%- case media.media_type -%}
                   {%- when 'video', 'external_video' -%}<span class="gallery__thumb-icon">{% render 'icon', name: 'play', size: 14 %}</span>
                   {%- when 'model' -%}<span class="gallery__thumb-icon">{% render 'icon', name: 'rotate-3d', size: 14 %}</span>

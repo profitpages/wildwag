@@ -106,7 +106,7 @@ body { --heading: var(--color-teal); --muted: color-mix(in srgb, var(--color-ink
 
 /* ---------- Buttons ---------- */
 .button {
-  --btn-bg: var(--color-coral); --btn-fg: var(--color-cream); --btn-border: transparent;
+  --btn-bg: var(--color-coral); --btn-fg: var(--on-coral); --btn-border: transparent;
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 0 24px; border: 1.5px solid var(--btn-border); border-radius: var(--radius-button);
   background: var(--btn-bg); color: var(--btn-fg); font-family: var(--font-body); font-size: calc(1rem * var(--body-scale)); font-weight: 700; line-height: 1.1;
@@ -174,7 +174,7 @@ input:focus-visible + .pill { outline: 3px solid var(--color-apricot); outline-o
 
 /* ---------- Badges, chips, price, rating ---------- */
 .badge { display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 999px; background: var(--color-apricot); color: var(--color-teal); font-size: calc(.6875rem * var(--body-scale)); font-weight: 700; line-height: 1; letter-spacing: .01em; }
-.badge--sale { background: var(--color-coral); color: var(--color-cream); }
+.badge--sale { background: var(--color-coral); color: var(--on-coral); }
 .badge--low { background: var(--color-apricot); color: var(--color-ink); }
 .badge--sold-out { background: var(--color-ink); color: var(--color-cream); }
 .badge--new { background: var(--color-mint); color: var(--color-teal); }

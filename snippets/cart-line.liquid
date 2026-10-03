@@ -1,4 +1,5 @@
-{%- comment -%} One cart line (drawer + cart page). Usage: {% render 'cart-line', item: item, index: forloop.index, size: 'lg' %} {%- endcomment -%}
+{%- comment -%} One cart line (drawer + cart page). Usage: {% render 'cart-line', item: item, index: forloop.index, size: 'lg', id_prefix: 'Page' %}
+  id_prefix keeps ids unique when the drawer and the cart page are both on the page. {%- endcomment -%}
 <li class="cart-line{% if size == 'lg' %} cart-line--lg{% endif %}" data-line="{{ index }}">
   <a class="cart-line__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
     {%- if item.image -%}
@@ -21,7 +22,7 @@
       <p class="cart-line__discount">{% render 'icon', name: 'tag', size: 14 %}{{ d.discount_application.title }} (−{{ d.amount | money }})</p>
     {%- endfor -%}
     <div class="cart-line__controls">
-      {%- assign qty_id = 'CartQty-' | append: index -%}
+      {%- assign qty_id = id_prefix | default: 'Drawer' | append: 'Qty-' | append: index -%}
       {%- render 'quantity-stepper', id: qty_id, name: 'updates[]', value: item.quantity, min: 0, line: index, label: item.product.title, small: true -%}
       <button class="cart-line__remove" type="button" data-cart-remove="{{ index }}" aria-label="{{ 'cart.remove_title' | t: title: item.title | escape }}">{{ 'cart.remove' | t }}</button>
     </div>

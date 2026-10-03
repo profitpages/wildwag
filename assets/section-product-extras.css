@@ -32,7 +32,7 @@
 .compare__us { position: relative; }
 .compare__yes { color: var(--color-teal); font-weight: 700; }
 .compare__yes .icon { vertical-align: -3px; margin-right: 6px; }
-.compare__no { color: #7d7f78; }
+.compare__no { color: #5c5f58; }
 @media (max-width: 749px) { .compare { margin-inline: calc(var(--gutter) * -1); padding: 14px; border-radius: 0; } }
 
 /* Reviews */

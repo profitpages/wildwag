@@ -25,7 +25,7 @@ const sectionIds = () => {
 
 const renderSections = (sections = {}) => {
   const active = document.activeElement;
-  const focusId = active?.id || (active?.closest('[data-line]') && `CartQty-${active.closest('[data-line]').dataset.line}`);
+  const focusId = active?.id || active?.closest('[data-line]')?.querySelector('.qty__input')?.id;
 
   const oldPct = {};
   document.querySelectorAll('.ship-bar__fill').forEach((f, i) => { oldPct[i] = f.style.getPropertyValue('--pct'); });

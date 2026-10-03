@@ -1,7 +1,8 @@
 {%- comment -%}
   Product card — cream card, mint media stage, hover image swap, badges, vendor, metafield rating,
   price with compare-at + Save %, and a coral 48px quick-add.
-  Usage: {% render 'product-card', card_product: product, index: forloop.index, sizes: '...', heading_tag: 'h3', lazy: true %}
+  Usage: {% render 'product-card', card_product: product, index: forloop.index, sizes: '...', heading_tag: 'h3', eager: false %}
+  eager: true for the first row on collection/search pages (often the largest image on screen).
   `card_product` (not `product`) so the global product on product pages never leaks in.
   Without a product (onboarding) it renders a placeholder card with `placeholder_title`.
 {%- endcomment -%}
@@ -24,7 +25,11 @@
   <article class="card lift card--{{ ratio }}{% if second_image != blank %} card--swap{% endif %}" data-reveal>
     <div class="card__media media">
       {%- if first_image -%}
-        {{ first_image | image_url: width: 900 | image_tag: widths: '240, 360, 480, 640, 900', sizes: card_sizes, alt: first_image.alt, loading: 'lazy', class: 'card__img' }}
+        {%- if eager -%}
+          {{ first_image | image_url: width: 900 | image_tag: widths: '240, 360, 480, 640, 900', sizes: card_sizes, alt: first_image.alt, loading: 'eager', class: 'card__img' }}
+        {%- else -%}
+          {{ first_image | image_url: width: 900 | image_tag: widths: '240, 360, 480, 640, 900', sizes: card_sizes, alt: first_image.alt, loading: 'lazy', class: 'card__img' }}
+        {%- endif -%}
         {%- if second_image != blank -%}
           {{ second_image | image_url: width: 900 | image_tag: widths: '240, 360, 480, 640, 900', sizes: card_sizes, alt: '', loading: 'lazy', class: 'card__img card__img--alt' }}
         {%- endif -%}
