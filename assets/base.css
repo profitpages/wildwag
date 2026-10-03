@@ -47,7 +47,7 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 h1, h2, h3, h4, h5 { margin: 0; font-family: var(--font-heading); font-weight: 600; color: var(--heading, var(--color-teal)); letter-spacing: -.04em; line-height: 1.12; font-optical-sizing: auto; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
-ul[role='list'], ol[role='list'] { list-style: none; margin: 0; padding: 0; }
+:where(ul[role='list'], ol[role='list']) { list-style: none; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--color-apricot); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--color-apricot); color: var(--color-teal); }

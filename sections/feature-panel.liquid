@@ -1,0 +1,114 @@
+{%- comment -%}
+  Feature panel (Canva P05 "Why dogs love it"): teal panel with kicker, title, icon benefits, a product image and an
+  optional facts card (e.g. nutrition). Facts come from blocks, or from a product's custom.nutrition metafield
+  (multi-line text, one "Label: value" per line) when the section sits on a product page.
+{%- endcomment -%}
+{{ 'section-product-extras.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign benefits = section.blocks | where: 'type', 'benefit'
+  assign facts = section.blocks | where: 'type', 'fact'
+  assign mf_facts = blank
+  if product and s.use_metafield
+    assign mf_facts = product.metafields.custom.nutrition.value
+  endif
+  assign img = s.image
+  if img == blank and product and s.use_product_image
+    assign img = product.featured_media.preview_image
+  endif
+-%}
+<section class="section" aria-labelledby="Feature-{{ section.id }}">
+  <div class="page-width">
+    <div class="panel feature tone-{{ s.tone }}" data-reveal>
+      <div class="feature__copy">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="h2" id="Feature-{{ section.id }}">{{ s.heading | escape | newline_to_br }}</h2>
+        {%- if benefits.size > 0 -%}
+          <ul class="feature__benefits" role="list">
+            {%- for block in benefits -%}
+              <li class="feature__benefit" {{ block.shopify_attributes }}>
+                <span class="feature__icon" aria-hidden="true">{% render 'icon', name: block.settings.icon, size: 22 %}</span>
+                <span><strong>{{ block.settings.title | escape }}</strong>{%- if block.settings.text != blank -%}<span class="feature__text">{{ block.settings.text | escape }}</span>{%- endif -%}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      <div class="feature__side">
+        <div class="feature__media media{% if s.float %} anim-float{% endif %}">
+          {%- render 'media', image: img, sizes: '(min-width: 990px) 360px, 70vw', placeholder: 'product', label: 'Feature image' -%}
+        </div>
+        {%- if facts.size > 0 or mf_facts != blank -%}
+          <div class="feature__facts">
+            {%- if s.facts_title != blank -%}<h3 class="feature__facts-title">{{ s.facts_title | escape }}</h3>{%- endif -%}
+            <dl class="feature__table">
+              {%- if mf_facts != blank -%}
+                {%- assign lines = mf_facts | newline_to_br | split: '<br />' -%}
+                {%- for line in lines -%}
+                  {%- assign pair = line | split: ':' -%}
+                  {%- if pair.size > 1 -%}
+                    {%- assign val = line | remove_first: pair[0] | remove_first: ':' | strip -%}
+                    <div><dt>{{ pair[0] | strip | escape }}</dt><dd>{{ val | escape }}</dd></div>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- for block in facts -%}
+                  <div {{ block.shopify_attributes }}><dt>{{ block.settings.label | escape }}</dt><dd>{{ block.settings.value | escape }}</dd></div>
+                {%- endfor -%}
+              {%- endif -%}
+            </dl>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature panel",
+  "tag": "div",
+  "class": "section-feature-panel",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why dogs love it" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Small bites.\nBig tail wags." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "use_product_image", "label": "On product pages, use the product image when empty", "default": true },
+    { "type": "checkbox", "id": "float", "label": "Gentle float animation", "default": true },
+    { "type": "text", "id": "facts_title", "label": "Facts card title", "default": "Nutrition facts" },
+    { "type": "checkbox", "id": "use_metafield", "label": "Use the product's custom.nutrition metafield when present", "default": true, "info": "Multi-line text, one “Label: value” per line." },
+    {
+      "type": "select", "id": "tone", "label": "Panel colour",
+      "options": [{ "value": "teal", "label": "Teal" }, { "value": "mint", "label": "Mint" }, { "value": "oat", "label": "Oat" }],
+      "default": "teal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit", "name": "Benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "fish", "label": "Fish" }, { "value": "wheat-off", "label": "Grain-free" }, { "value": "target", "label": "Target" }, { "value": "leaf", "label": "Leaf" }, { "value": "heart", "label": "Heart" }, { "value": "shield-check", "label": "Shield" }, { "value": "sprout", "label": "Sprout" }, { "value": "bone", "label": "Bone" }, { "value": "paw", "label": "Paw" }], "default": "fish" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Protein-rich salmon" },
+        { "type": "text", "id": "text", "label": "Text", "default": "For plenty of get-up-and-go." }
+      ]
+    },
+    {
+      "type": "fact", "name": "Fact row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Crude protein" },
+        { "type": "text", "id": "value", "label": "Value", "default": "24%" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature panel",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "fish", "title": "Protein-rich salmon", "text": "For plenty of get-up-and-go." } },
+        { "type": "benefit", "settings": { "icon": "wheat-off", "title": "Grain-free goodness", "text": "Simple, purposeful ingredients." } },
+        { "type": "benefit", "settings": { "icon": "target", "title": "Training-sized", "text": "Reward fast. Keep play moving." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

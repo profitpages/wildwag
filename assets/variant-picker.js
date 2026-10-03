@@ -19,6 +19,8 @@ export const priceHTML = (v, opts = {}) => {
   return html;
 };
 
+W.priceHTML = priceHTML;
+
 class VariantPicker extends HTMLElement {
   connectedCallback() {
     try { this.variants = JSON.parse(this.querySelector('[data-variants]').textContent); } catch { this.variants = []; }

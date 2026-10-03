@@ -1,0 +1,62 @@
+{%- comment -%}
+  Product reviews (Canva P07 "Tail-wagging proof"): score card from the standard reviews metafields + your review app's
+  block (Judge.me, Okendo, Loox, Yotpo, Shopify Product Reviews…). No reviews are invented: without an app or data the
+  section shows nothing to shoppers and a setup hint in the theme editor.
+{%- endcomment -%}
+{{ 'section-product-extras.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign rating = product.metafields.reviews.rating.value
+  assign count = product.metafields.reviews.rating_count.value
+  assign apps = section.blocks | where: 'type', '@app'
+-%}
+{%- if rating != blank or apps.size > 0 or request.design_mode -%}
+  <section class="section tone-{{ s.tone }}" id="{{ s.anchor | default: 'reviews' | handle }}" aria-labelledby="Reviews-{{ section.id }}">
+    <div class="page-width">
+      <div class="section-heading" data-reveal>
+        <div class="section-heading__main">
+          {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="h2" id="Reviews-{{ section.id }}">{{ s.heading | escape }}</h2>
+        </div>
+      </div>
+      <div class="pdp-reviews{% if rating == blank %} pdp-reviews--app-only{% endif %}">
+        {%- if rating != blank -%}
+          {%- assign score = rating.rating | round: 1 -%}
+          <div class="pdp-reviews__score" data-reveal>
+            <p class="pdp-reviews__number">{{ score }}</p>
+            {%- render 'rating-stars', value: rating.rating -%}
+            {%- if count > 0 -%}<p class="small">{{ 'products.reviews.based_on' | t: count: count }}</p>{%- endif -%}
+            {%- if s.note != blank -%}<p class="accent-script pdp-reviews__note">{{ s.note | escape }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+        <div class="pdp-reviews__list">
+          {%- for block in apps -%}{% render block %}{%- endfor -%}
+          {%- if apps.size == 0 and request.design_mode -%}
+            <p class="pdp-reviews__hint">{{ 'products.reviews.setup_hint' | t }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "tag": "div",
+  "class": "section-product-reviews",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Tail-wagging proof" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by the snack committee." },
+    { "type": "text", "id": "note", "label": "Handwritten note under the score" },
+    { "type": "text", "id": "anchor", "label": "Anchor name", "default": "reviews", "info": "The rating link at the top of the page jumps here." },
+    {
+      "type": "select", "id": "tone", "label": "Background",
+      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }],
+      "default": "cream"
+    }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Product reviews" }]
+}
+{% endschema %}

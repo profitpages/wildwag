@@ -16,3 +16,5 @@
   .product-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 recently-viewed:not([hidden]) { display: block; }
+product-recommendations { display: block; }
+product-recommendations:not(:has([data-recommendations])) { padding: 0; }

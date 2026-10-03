@@ -49,6 +49,7 @@
           quickAdd: {{ 'products.product.quick_add' | t | json }},
           salePrice: {{ 'products.product.sale_price' | t | json }},
           regularPrice: {{ 'products.product.regular_price' | t | json }},
+          lowStock: {{ 'products.product.low_stock' | t: count: '[count]' | json }},
           savePercent: {{ 'products.product.save_percent' | t: percent: '[percent]' | json }}
         }
       };

@@ -1,0 +1,57 @@
+/* Product page extras: feature panel (P05), comparison (P06), reviews (P07), FAQ (P09) */
+
+/* Feature panel */
+.feature { display: grid; gap: 32px; padding: 31px 25px; border-radius: 26px; overflow: hidden; }
+.feature__copy { display: grid; align-content: center; gap: 14px; }
+.feature__copy .h2 { margin: 0 0 8px; }
+.feature__benefits { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.feature__benefit { display: flex; align-items: center; gap: 14px; }
+.feature__benefit strong { display: block; }
+.feature__text { display: block; font-size: var(--fs-small); color: var(--muted); }
+.feature__icon { flex: 0 0 48px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 17px; background: var(--color-apricot); color: var(--color-teal); }
+.feature__side { display: grid; gap: 24px; align-content: center; }
+.feature__media { width: min(100%, 300px); aspect-ratio: 1; margin: 0 auto; background: transparent; }
+.feature__media > img { object-fit: contain; filter: drop-shadow(14px 18px 0 rgba(0, 0, 0, .12)); }
+.feature__media .placeholder { border-radius: var(--radius-card); background: rgba(var(--rgb-cream), .12); color: rgba(var(--rgb-cream), .5); }
+.tone-mint .feature__media .placeholder, .tone-oat .feature__media .placeholder { background: rgba(var(--rgb-cream), .6); color: rgba(var(--rgb-teal), .4); }
+.feature__facts { padding: 22px; border-radius: 25px; background: var(--color-cream); color: var(--color-teal); box-shadow: var(--shadow); }
+.feature__facts-title { margin: 0 0 13px; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; letter-spacing: -.03em; }
+.feature__table { margin: 0; }
+.feature__table > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #d8c9b9; font-size: 13px; }
+.feature__table dt { font-weight: 600; }
+.feature__table dd { margin: 0; font-weight: 700; }
+@media (min-width: 990px) { .feature { grid-template-columns: 1.05fr .95fr; gap: 44px; padding: 56px; border-radius: var(--radius-panel); } }
+
+/* Comparison */
+.compare { overflow-x: auto; padding: 24px; border-radius: var(--radius-panel); background: #fffdf8; box-shadow: var(--shadow); }
+.compare:focus-visible { outline: 3px solid var(--color-apricot); }
+.compare__table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; }
+.compare__table thead th { padding: 17px; font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; color: var(--color-teal); }
+.compare__table tbody th, .compare__table td { padding: 17px; border-top: 1px solid #eee0d0; font-size: 14px; }
+.compare__table tbody th { font-weight: 700; color: var(--color-teal); }
+.compare__us { position: relative; }
+.compare__yes { color: var(--color-teal); font-weight: 700; }
+.compare__yes .icon { vertical-align: -3px; margin-right: 6px; }
+.compare__no { color: #7d7f78; }
+@media (max-width: 749px) { .compare { margin-inline: calc(var(--gutter) * -1); padding: 14px; border-radius: 0; } }
+
+/* Reviews */
+.pdp-reviews { display: grid; gap: 32px; }
+.pdp-reviews__score { display: grid; justify-items: start; align-content: start; gap: 10px; padding: 30px; border-radius: 28px; background: var(--color-oat); color: var(--color-teal); }
+.tone-oat .pdp-reviews__score { background: var(--color-cream); }
+.pdp-reviews__number { margin: 0; font-family: var(--font-heading); font-size: 4.375rem; font-weight: 700; line-height: .9; }
+.pdp-reviews__score .rating { font-size: 1.125rem; }
+.pdp-reviews__score .small { margin: 0; }
+.pdp-reviews__note { margin: 6px 0 0; }
+.pdp-reviews__hint { padding: 24px; border-radius: var(--radius-card); background: var(--color-oat); color: var(--color-teal); }
+@media (min-width: 990px) { .pdp-reviews:not(.pdp-reviews--app-only) { grid-template-columns: .75fr 1.25fr; gap: 40px; } }
+
+/* FAQ */
+.faq { max-width: 850px; }
+.faq__note { margin: -12px 0 18px; }
+.faq__note a { color: inherit; }
+.faq__item { border-top: 1px solid var(--line); }
+.faq__item:last-child { border-bottom: 1px solid var(--line); }
+.faq__item summary { color: var(--color-teal); font-weight: 700; }
+.faq__item .accordion__content { color: #4c5c57; font-size: 15px; line-height: 1.6; }
+.feature__media > img { border-radius: var(--radius-card); }

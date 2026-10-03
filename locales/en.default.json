@@ -56,7 +56,12 @@
         "other": "{{ count }} reviews"
       },
       "placeholder_title": "Your product",
-      "view_details": "View full details"
+      "view_details": "View full details",
+      "low_stock": "Low stock: only {{ count }} left",
+      "taxes_included": "Taxes included.",
+      "taxes_at_checkout": "Taxes calculated at checkout.",
+      "shipping_policy": "Shipping details",
+      "arrives": "Arrives {{ start }} – {{ end }}"
     },
     "badges": {
       "bestseller": "Bestseller",
@@ -64,6 +69,25 @@
       "low_stock": "Low stock",
       "new": "New",
       "sold_out": "Sold out"
+    },
+    "gallery": {
+      "label": "Product images",
+      "thumbnails": "Product image thumbnails",
+      "show": "Show image {{ index }} of {{ count }}",
+      "zoom": "Zoom image",
+      "view_3d": "360° view"
+    },
+    "subscription": {
+      "one_time": "One-time purchase",
+      "save": "Subscribe & Save {{ percent }}%",
+      "frequency": "Deliver every"
+    },
+    "reviews": {
+      "based_on": {
+        "one": "Based on {{ count }} review",
+        "other": "Based on {{ count }} reviews"
+      },
+      "setup_hint": "Add your reviews app's block to this section (Judge.me, Okendo, Loox, Yotpo or Shopify Product Reviews). Nothing shows to shoppers until reviews exist."
     }
   },
   "newsletter": {
