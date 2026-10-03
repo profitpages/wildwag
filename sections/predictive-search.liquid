@@ -12,7 +12,7 @@
         <div class="predictive__group">
           <p class="eyebrow">{{ 'search.suggestions' | t }}</p>
           <ul class="pill-row" role="list">
-            {%- for q in res.queries -%}<li><a class="pill pill--soft pill--sm" href="{{ q.url }}">{{ q.styled_text }}</a></li>{%- endfor -%}
+            {%- for q in res.queries -%}<li>{%- render 'pill', href: q.url, label_html: q.styled_text, soft: true, size: 'sm' -%}</li>{%- endfor -%}
           </ul>
         </div>
       {%- endif -%}

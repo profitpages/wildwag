@@ -39,12 +39,21 @@
 
 {% schema %}
 {
-  "name": "Contact form",
+  "name": "t:sections.contact_form.name",
   "tag": "div",
   "class": "section-contact-form",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Say hello" }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.contact_form.settings.heading.label",
+      "default": "Say hello"
+    }
   ],
-  "presets": [{ "name": "Contact form" }]
+  "presets": [
+    {
+      "name": "t:sections.contact_form.presets.name"
+    }
+  ]
 }
 {% endschema %}

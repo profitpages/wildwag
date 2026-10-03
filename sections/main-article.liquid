@@ -96,13 +96,33 @@
 
 {% schema %}
 {
-  "name": "Blog post",
+  "name": "t:sections.main_article.name",
   "class": "section-main-article",
   "settings": [
-    { "type": "checkbox", "id": "show_image", "label": "Show featured image", "default": true },
-    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": true },
-    { "type": "checkbox", "id": "show_reading_time", "label": "Show reading time", "default": true },
-    { "type": "checkbox", "id": "show_share", "label": "Show share buttons", "default": true }
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:sections.main_article.settings.show_image.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main_article.settings.show_author.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reading_time",
+      "label": "t:sections.main_article.settings.show_reading_time.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "t:sections.main_article.settings.show_share.label",
+      "default": true
+    }
   ]
 }
 {% endschema %}

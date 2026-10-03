@@ -42,21 +42,60 @@
 
 {% schema %}
 {
-  "name": "Product reviews",
+  "name": "t:sections.product_reviews.name",
   "tag": "div",
   "class": "section-product-reviews",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Tail-wagging proof" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by the snack committee." },
-    { "type": "text", "id": "note", "label": "Handwritten note under the score" },
-    { "type": "text", "id": "anchor", "label": "Anchor name", "default": "reviews", "info": "The rating link at the top of the page jumps here." },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.product_reviews.settings.eyebrow.label",
+      "default": "Tail-wagging proof"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.product_reviews.settings.heading.label",
+      "default": "Loved by the snack committee."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:sections.product_reviews.settings.note.label"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "t:sections.product_reviews.settings.anchor.label",
+      "default": "reviews",
+      "info": "t:sections.product_reviews.settings.anchor.info"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.product_reviews.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.product_reviews.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.product_reviews.settings.tone.options__2.label"
+        }
+      ],
       "default": "cream"
     }
   ],
-  "blocks": [{ "type": "@app" }],
-  "presets": [{ "name": "Product reviews" }]
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product_reviews.presets.name"
+    }
+  ]
 }
 {% endschema %}

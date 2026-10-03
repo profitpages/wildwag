@@ -29,24 +29,68 @@
 
 {% schema %}
 {
-  "name": "Product recommendations",
+  "name": "t:sections.product_recommendations.name",
   "tag": "div",
   "class": "section-recommendations",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Make it a walk in the park" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Pairs well with play." },
     {
-      "type": "select", "id": "intent", "label": "Recommendation type",
-      "options": [{ "value": "related", "label": "Related (automatic)" }, { "value": "complementary", "label": "Complementary (set in Search & Discovery)" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.product_recommendations.settings.eyebrow.label",
+      "default": "Make it a walk in the park"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.product_recommendations.settings.heading.label",
+      "default": "Pairs well with play."
+    },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "t:sections.product_recommendations.settings.intent.label",
+      "options": [
+        {
+          "value": "related",
+          "label": "t:sections.product_recommendations.settings.intent.options__1.label"
+        },
+        {
+          "value": "complementary",
+          "label": "t:sections.product_recommendations.settings.intent.options__2.label"
+        }
+      ],
       "default": "related"
     },
-    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }],
+      "type": "range",
+      "id": "limit",
+      "label": "t:sections.product_recommendations.settings.limit.label",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.product_recommendations.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.product_recommendations.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.product_recommendations.settings.tone.options__2.label"
+        }
+      ],
       "default": "cream"
     }
   ],
-  "presets": [{ "name": "Product recommendations" }]
+  "presets": [
+    {
+      "name": "t:sections.product_recommendations.presets.name"
+    }
+  ]
 }
 {% endschema %}

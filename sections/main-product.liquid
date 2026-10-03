@@ -322,87 +322,536 @@
 
 {% schema %}
 {
-  "name": "Product information",
+  "name": "t:sections.main_product.name",
   "class": "section-main-product",
   "settings": [
-    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
-    { "type": "header", "content": "Gallery" },
-    { "type": "checkbox", "id": "enable_zoom", "label": "Click to zoom", "default": true },
-    { "type": "checkbox", "id": "show_badge", "label": "Show badge on image", "default": true },
-    { "type": "checkbox", "id": "show_caption", "label": "Show image description under the gallery", "default": false, "info": "Uses each image's alt text." },
-    { "type": "checkbox", "id": "video_loop", "label": "Loop videos", "default": false },
-    { "type": "checkbox", "id": "video_muted", "label": "Start videos muted", "default": true },
-    { "type": "header", "content": "Buy box" },
-    { "type": "checkbox", "id": "sticky_buy_box", "label": "Keep buy box in view on desktop", "default": true },
-    { "type": "checkbox", "id": "sticky_atc", "label": "Sticky Add to Cart bar on mobile", "default": true }
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "t:sections.main_product.settings.show_breadcrumbs.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_product.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "t:sections.main_product.settings.enable_zoom.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "t:sections.main_product.settings.show_badge.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_caption",
+      "label": "t:sections.main_product.settings.show_caption.label",
+      "default": false,
+      "info": "t:sections.main_product.settings.show_caption.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_loop",
+      "label": "t:sections.main_product.settings.video_loop.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "video_muted",
+      "label": "t:sections.main_product.settings.video_muted.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_product.settings.header__2.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_buy_box",
+      "label": "t:sections.main_product.settings.sticky_buy_box.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_atc",
+      "label": "t:sections.main_product.settings.sticky_atc.label",
+      "default": true
+    }
   ],
   "blocks": [
-    { "type": "@app" },
-    { "type": "rating", "name": "Rating", "limit": 1, "settings": [
-      { "type": "text", "id": "reviews_anchor", "label": "Link to section with id", "default": "reviews" },
-      { "type": "paragraph", "content": "Shows the reviews.rating and reviews.rating_count metafields written by review apps." }
-    ] },
-    { "type": "title", "name": "Title", "limit": 1, "settings": [] },
-    { "type": "text", "name": "Text", "settings": [
-      { "type": "richtext", "id": "text", "label": "Text", "info": "Leave empty to use the product's custom.subtitle (Subtitle style) or custom.callout (Callout style) metafield." },
-      {
-        "type": "select", "id": "style", "label": "Style",
-        "options": [{ "value": "subtitle", "label": "Subtitle" }, { "value": "callout", "label": "Handwritten callout" }, { "value": "body", "label": "Body" }, { "value": "eyebrow", "label": "Eyebrow" }],
-        "default": "subtitle"
-      }
-    ] },
-    { "type": "inventory", "name": "Low-stock notice", "limit": 1, "settings": [
-      { "type": "paragraph", "content": "Shows “Low stock: only N left” at or below the threshold in Theme settings › Product cards." }
-    ] },
-    { "type": "price", "name": "Price", "limit": 1, "settings": [
-      { "type": "checkbox", "id": "show_tax_note", "label": "Show tax & shipping note", "default": false }
-    ] },
-    { "type": "variant_picker", "name": "Variant picker", "limit": 1, "settings": [] },
-    { "type": "subscription", "name": "Subscribe & save", "limit": 1, "settings": [
-      { "type": "text", "id": "note", "label": "Note", "default": "Skip or cancel anytime" },
-      { "type": "checkbox", "id": "default_subscribe", "label": "Pre-select subscription", "default": false },
-      { "type": "paragraph", "content": "Appears only on products with a selling plan (e.g. from a subscriptions app)." }
-    ] },
-    { "type": "buy_buttons", "name": "Buy buttons", "limit": 1, "settings": [
-      { "type": "checkbox", "id": "show_quantity", "label": "Show quantity", "default": true },
-      { "type": "checkbox", "id": "price_in_button", "label": "Show price in button", "default": true },
-      { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true, "info": "Shop Pay, Apple Pay and similar, as enabled in your payment settings." },
-      { "type": "text", "id": "added_message", "label": "Message after adding", "default": "Added! Your adventure stash is growing." }
-    ] },
-    { "type": "delivery", "name": "Delivery estimate", "limit": 1, "settings": [
-      { "type": "text", "id": "text", "label": "Text", "default": "Order today, dispatches within 1–2 days" },
-      { "type": "range", "id": "min_days", "label": "Arrives in at least (days)", "min": 0, "max": 20, "step": 1, "default": 0, "info": "Set both above 0 to show calculated dates instead of the text." },
-      { "type": "range", "id": "max_days", "label": "Arrives in at most (days)", "min": 0, "max": 30, "step": 1, "default": 0 },
-      { "type": "checkbox", "id": "skip_weekends", "label": "Count business days only", "default": true }
-    ] },
-    { "type": "shipping_bar", "name": "Free-shipping progress", "limit": 1, "settings": [
-      { "type": "paragraph", "content": "Uses the threshold in Theme settings › Cart and updates as the cart changes." }
-    ] },
-    { "type": "trust", "name": "Trust icons", "limit": 1, "settings": [
-      { "type": "select", "id": "icon_1", "label": "Icon 1", "options": [{ "value": "stethoscope", "label": "Vet" }, { "value": "leaf", "label": "Leaf" }, { "value": "shield-check", "label": "Shield" }, { "value": "rotate", "label": "Returns" }, { "value": "truck", "label": "Delivery" }, { "value": "heart-handshake", "label": "Care" }, { "value": "badge-check", "label": "Badge" }], "default": "stethoscope" },
-      { "type": "text", "id": "label_1", "label": "Label 1", "default": "Vet-approved" },
-      { "type": "select", "id": "icon_2", "label": "Icon 2", "options": [{ "value": "stethoscope", "label": "Vet" }, { "value": "leaf", "label": "Leaf" }, { "value": "shield-check", "label": "Shield" }, { "value": "rotate", "label": "Returns" }, { "value": "truck", "label": "Delivery" }, { "value": "heart-handshake", "label": "Care" }, { "value": "badge-check", "label": "Badge" }], "default": "leaf" },
-      { "type": "text", "id": "label_2", "label": "Label 2", "default": "Natural ingredients" },
-      { "type": "select", "id": "icon_3", "label": "Icon 3", "options": [{ "value": "stethoscope", "label": "Vet" }, { "value": "leaf", "label": "Leaf" }, { "value": "shield-check", "label": "Shield" }, { "value": "rotate", "label": "Returns" }, { "value": "truck", "label": "Delivery" }, { "value": "heart-handshake", "label": "Care" }, { "value": "badge-check", "label": "Badge" }], "default": "shield-check" },
-      { "type": "text", "id": "label_3", "label": "Label 3", "default": "30-day guarantee" },
-      { "type": "select", "id": "icon_4", "label": "Icon 4", "options": [{ "value": "stethoscope", "label": "Vet" }, { "value": "leaf", "label": "Leaf" }, { "value": "shield-check", "label": "Shield" }, { "value": "rotate", "label": "Returns" }, { "value": "truck", "label": "Delivery" }, { "value": "heart-handshake", "label": "Care" }, { "value": "badge-check", "label": "Badge" }], "default": "rotate" },
-      { "type": "text", "id": "label_4", "label": "Label 4", "default": "Free returns" }
-    ] },
-    { "type": "accordion", "name": "Accordion", "settings": [
-      { "type": "text", "id": "heading", "label": "Heading", "default": "Details" },
-      { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "none", "label": "None" }, { "value": "leaf", "label": "Leaf" }, { "value": "paw", "label": "Paw" }, { "value": "truck", "label": "Delivery" }, { "value": "heart", "label": "Heart" }, { "value": "shield-check", "label": "Shield" }, { "value": "sprout", "label": "Sprout" }], "default": "none" },
-      {
-        "type": "select", "id": "source", "label": "Content",
-        "options": [{ "value": "text", "label": "Text below" }, { "value": "description", "label": "Product description" }, { "value": "metafield", "label": "Product metafield" }],
-        "default": "text"
-      },
-      { "type": "richtext", "id": "content", "label": "Text", "info": "You can also connect a metafield here with the dynamic-source button." },
-      { "type": "text", "id": "metafield", "label": "Metafield (namespace.key)", "info": "e.g. custom.ingredients — used when Content is “Product metafield”. Hidden when empty." },
-      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
-    ] },
-    { "type": "custom_liquid", "name": "Custom Liquid", "settings": [
-      { "type": "liquid", "id": "custom_liquid", "label": "Liquid" }
-    ] }
+    {
+      "type": "@app"
+    },
+    {
+      "type": "rating",
+      "name": "t:sections.main_product.blocks.rating.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "reviews_anchor",
+          "label": "t:sections.main_product.blocks.rating.settings.reviews_anchor.label",
+          "default": "reviews"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main_product.blocks.rating.settings.paragraph__1.content"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "t:sections.main_product.blocks.title.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "text",
+      "name": "t:sections.main_product.blocks.text.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.main_product.blocks.text.settings.text.label",
+          "info": "t:sections.main_product.blocks.text.settings.text.info"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "t:sections.main_product.blocks.text.settings.style.label",
+          "options": [
+            {
+              "value": "subtitle",
+              "label": "t:sections.main_product.blocks.text.settings.style.options__1.label"
+            },
+            {
+              "value": "callout",
+              "label": "t:sections.main_product.blocks.text.settings.style.options__2.label"
+            },
+            {
+              "value": "body",
+              "label": "t:sections.main_product.blocks.text.settings.style.options__3.label"
+            },
+            {
+              "value": "eyebrow",
+              "label": "t:sections.main_product.blocks.text.settings.style.options__4.label"
+            }
+          ],
+          "default": "subtitle"
+        }
+      ]
+    },
+    {
+      "type": "inventory",
+      "name": "t:sections.main_product.blocks.inventory.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main_product.blocks.inventory.settings.paragraph__1.content"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "t:sections.main_product.blocks.price.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_tax_note",
+          "label": "t:sections.main_product.blocks.price.settings.show_tax_note.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:sections.main_product.blocks.variant_picker.name",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "subscription",
+      "name": "t:sections.main_product.blocks.subscription.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:sections.main_product.blocks.subscription.settings.note.label",
+          "default": "Skip or cancel anytime"
+        },
+        {
+          "type": "checkbox",
+          "id": "default_subscribe",
+          "label": "t:sections.main_product.blocks.subscription.settings.default_subscribe.label",
+          "default": false
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.main_product.blocks.subscription.settings.paragraph__1.content"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.main_product.blocks.buy_buttons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "t:sections.main_product.blocks.buy_buttons.settings.show_quantity.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "price_in_button",
+          "label": "t:sections.main_product.blocks.buy_buttons.settings.price_in_button.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "t:sections.main_product.blocks.buy_buttons.settings.show_dynamic_checkout.label",
+          "default": true,
+          "info": "t:sections.main_product.blocks.buy_buttons.settings.show_dynamic_checkout.info"
+        },
+        {
+          "type": "text",
+          "id": "added_message",
+          "label": "t:sections.main_product.blocks.buy_buttons.settings.added_message.label",
+          "default": "Added! Your adventure stash is growing."
+        }
+      ]
+    },
+    {
+      "type": "delivery",
+      "name": "t:sections.main_product.blocks.delivery.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main_product.blocks.delivery.settings.text.label",
+          "default": "Order today, dispatches within 1–2 days"
+        },
+        {
+          "type": "range",
+          "id": "min_days",
+          "label": "t:sections.main_product.blocks.delivery.settings.min_days.label",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 0,
+          "info": "t:sections.main_product.blocks.delivery.settings.min_days.info"
+        },
+        {
+          "type": "range",
+          "id": "max_days",
+          "label": "t:sections.main_product.blocks.delivery.settings.max_days.label",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 0
+        },
+        {
+          "type": "checkbox",
+          "id": "skip_weekends",
+          "label": "t:sections.main_product.blocks.delivery.settings.skip_weekends.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "shipping_bar",
+      "name": "t:sections.main_product.blocks.shipping_bar.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main_product.blocks.shipping_bar.settings.paragraph__1.content"
+        }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "t:sections.main_product.blocks.trust.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon_1",
+          "label": "t:sections.main_product.blocks.trust.settings.icon_1.label",
+          "options": [
+            {
+              "value": "stethoscope",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_1.options__1.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_1.options__2.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_1.options__3.label"
+            },
+            {
+              "value": "rotate",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_1.options__4.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_1.options__5.label"
+            },
+            {
+              "value": "heart-handshake",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_1.options__6.label"
+            },
+            {
+              "value": "badge-check",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_1.options__7.label"
+            }
+          ],
+          "default": "stethoscope"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "t:sections.main_product.blocks.trust.settings.label_1.label",
+          "default": "Vet-approved"
+        },
+        {
+          "type": "select",
+          "id": "icon_2",
+          "label": "t:sections.main_product.blocks.trust.settings.icon_2.label",
+          "options": [
+            {
+              "value": "stethoscope",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_2.options__1.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_2.options__2.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_2.options__3.label"
+            },
+            {
+              "value": "rotate",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_2.options__4.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_2.options__5.label"
+            },
+            {
+              "value": "heart-handshake",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_2.options__6.label"
+            },
+            {
+              "value": "badge-check",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_2.options__7.label"
+            }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "t:sections.main_product.blocks.trust.settings.label_2.label",
+          "default": "Natural ingredients"
+        },
+        {
+          "type": "select",
+          "id": "icon_3",
+          "label": "t:sections.main_product.blocks.trust.settings.icon_3.label",
+          "options": [
+            {
+              "value": "stethoscope",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_3.options__1.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_3.options__2.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_3.options__3.label"
+            },
+            {
+              "value": "rotate",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_3.options__4.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_3.options__5.label"
+            },
+            {
+              "value": "heart-handshake",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_3.options__6.label"
+            },
+            {
+              "value": "badge-check",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_3.options__7.label"
+            }
+          ],
+          "default": "shield-check"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "t:sections.main_product.blocks.trust.settings.label_3.label",
+          "default": "30-day guarantee"
+        },
+        {
+          "type": "select",
+          "id": "icon_4",
+          "label": "t:sections.main_product.blocks.trust.settings.icon_4.label",
+          "options": [
+            {
+              "value": "stethoscope",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_4.options__1.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_4.options__2.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_4.options__3.label"
+            },
+            {
+              "value": "rotate",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_4.options__4.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_4.options__5.label"
+            },
+            {
+              "value": "heart-handshake",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_4.options__6.label"
+            },
+            {
+              "value": "badge-check",
+              "label": "t:sections.main_product.blocks.trust.settings.icon_4.options__7.label"
+            }
+          ],
+          "default": "rotate"
+        },
+        {
+          "type": "text",
+          "id": "label_4",
+          "label": "t:sections.main_product.blocks.trust.settings.label_4.label",
+          "default": "Free returns"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "t:sections.main_product.blocks.accordion.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main_product.blocks.accordion.settings.heading.label",
+          "default": "Details"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.main_product.blocks.accordion.settings.icon.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.main_product.blocks.accordion.settings.icon.options__1.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.main_product.blocks.accordion.settings.icon.options__2.label"
+            },
+            {
+              "value": "paw",
+              "label": "t:sections.main_product.blocks.accordion.settings.icon.options__3.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.main_product.blocks.accordion.settings.icon.options__4.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.main_product.blocks.accordion.settings.icon.options__5.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.main_product.blocks.accordion.settings.icon.options__6.label"
+            },
+            {
+              "value": "sprout",
+              "label": "t:sections.main_product.blocks.accordion.settings.icon.options__7.label"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "t:sections.main_product.blocks.accordion.settings.source.label",
+          "options": [
+            {
+              "value": "text",
+              "label": "t:sections.main_product.blocks.accordion.settings.source.options__1.label"
+            },
+            {
+              "value": "description",
+              "label": "t:sections.main_product.blocks.accordion.settings.source.options__2.label"
+            },
+            {
+              "value": "metafield",
+              "label": "t:sections.main_product.blocks.accordion.settings.source.options__3.label"
+            }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main_product.blocks.accordion.settings.content.label",
+          "info": "t:sections.main_product.blocks.accordion.settings.content.info"
+        },
+        {
+          "type": "text",
+          "id": "metafield",
+          "label": "t:sections.main_product.blocks.accordion.settings.metafield.label",
+          "info": "t:sections.main_product.blocks.accordion.settings.metafield.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "t:sections.main_product.blocks.accordion.settings.open.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:sections.main_product.blocks.custom_liquid.name",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:sections.main_product.blocks.custom_liquid.settings.custom_liquid.label"
+        }
+      ]
+    }
   ]
 }
 {% endschema %}

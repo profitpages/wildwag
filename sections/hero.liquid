@@ -49,44 +49,171 @@
 
 {% schema %}
 {
-  "name": "Hero",
+  "name": "t:sections.hero.name",
   "tag": "div",
   "class": "section-hero",
   "settings": [
-    { "type": "header", "content": "Text" },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "For every kind of wag" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Treats, toys & care they’ll wag for." },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Thoughtful everyday essentials for the pets who turn ordinary days into little adventures.</p>" },
-    { "type": "text", "id": "button_label", "label": "Primary button label", "default": "Shop for your pet" },
-    { "type": "url", "id": "button_link", "label": "Primary button link" },
-    { "type": "text", "id": "button_label_2", "label": "Secondary button label", "default": "Take the 1-min pet quiz" },
-    { "type": "url", "id": "button_link_2", "label": "Secondary button link" },
-    { "type": "textarea", "id": "trust_points", "label": "Trust points", "default": "4.9★ rating\n20k+ happy pets\nvet-approved", "info": "One per line. Use your real numbers — these are claims shoppers rely on." },
-    { "type": "text", "id": "scroll_cue", "label": "Scroll cue (desktop)", "default": "Scroll for happy tails ↓" },
-    { "type": "header", "content": "Art" },
-    { "type": "image_picker", "id": "image", "label": "Image", "info": "Transparent PNG or a photo, at least 1400px wide." },
-    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)" },
-    { "type": "video", "id": "video", "label": "Looping video (optional)", "info": "Replaces the image. Muted, autoplays, loops." },
     {
-      "type": "select", "id": "media_shape", "label": "Frame",
-      "options": [{ "value": "arch", "label": "Arch" }, { "value": "rounded", "label": "Rounded" }, { "value": "none", "label": "None (transparent art)" }],
+      "type": "header",
+      "content": "t:sections.hero.settings.header__1.content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.hero.settings.eyebrow.label",
+      "default": "For every kind of wag"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "t:sections.hero.settings.heading.label",
+      "default": "Treats, toys & care they’ll wag for."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.hero.settings.text.label",
+      "default": "<p>Thoughtful everyday essentials for the pets who turn ordinary days into little adventures.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.hero.settings.button_label.label",
+      "default": "Shop for your pet"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.hero.settings.button_link.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "t:sections.hero.settings.button_label_2.label",
+      "default": "Take the 1-min pet quiz"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "t:sections.hero.settings.button_link_2.label"
+    },
+    {
+      "type": "textarea",
+      "id": "trust_points",
+      "label": "t:sections.hero.settings.trust_points.label",
+      "default": "4.9★ rating\n20k+ happy pets\nvet-approved",
+      "info": "t:sections.hero.settings.trust_points.info"
+    },
+    {
+      "type": "text",
+      "id": "scroll_cue",
+      "label": "t:sections.hero.settings.scroll_cue.label",
+      "default": "Scroll for happy tails ↓"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.hero.settings.header__2.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.hero.settings.image.label",
+      "info": "t:sections.hero.settings.image.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.hero.settings.image_mobile.label"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.hero.settings.video.label",
+      "info": "t:sections.hero.settings.video.info"
+    },
+    {
+      "type": "select",
+      "id": "media_shape",
+      "label": "t:sections.hero.settings.media_shape.label",
+      "options": [
+        {
+          "value": "arch",
+          "label": "t:sections.hero.settings.media_shape.options__1.label"
+        },
+        {
+          "value": "rounded",
+          "label": "t:sections.hero.settings.media_shape.options__2.label"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.hero.settings.media_shape.options__3.label"
+        }
+      ],
       "default": "arch"
     },
-    { "type": "checkbox", "id": "float", "label": "Gentle float animation", "default": false },
-    { "type": "text", "id": "callout", "label": "Handwritten callout", "info": "Optional note in the accent script, e.g. “good choices for good dogs”." },
-    { "type": "header", "content": "Layout" },
     {
-      "type": "select", "id": "layout", "label": "Desktop layout",
-      "options": [{ "value": "text-left", "label": "Text left, art right" }, { "value": "text-right", "label": "Art left, text right" }],
+      "type": "checkbox",
+      "id": "float",
+      "label": "t:sections.hero.settings.float.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "callout",
+      "label": "t:sections.hero.settings.callout.label",
+      "info": "t:sections.hero.settings.callout.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.hero.settings.header__3.content"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.hero.settings.layout.label",
+      "options": [
+        {
+          "value": "text-left",
+          "label": "t:sections.hero.settings.layout.options__1.label"
+        },
+        {
+          "value": "text-right",
+          "label": "t:sections.hero.settings.layout.options__2.label"
+        }
+      ],
       "default": "text-left"
     },
-    { "type": "checkbox", "id": "full_height", "label": "Fill the screen height on desktop", "default": true },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }, { "value": "mint", "label": "Mint" }],
+      "type": "checkbox",
+      "id": "full_height",
+      "label": "t:sections.hero.settings.full_height.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.hero.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.hero.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.hero.settings.tone.options__2.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.hero.settings.tone.options__3.label"
+        }
+      ],
       "default": "cream"
     }
   ],
-  "presets": [{ "name": "Hero" }]
+  "presets": [
+    {
+      "name": "t:sections.hero.presets.name"
+    }
+  ]
 }
 {% endschema %}

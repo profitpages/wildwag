@@ -38,32 +38,102 @@
 
 {% schema %}
 {
-  "name": "Shop by pet",
+  "name": "t:sections.shop_by_pet.name",
   "tag": "div",
   "class": "section-shop-by-pet",
   "max_blocks": 8,
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by pet" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "For every wonderfully wild personality." },
-    { "type": "richtext", "id": "text", "label": "Side text", "default": "<p>A little more tail wag in every basket.</p>" },
-    { "type": "checkbox", "id": "mobile_rail", "label": "Swipe row on mobile", "default": false, "info": "Off: a 2-column grid on mobile." },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.shop_by_pet.settings.eyebrow.label",
+      "default": "Shop by pet"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.shop_by_pet.settings.heading.label",
+      "default": "For every wonderfully wild personality."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.shop_by_pet.settings.text.label",
+      "default": "<p>A little more tail wag in every basket.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_rail",
+      "label": "t:sections.shop_by_pet.settings.mobile_rail.label",
+      "default": false,
+      "info": "t:sections.shop_by_pet.settings.mobile_rail.info"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.shop_by_pet.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.shop_by_pet.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.shop_by_pet.settings.tone.options__2.label"
+        }
+      ],
       "default": "cream"
     }
   ],
   "blocks": [
     {
-      "type": "category", "name": "Pet category",
+      "type": "category",
+      "name": "t:sections.shop_by_pet.blocks.category.name",
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "text", "id": "title", "label": "Title", "info": "Defaults to the collection title." },
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "Transparent PNG pets look best. Defaults to the collection image." },
-        { "type": "url", "id": "link", "label": "Link override" },
         {
-          "type": "select", "id": "tone", "label": "Tile colour",
-          "options": [{ "value": "mint", "label": "Mint" }, { "value": "oat", "label": "Oat" }, { "value": "apricot", "label": "Apricot" }, { "value": "teal", "label": "Teal" }],
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.shop_by_pet.blocks.category.settings.collection.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.shop_by_pet.blocks.category.settings.title.label",
+          "info": "t:sections.shop_by_pet.blocks.category.settings.title.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.shop_by_pet.blocks.category.settings.image.label",
+          "info": "t:sections.shop_by_pet.blocks.category.settings.image.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.shop_by_pet.blocks.category.settings.link.label"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "t:sections.shop_by_pet.blocks.category.settings.tone.label",
+          "options": [
+            {
+              "value": "mint",
+              "label": "t:sections.shop_by_pet.blocks.category.settings.tone.options__1.label"
+            },
+            {
+              "value": "oat",
+              "label": "t:sections.shop_by_pet.blocks.category.settings.tone.options__2.label"
+            },
+            {
+              "value": "apricot",
+              "label": "t:sections.shop_by_pet.blocks.category.settings.tone.options__3.label"
+            },
+            {
+              "value": "teal",
+              "label": "t:sections.shop_by_pet.blocks.category.settings.tone.options__4.label"
+            }
+          ],
           "default": "mint"
         }
       ]
@@ -71,12 +141,36 @@
   ],
   "presets": [
     {
-      "name": "Shop by pet",
+      "name": "t:sections.shop_by_pet.presets.name",
       "blocks": [
-        { "type": "category", "settings": { "title": "Dogs", "tone": "mint" } },
-        { "type": "category", "settings": { "title": "Cats", "tone": "oat" } },
-        { "type": "category", "settings": { "title": "Small Pets", "tone": "apricot" } },
-        { "type": "category", "settings": { "title": "Fish & Birds", "tone": "mint" } }
+        {
+          "type": "category",
+          "settings": {
+            "title": "Dogs",
+            "tone": "mint"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Cats",
+            "tone": "oat"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Small Pets",
+            "tone": "apricot"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Fish & Birds",
+            "tone": "mint"
+          }
+        }
       ]
     }
   ]

@@ -16,48 +16,156 @@
 
 {% schema %}
 {
-  "name": "Trust strip",
+  "name": "t:sections.trust_strip.name",
   "tag": "div",
   "class": "section-trust",
   "max_blocks": 6,
   "settings": [
     {
-      "type": "select", "id": "style", "label": "Style",
-      "options": [{ "value": "tiles", "label": "Icon tiles with text" }, { "value": "ribbon", "label": "Compact ribbon" }],
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.trust_strip.settings.style.label",
+      "options": [
+        {
+          "value": "tiles",
+          "label": "t:sections.trust_strip.settings.style.options__1.label"
+        },
+        {
+          "value": "ribbon",
+          "label": "t:sections.trust_strip.settings.style.options__2.label"
+        }
+      ],
       "default": "tiles"
     },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "mint", "label": "Mint" }, { "value": "oat", "label": "Oat" }, { "value": "cream", "label": "Cream" }],
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.trust_strip.settings.tone.label",
+      "options": [
+        {
+          "value": "mint",
+          "label": "t:sections.trust_strip.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.trust_strip.settings.tone.options__2.label"
+        },
+        {
+          "value": "cream",
+          "label": "t:sections.trust_strip.settings.tone.options__3.label"
+        }
+      ],
       "default": "mint"
     }
   ],
   "blocks": [
     {
-      "type": "item", "name": "Trust point",
+      "type": "item",
+      "name": "t:sections.trust_strip.blocks.item.name",
       "settings": [
         {
-          "type": "select", "id": "icon", "label": "Icon",
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.trust_strip.blocks.item.settings.icon.label",
           "options": [
-            { "value": "shield-check", "label": "Shield" }, { "value": "leaf", "label": "Leaf" }, { "value": "rotate", "label": "Returns" },
-            { "value": "truck", "label": "Delivery" }, { "value": "heart", "label": "Heart" }, { "value": "heart-handshake", "label": "Care" }, { "value": "stethoscope", "label": "Vet" },
-            { "value": "badge-check", "label": "Badge" }, { "value": "gift", "label": "Gift" }, { "value": "paw", "label": "Paw" }, { "value": "sprout", "label": "Sprout" }
+            {
+              "value": "shield-check",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__1.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__2.label"
+            },
+            {
+              "value": "rotate",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__3.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__4.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__5.label"
+            },
+            {
+              "value": "heart-handshake",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__6.label"
+            },
+            {
+              "value": "stethoscope",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__7.label"
+            },
+            {
+              "value": "badge-check",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__8.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__9.label"
+            },
+            {
+              "value": "paw",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__10.label"
+            },
+            {
+              "value": "sprout",
+              "label": "t:sections.trust_strip.blocks.item.settings.icon.options__11.label"
+            }
           ],
           "default": "shield-check"
         },
-        { "type": "text", "id": "title", "label": "Title", "default": "Vet-approved" },
-        { "type": "text", "id": "text", "label": "Text", "default": "Made for everyday wellbeing" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.trust_strip.blocks.item.settings.title.label",
+          "default": "Vet-approved"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.trust_strip.blocks.item.settings.text.label",
+          "default": "Made for everyday wellbeing"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Trust strip",
+      "name": "t:sections.trust_strip.presets.name",
       "blocks": [
-        { "type": "item", "settings": { "icon": "shield-check", "title": "Vet-approved", "text": "Made for everyday wellbeing" } },
-        { "type": "item", "settings": { "icon": "leaf", "title": "Natural ingredients", "text": "Thoughtful, simple picks" } },
-        { "type": "item", "settings": { "icon": "rotate", "title": "Free returns", "text": "Easy 30-day happiness promise" } },
-        { "type": "item", "settings": { "icon": "truck", "title": "Fast delivery", "text": "Adventure essentials, pronto" } }
+        {
+          "type": "item",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Vet-approved",
+            "text": "Made for everyday wellbeing"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "title": "Natural ingredients",
+            "text": "Thoughtful, simple picks"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "rotate",
+            "title": "Free returns",
+            "text": "Easy 30-day happiness promise"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast delivery",
+            "text": "Adventure essentials, pronto"
+          }
+        }
       ]
     }
   ]

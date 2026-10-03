@@ -137,30 +137,92 @@
 
 {% schema %}
 {
-  "name": "Header",
+  "name": "t:sections.header.name",
   "class": "section-header",
   "max_blocks": 6,
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Nested links become dropdowns; a third level becomes a mega menu." },
     {
-      "type": "select", "id": "logo_position", "label": "Desktop layout",
-      "options": [{ "value": "left", "label": "Logo left, menu centred (homepage)" }, { "value": "center", "label": "Menu left, logo centred" }],
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.menu.label",
+      "default": "main-menu",
+      "info": "t:sections.header.settings.menu.info"
+    },
+    {
+      "type": "select",
+      "id": "logo_position",
+      "label": "t:sections.header.settings.logo_position.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.header.settings.logo_position.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.header.settings.logo_position.options__2.label"
+        }
+      ],
       "default": "left"
     },
-    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
-    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
-    { "type": "checkbox", "id": "show_account", "label": "Show account", "default": true },
-    { "type": "text", "id": "drawer_note", "label": "Mobile menu note", "default": "everyday adventures, happier tails" }
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "t:sections.header.settings.sticky.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "t:sections.header.settings.show_search.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "t:sections.header.settings.show_account.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "drawer_note",
+      "label": "t:sections.header.settings.drawer_note.label",
+      "default": "everyday adventures, happier tails"
+    }
   ],
   "blocks": [
     {
-      "type": "promo", "name": "Mega menu promo",
+      "type": "promo",
+      "name": "t:sections.header.blocks.promo.name",
       "settings": [
-        { "type": "text", "id": "menu_item", "label": "Show in menu item", "default": "Dogs", "info": "Type the top-level menu title exactly." },
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "kicker", "label": "Kicker", "default": "New in" },
-        { "type": "text", "id": "heading", "label": "Heading", "default": "The adventure stash" },
-        { "type": "url", "id": "link", "label": "Link" }
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "t:sections.header.blocks.promo.settings.menu_item.label",
+          "default": "Dogs",
+          "info": "t:sections.header.blocks.promo.settings.menu_item.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.header.blocks.promo.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "t:sections.header.blocks.promo.settings.kicker.label",
+          "default": "New in"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.header.blocks.promo.settings.heading.label",
+          "default": "The adventure stash"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.header.blocks.promo.settings.link.label"
+        }
       ]
     }
   ]

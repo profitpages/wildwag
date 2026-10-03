@@ -167,17 +167,46 @@
 
 {% schema %}
 {
-  "name": "Search results",
+  "name": "t:sections.main_search.name",
   "class": "section-main-search",
   "settings": [
-    { "type": "range", "id": "per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 16 },
     {
-      "type": "select", "id": "pagination", "label": "Pagination",
-      "options": [{ "value": "load_more", "label": "Load more button" }, { "value": "numbers", "label": "Page numbers" }],
+      "type": "range",
+      "id": "per_page",
+      "label": "t:sections.main_search.settings.per_page.label",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "pagination",
+      "label": "t:sections.main_search.settings.pagination.label",
+      "options": [
+        {
+          "value": "load_more",
+          "label": "t:sections.main_search.settings.pagination.options__1.label"
+        },
+        {
+          "value": "numbers",
+          "label": "t:sections.main_search.settings.pagination.options__2.label"
+        }
+      ],
       "default": "load_more"
     },
-    { "type": "checkbox", "id": "enable_filtering", "label": "Enable filtering", "default": true },
-    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true }
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:sections.main_search.settings.enable_filtering.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:sections.main_search.settings.enable_sorting.label",
+      "default": true
+    }
   ]
 }
 {% endschema %}

@@ -40,33 +40,96 @@
 
 {% schema %}
 {
-  "name": "FAQ",
+  "name": "t:sections.faq.name",
   "tag": "div",
   "class": "section-faq",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Good to know" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently fetched questions." },
-    { "type": "text", "id": "note", "label": "Handwritten note", "default": "Still curious? Chat with our pet nutritionist" },
-    { "type": "url", "id": "note_link", "label": "Note link" },
-    { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": false },
-    { "type": "checkbox", "id": "schema", "label": "Add FAQ structured data for search engines", "default": true, "info": "Turn off if another FAQ on the same page already provides it." },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }, { "value": "mint", "label": "Mint" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.faq.settings.eyebrow.label",
+      "default": "Good to know"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.faq.settings.heading.label",
+      "default": "Frequently fetched questions."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "t:sections.faq.settings.note.label",
+      "default": "Still curious? Chat with our pet nutritionist"
+    },
+    {
+      "type": "url",
+      "id": "note_link",
+      "label": "t:sections.faq.settings.note_link.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "t:sections.faq.settings.open_first.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "schema",
+      "label": "t:sections.faq.settings.schema.label",
+      "default": true,
+      "info": "t:sections.faq.settings.schema.info"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.faq.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.faq.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.faq.settings.tone.options__2.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.faq.settings.tone.options__3.label"
+        }
+      ],
       "default": "cream"
     }
   ],
   "blocks": [
     {
-      "type": "question", "name": "Question",
+      "type": "question",
+      "name": "t:sections.faq.blocks.question.name",
       "settings": [
-        { "type": "text", "id": "question", "label": "Question", "default": "Are these suitable for puppies?" },
-        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Yes — their little size makes them ideal for puppy training. Always supervise treats and adjust meals accordingly.</p>" }
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:sections.faq.blocks.question.settings.question.label",
+          "default": "Are these suitable for puppies?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "t:sections.faq.blocks.question.settings.answer.label",
+          "default": "<p>Yes — their little size makes them ideal for puppy training. Always supervise treats and adjust meals accordingly.</p>"
+        }
       ]
     }
   ],
   "presets": [
-    { "name": "FAQ", "blocks": [{ "type": "question" }] }
+    {
+      "name": "t:sections.faq.presets.name",
+      "blocks": [
+        {
+          "type": "question"
+        }
+      ]
+    }
   ]
 }
 {% endschema %}

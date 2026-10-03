@@ -55,15 +55,47 @@
 
 {% schema %}
 {
-  "name": "Blog posts",
+  "name": "t:sections.main_blog.name",
   "class": "section-main-blog",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Care guides" },
-    { "type": "richtext", "id": "intro", "label": "Intro" },
-    { "type": "range", "id": "per_page", "label": "Posts per page", "min": 3, "max": 24, "step": 3, "default": 9 },
-    { "type": "checkbox", "id": "show_tags", "label": "Show tag filter", "default": true },
-    { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt", "default": true },
-    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": false }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.main_blog.settings.eyebrow.label",
+      "default": "Care guides"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:sections.main_blog.settings.intro.label"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "t:sections.main_blog.settings.per_page.label",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 9
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "t:sections.main_blog.settings.show_tags.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "t:sections.main_blog.settings.show_excerpt.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main_blog.settings.show_author.label",
+      "default": false
+    }
   ]
 }
 {% endschema %}

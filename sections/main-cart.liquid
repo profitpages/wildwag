@@ -39,7 +39,10 @@
         {%- if settings.cart_reassurance != blank -%}<p class="cart-drawer__reassure">{{ settings.cart_reassurance | escape }}</p>{%- endif -%}
         {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
           <ul class="cart-page__pay" role="list" aria-label="{{ 'sections.footer.payment' | t }}">
+            {%- # theme-check-disable RemoteAsset -%}
+            {%- comment -%} Images (not inline SVG) so ids don't clash with the footer's payment icons; the URL is Shopify's CDN. {%- endcomment -%}
             {%- for type in shop.enabled_payment_types -%}<li><img class="pay-icon" src="{{ type | payment_type_img_url }}" width="38" height="24" alt="{{ type | replace: '_', ' ' | capitalize }}" loading="lazy"></li>{%- endfor -%}
+            {%- # theme-check-enable RemoteAsset -%}
           </ul>
         {%- endif -%}
       </aside>
@@ -59,13 +62,33 @@
 
 {% schema %}
 {
-  "name": "Cart",
+  "name": "t:sections.main_cart.name",
   "class": "section-main-cart",
   "settings": [
-    { "type": "checkbox", "id": "show_shipping_bar", "label": "Show free-shipping progress", "default": true },
-    { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": true },
-    { "type": "checkbox", "id": "show_accelerated", "label": "Show accelerated checkout buttons", "default": true },
-    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true }
+    {
+      "type": "checkbox",
+      "id": "show_shipping_bar",
+      "label": "t:sections.main_cart.settings.show_shipping_bar.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "t:sections.main_cart.settings.show_note.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_accelerated",
+      "label": "t:sections.main_cart.settings.show_accelerated.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "t:sections.main_cart.settings.show_payment.label",
+      "default": true
+    }
   ]
 }
 {% endschema %}

@@ -66,47 +66,183 @@
 
 {% schema %}
 {
-  "name": "Feature panel",
+  "name": "t:sections.feature_panel.name",
   "tag": "div",
   "class": "section-feature-panel",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why dogs love it" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Small bites.\nBig tail wags." },
-    { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "checkbox", "id": "use_product_image", "label": "On product pages, use the product image when empty", "default": true },
-    { "type": "checkbox", "id": "float", "label": "Gentle float animation", "default": true },
-    { "type": "text", "id": "facts_title", "label": "Facts card title", "default": "Nutrition facts" },
-    { "type": "checkbox", "id": "use_metafield", "label": "Use the product's custom.nutrition metafield when present", "default": true, "info": "Multi-line text, one “Label: value” per line." },
     {
-      "type": "select", "id": "tone", "label": "Panel colour",
-      "options": [{ "value": "teal", "label": "Teal" }, { "value": "mint", "label": "Mint" }, { "value": "oat", "label": "Oat" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.feature_panel.settings.eyebrow.label",
+      "default": "Why dogs love it"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "t:sections.feature_panel.settings.heading.label",
+      "default": "Small bites.\nBig tail wags."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.feature_panel.settings.image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_product_image",
+      "label": "t:sections.feature_panel.settings.use_product_image.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "float",
+      "label": "t:sections.feature_panel.settings.float.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "facts_title",
+      "label": "t:sections.feature_panel.settings.facts_title.label",
+      "default": "Nutrition facts"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_metafield",
+      "label": "t:sections.feature_panel.settings.use_metafield.label",
+      "default": true,
+      "info": "t:sections.feature_panel.settings.use_metafield.info"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.feature_panel.settings.tone.label",
+      "options": [
+        {
+          "value": "teal",
+          "label": "t:sections.feature_panel.settings.tone.options__1.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.feature_panel.settings.tone.options__2.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.feature_panel.settings.tone.options__3.label"
+        }
+      ],
       "default": "teal"
     }
   ],
   "blocks": [
     {
-      "type": "benefit", "name": "Benefit",
+      "type": "benefit",
+      "name": "t:sections.feature_panel.blocks.benefit.name",
       "settings": [
-        { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "fish", "label": "Fish" }, { "value": "wheat-off", "label": "Grain-free" }, { "value": "target", "label": "Target" }, { "value": "leaf", "label": "Leaf" }, { "value": "heart", "label": "Heart" }, { "value": "shield-check", "label": "Shield" }, { "value": "sprout", "label": "Sprout" }, { "value": "bone", "label": "Bone" }, { "value": "paw", "label": "Paw" }], "default": "fish" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Protein-rich salmon" },
-        { "type": "text", "id": "text", "label": "Text", "default": "For plenty of get-up-and-go." }
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.feature_panel.blocks.benefit.settings.icon.label",
+          "options": [
+            {
+              "value": "fish",
+              "label": "t:sections.feature_panel.blocks.benefit.settings.icon.options__1.label"
+            },
+            {
+              "value": "wheat-off",
+              "label": "t:sections.feature_panel.blocks.benefit.settings.icon.options__2.label"
+            },
+            {
+              "value": "target",
+              "label": "t:sections.feature_panel.blocks.benefit.settings.icon.options__3.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.feature_panel.blocks.benefit.settings.icon.options__4.label"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.feature_panel.blocks.benefit.settings.icon.options__5.label"
+            },
+            {
+              "value": "shield-check",
+              "label": "t:sections.feature_panel.blocks.benefit.settings.icon.options__6.label"
+            },
+            {
+              "value": "sprout",
+              "label": "t:sections.feature_panel.blocks.benefit.settings.icon.options__7.label"
+            },
+            {
+              "value": "bone",
+              "label": "t:sections.feature_panel.blocks.benefit.settings.icon.options__8.label"
+            },
+            {
+              "value": "paw",
+              "label": "t:sections.feature_panel.blocks.benefit.settings.icon.options__9.label"
+            }
+          ],
+          "default": "fish"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.feature_panel.blocks.benefit.settings.title.label",
+          "default": "Protein-rich salmon"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.feature_panel.blocks.benefit.settings.text.label",
+          "default": "For plenty of get-up-and-go."
+        }
       ]
     },
     {
-      "type": "fact", "name": "Fact row",
+      "type": "fact",
+      "name": "t:sections.feature_panel.blocks.fact.name",
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Crude protein" },
-        { "type": "text", "id": "value", "label": "Value", "default": "24%" }
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.feature_panel.blocks.fact.settings.label.label",
+          "default": "Crude protein"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:sections.feature_panel.blocks.fact.settings.value.label",
+          "default": "24%"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Feature panel",
+      "name": "t:sections.feature_panel.presets.name",
       "blocks": [
-        { "type": "benefit", "settings": { "icon": "fish", "title": "Protein-rich salmon", "text": "For plenty of get-up-and-go." } },
-        { "type": "benefit", "settings": { "icon": "wheat-off", "title": "Grain-free goodness", "text": "Simple, purposeful ingredients." } },
-        { "type": "benefit", "settings": { "icon": "target", "title": "Training-sized", "text": "Reward fast. Keep play moving." } }
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "fish",
+            "title": "Protein-rich salmon",
+            "text": "For plenty of get-up-and-go."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "wheat-off",
+            "title": "Grain-free goodness",
+            "text": "Simple, purposeful ingredients."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "target",
+            "title": "Training-sized",
+            "text": "Reward fast. Keep play moving."
+          }
+        }
       ]
     }
   ]

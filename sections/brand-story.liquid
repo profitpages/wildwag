@@ -30,47 +30,168 @@
 
 {% schema %}
 {
-  "name": "Brand story",
+  "name": "t:sections.brand_story.name",
   "tag": "div",
   "class": "section-brand-story",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our promise" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Made with vets. Loved by pets." },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We make everyday pet care feel warm, simple and a little more joyful — because family deserves the good stuff.</p>" },
-    { "type": "textarea", "id": "benefits", "label": "Benefits", "default": "Designed with caring vets\nBuilt for the beautiful everyday\nMade for every kind of family", "info": "One per line." },
     {
-      "type": "select", "id": "list_icon", "label": "List marker",
-      "options": [{ "value": "sparkle", "label": "Sparkle" }, { "value": "check", "label": "Check" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.brand_story.settings.eyebrow.label",
+      "default": "Our promise"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.brand_story.settings.heading.label",
+      "default": "Made with vets. Loved by pets."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.brand_story.settings.text.label",
+      "default": "<p>We make everyday pet care feel warm, simple and a little more joyful — because family deserves the good stuff.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "benefits",
+      "label": "t:sections.brand_story.settings.benefits.label",
+      "default": "Designed with caring vets\nBuilt for the beautiful everyday\nMade for every kind of family",
+      "info": "t:sections.brand_story.settings.benefits.info"
+    },
+    {
+      "type": "select",
+      "id": "list_icon",
+      "label": "t:sections.brand_story.settings.list_icon.label",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "t:sections.brand_story.settings.list_icon.options__1.label"
+        },
+        {
+          "value": "check",
+          "label": "t:sections.brand_story.settings.list_icon.options__2.label"
+        }
+      ],
       "default": "sparkle"
     },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Meet WILDWAG" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "header", "content": "Art" },
-    { "type": "image_picker", "id": "image", "label": "Image", "info": "A transparent product PNG suits the pedestal." },
-    { "type": "video", "id": "video", "label": "Looping video (optional)" },
     {
-      "type": "select", "id": "media_style", "label": "Image style",
-      "options": [{ "value": "cutout", "label": "Cut-out (no frame)" }, { "value": "rounded", "label": "Rounded photo" }],
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.brand_story.settings.button_label.label",
+      "default": "Meet WILDWAG"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.brand_story.settings.button_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.brand_story.settings.header__1.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.brand_story.settings.image.label",
+      "info": "t:sections.brand_story.settings.image.info"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.brand_story.settings.video.label"
+    },
+    {
+      "type": "select",
+      "id": "media_style",
+      "label": "t:sections.brand_story.settings.media_style.label",
+      "options": [
+        {
+          "value": "cutout",
+          "label": "t:sections.brand_story.settings.media_style.options__1.label"
+        },
+        {
+          "value": "rounded",
+          "label": "t:sections.brand_story.settings.media_style.options__2.label"
+        }
+      ],
       "default": "cutout"
     },
-    { "type": "checkbox", "id": "pedestal", "label": "Show pedestal", "default": true },
     {
-      "type": "select", "id": "motion", "label": "Image motion",
-      "options": [{ "value": "none", "label": "None" }, { "value": "float", "label": "Float" }, { "value": "turn", "label": "Gentle sway" }],
+      "type": "checkbox",
+      "id": "pedestal",
+      "label": "t:sections.brand_story.settings.pedestal.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "motion",
+      "label": "t:sections.brand_story.settings.motion.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.brand_story.settings.motion.options__1.label"
+        },
+        {
+          "value": "float",
+          "label": "t:sections.brand_story.settings.motion.options__2.label"
+        },
+        {
+          "value": "turn",
+          "label": "t:sections.brand_story.settings.motion.options__3.label"
+        }
+      ],
       "default": "float"
     },
-    { "type": "header", "content": "Layout" },
     {
-      "type": "select", "id": "layout", "label": "Desktop layout",
-      "options": [{ "value": "art-left", "label": "Art left" }, { "value": "art-right", "label": "Art right" }],
+      "type": "header",
+      "content": "t:sections.brand_story.settings.header__2.content"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.brand_story.settings.layout.label",
+      "options": [
+        {
+          "value": "art-left",
+          "label": "t:sections.brand_story.settings.layout.options__1.label"
+        },
+        {
+          "value": "art-right",
+          "label": "t:sections.brand_story.settings.layout.options__2.label"
+        }
+      ],
       "default": "art-left"
     },
     {
-      "type": "select", "id": "tone", "label": "Panel colour",
-      "options": [{ "value": "teal", "label": "Teal" }, { "value": "mint", "label": "Mint" }, { "value": "oat", "label": "Oat" }, { "value": "apricot", "label": "Apricot" }],
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.brand_story.settings.tone.label",
+      "options": [
+        {
+          "value": "teal",
+          "label": "t:sections.brand_story.settings.tone.options__1.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.brand_story.settings.tone.options__2.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.brand_story.settings.tone.options__3.label"
+        },
+        {
+          "value": "apricot",
+          "label": "t:sections.brand_story.settings.tone.options__4.label"
+        }
+      ],
       "default": "teal"
     }
   ],
-  "presets": [{ "name": "Brand story" }]
+  "presets": [
+    {
+      "name": "t:sections.brand_story.presets.name"
+    }
+  ]
 }
 {% endschema %}

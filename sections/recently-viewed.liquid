@@ -22,19 +22,52 @@
 
 {% schema %}
 {
-  "name": "Recently viewed",
+  "name": "t:sections.recently_viewed.name",
   "tag": "div",
   "class": "section-recently-viewed",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Still thinking about these?" },
-    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 },
-    { "type": "checkbox", "id": "show_clear", "label": "Show “Clear” link", "default": true },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }],
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.recently_viewed.settings.heading.label",
+      "default": "Still thinking about these?"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:sections.recently_viewed.settings.limit.label",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_clear",
+      "label": "t:sections.recently_viewed.settings.show_clear.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.recently_viewed.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.recently_viewed.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.recently_viewed.settings.tone.options__2.label"
+        }
+      ],
       "default": "cream"
     }
   ],
-  "presets": [{ "name": "Recently viewed" }]
+  "presets": [
+    {
+      "name": "t:sections.recently_viewed.presets.name"
+    }
+  ]
 }
 {% endschema %}

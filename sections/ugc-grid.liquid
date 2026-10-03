@@ -31,40 +31,132 @@
 
 {% schema %}
 {
-  "name": "Community grid",
+  "name": "t:sections.ugc_grid.name",
   "tag": "div",
   "class": "section-ugc",
   "max_blocks": 12,
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "@wildwag" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "A little wild looks good on you." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the pack" },
-    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to your Instagram link in Theme settings." },
     {
-      "type": "select", "id": "columns", "label": "Desktop columns",
-      "options": [{ "value": "4", "label": "4" }, { "value": "6", "label": "6" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.ugc_grid.settings.eyebrow.label",
+      "default": "@wildwag"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.ugc_grid.settings.heading.label",
+      "default": "A little wild looks good on you."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.ugc_grid.settings.button_label.label",
+      "default": "Join the pack"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.ugc_grid.settings.button_link.label",
+      "info": "t:sections.ugc_grid.settings.button_link.info"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.ugc_grid.settings.columns.label",
+      "options": [
+        {
+          "value": "4",
+          "label": "t:sections.ugc_grid.settings.columns.options__1.label"
+        },
+        {
+          "value": "6",
+          "label": "t:sections.ugc_grid.settings.columns.options__2.label"
+        }
+      ],
       "default": "6"
     },
-    { "type": "checkbox", "id": "new_tab", "label": "Open links in a new tab", "default": true },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "mint", "label": "Mint" }, { "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }],
+      "type": "checkbox",
+      "id": "new_tab",
+      "label": "t:sections.ugc_grid.settings.new_tab.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.ugc_grid.settings.tone.label",
+      "options": [
+        {
+          "value": "mint",
+          "label": "t:sections.ugc_grid.settings.tone.options__1.label"
+        },
+        {
+          "value": "cream",
+          "label": "t:sections.ugc_grid.settings.tone.options__2.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.ugc_grid.settings.tone.options__3.label"
+        }
+      ],
       "default": "mint"
     }
   ],
   "blocks": [
     {
-      "type": "tile", "name": "Photo",
+      "type": "tile",
+      "name": "t:sections.ugc_grid.blocks.tile.name",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "Only post photos you have the owner's permission to use." },
-        { "type": "text", "id": "alt", "label": "Description (alt text)" },
-        { "type": "text", "id": "caption", "label": "Caption tag", "info": "e.g. @handle · park day" },
-        { "type": "url", "id": "link", "label": "Link" }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.ugc_grid.blocks.tile.settings.image.label",
+          "info": "t:sections.ugc_grid.blocks.tile.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "t:sections.ugc_grid.blocks.tile.settings.alt.label"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "t:sections.ugc_grid.blocks.tile.settings.caption.label",
+          "info": "t:sections.ugc_grid.blocks.tile.settings.caption.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.ugc_grid.blocks.tile.settings.link.label"
+        }
       ]
     }
   ],
   "presets": [
-    { "name": "Community grid", "blocks": [{ "type": "tile" }, { "type": "tile" }, { "type": "tile" }, { "type": "tile" }, { "type": "tile" }, { "type": "tile" }] }
+    {
+      "name": "t:sections.ugc_grid.presets.name",
+      "blocks": [
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        }
+      ]
+    }
   ]
 }
 {% endschema %}

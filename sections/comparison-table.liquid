@@ -35,38 +35,113 @@
 
 {% schema %}
 {
-  "name": "Comparison table",
+  "name": "t:sections.comparison_table.name",
   "tag": "div",
   "class": "section-comparison",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The WILDWAG difference" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Less fuss. More fetch." },
-    { "type": "text", "id": "us_label", "label": "Your column", "default": "WILDWAG" },
-    { "type": "text", "id": "them_label", "label": "Comparison column", "default": "Typical treats" },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.comparison_table.settings.eyebrow.label",
+      "default": "The WILDWAG difference"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.comparison_table.settings.heading.label",
+      "default": "Less fuss. More fetch."
+    },
+    {
+      "type": "text",
+      "id": "us_label",
+      "label": "t:sections.comparison_table.settings.us_label.label",
+      "default": "WILDWAG"
+    },
+    {
+      "type": "text",
+      "id": "them_label",
+      "label": "t:sections.comparison_table.settings.them_label.label",
+      "default": "Typical treats"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.comparison_table.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.comparison_table.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.comparison_table.settings.tone.options__2.label"
+        }
+      ],
       "default": "cream"
     }
   ],
   "blocks": [
     {
-      "type": "row", "name": "Row",
+      "type": "row",
+      "name": "t:sections.comparison_table.blocks.row.name",
       "settings": [
-        { "type": "text", "id": "feature", "label": "Feature", "default": "Real salmon first" },
-        { "type": "text", "id": "us", "label": "Yours", "default": "Always" },
-        { "type": "text", "id": "them", "label": "Theirs", "default": "Often unclear" }
+        {
+          "type": "text",
+          "id": "feature",
+          "label": "t:sections.comparison_table.blocks.row.settings.feature.label",
+          "default": "Real salmon first"
+        },
+        {
+          "type": "text",
+          "id": "us",
+          "label": "t:sections.comparison_table.blocks.row.settings.us.label",
+          "default": "Always"
+        },
+        {
+          "type": "text",
+          "id": "them",
+          "label": "t:sections.comparison_table.blocks.row.settings.them.label",
+          "default": "Often unclear"
+        }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Comparison table",
+      "name": "t:sections.comparison_table.presets.name",
       "blocks": [
-        { "type": "row", "settings": { "feature": "Real salmon first", "us": "Always", "them": "Often unclear" } },
-        { "type": "row", "settings": { "feature": "Perfect training size", "us": "Tiny and tidy", "them": "Too big or crumbly" } },
-        { "type": "row", "settings": { "feature": "Artificial fillers", "us": "Never", "them": "Commonly used" } },
-        { "type": "row", "settings": { "feature": "Happiness guarantee", "us": "30 days", "them": "Not usually" } }
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Real salmon first",
+            "us": "Always",
+            "them": "Often unclear"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Perfect training size",
+            "us": "Tiny and tidy",
+            "them": "Too big or crumbly"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Artificial fillers",
+            "us": "Never",
+            "them": "Commonly used"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Happiness guarantee",
+            "us": "30 days",
+            "them": "Not usually"
+          }
+        }
       ]
     }
   ]

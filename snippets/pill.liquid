@@ -1,0 +1,12 @@
+{%- comment -%}
+  Pill (option / chip). Renders a link when `href` is given, otherwise a span.
+  Usage: {% render 'pill', label: '300g', href: url, selected: true, soft: true, size: 'sm', label_html: q.styled_text %}
+  `label_html` is output unescaped (e.g. predictive search's styled_text); `label` is escaped.
+{%- endcomment -%}
+{%- capture classes -%}pill{% if soft %} pill--soft{% endif %}{% if size == 'sm' %} pill--sm{% endif %}{% if selected %} is-selected{% endif %}{% if class %} {{ class }}{% endif %}{%- endcapture -%}
+{%- capture text -%}{% if label_html != blank %}{{ label_html }}{% else %}{{ label | escape }}{% endif %}{%- endcapture -%}
+{%- if href != blank -%}
+  <a class="{{ classes }}" href="{{ href }}"{% if selected %} aria-current="true"{% endif %}>{{ text }}</a>
+{%- else -%}
+  <span class="{{ classes }}">{{ text }}</span>
+{%- endif -%}

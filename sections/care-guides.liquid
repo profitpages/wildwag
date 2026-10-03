@@ -59,24 +59,81 @@
 
 {% schema %}
 {
-  "name": "Care guides",
+  "name": "t:sections.care_guides.name",
   "tag": "div",
   "class": "section-care-guides",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Care guides" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Good care looks good on them." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore care guides" },
-    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to the blog." },
-    { "type": "blog", "id": "blog", "label": "Blog" },
-    { "type": "range", "id": "count", "label": "Articles to show", "min": 2, "max": 6, "step": 1, "default": 3 },
-    { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt", "default": true },
-    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": false },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.care_guides.settings.eyebrow.label",
+      "default": "Care guides"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.care_guides.settings.heading.label",
+      "default": "Good care looks good on them."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.care_guides.settings.button_label.label",
+      "default": "Explore care guides"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.care_guides.settings.button_link.label",
+      "info": "t:sections.care_guides.settings.button_link.info"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "t:sections.care_guides.settings.blog.label"
+    },
+    {
+      "type": "range",
+      "id": "count",
+      "label": "t:sections.care_guides.settings.count.label",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "t:sections.care_guides.settings.show_excerpt.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "t:sections.care_guides.settings.show_date.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.care_guides.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.care_guides.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.care_guides.settings.tone.options__2.label"
+        }
+      ],
       "default": "cream"
     }
   ],
-  "presets": [{ "name": "Care guides" }]
+  "presets": [
+    {
+      "name": "t:sections.care_guides.presets.name"
+    }
+  ]
 }
 {% endschema %}

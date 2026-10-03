@@ -22,29 +22,102 @@
 
 {% schema %}
 {
-  "name": "Newsletter",
+  "name": "t:sections.newsletter.name",
   "tag": "div",
   "class": "section-newsletter",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "A note for your inbox" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Join the pack, get 10% off." },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Good pet days, gentle care ideas, and first dibs on fresh WILDWAG drops.</p>" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get 10% off" },
-    { "type": "text", "id": "success", "label": "Success message", "info": "Defaults to the theme's language file text." },
-    { "type": "richtext", "id": "fine_print", "label": "Fine print", "info": "e.g. how the discount is delivered, unsubscribe note." },
-    { "type": "image_picker", "id": "image", "label": "Image" },
     {
-      "type": "select", "id": "media_style", "label": "Image style",
-      "options": [{ "value": "cutout", "label": "Cut-out (no frame)" }, { "value": "rounded", "label": "Rounded photo" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.newsletter.settings.eyebrow.label",
+      "default": "A note for your inbox"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.newsletter.settings.heading.label",
+      "default": "Join the pack, get 10% off."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.newsletter.settings.text.label",
+      "default": "<p>Good pet days, gentle care ideas, and first dibs on fresh WILDWAG drops.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.newsletter.settings.button_label.label",
+      "default": "Get 10% off"
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "t:sections.newsletter.settings.success.label",
+      "info": "t:sections.newsletter.settings.success.info"
+    },
+    {
+      "type": "richtext",
+      "id": "fine_print",
+      "label": "t:sections.newsletter.settings.fine_print.label",
+      "info": "t:sections.newsletter.settings.fine_print.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.newsletter.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "media_style",
+      "label": "t:sections.newsletter.settings.media_style.label",
+      "options": [
+        {
+          "value": "cutout",
+          "label": "t:sections.newsletter.settings.media_style.options__1.label"
+        },
+        {
+          "value": "rounded",
+          "label": "t:sections.newsletter.settings.media_style.options__2.label"
+        }
+      ],
       "default": "cutout"
     },
-    { "type": "checkbox", "id": "float", "label": "Gentle float animation", "default": true },
     {
-      "type": "select", "id": "tone", "label": "Panel colour",
-      "options": [{ "value": "teal", "label": "Teal" }, { "value": "oat", "label": "Oat" }, { "value": "mint", "label": "Mint" }, { "value": "apricot", "label": "Apricot" }],
+      "type": "checkbox",
+      "id": "float",
+      "label": "t:sections.newsletter.settings.float.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.newsletter.settings.tone.label",
+      "options": [
+        {
+          "value": "teal",
+          "label": "t:sections.newsletter.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.newsletter.settings.tone.options__2.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.newsletter.settings.tone.options__3.label"
+        },
+        {
+          "value": "apricot",
+          "label": "t:sections.newsletter.settings.tone.options__4.label"
+        }
+      ],
       "default": "teal"
     }
   ],
-  "presets": [{ "name": "Newsletter" }]
+  "presets": [
+    {
+      "name": "t:sections.newsletter.presets.name"
+    }
+  ]
 }
 {% endschema %}

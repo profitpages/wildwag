@@ -2,6 +2,8 @@
 // Checks what Theme Check misses: template/section-group settings vs schemas, select/range/scheme values,
 // preset settings, empty defaults, option-label length, missing translation keys and undefined global settings.
 const fs = require('fs');
+const schemaLocale = (() => { try { return JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'locales', 'en.default.schema.json'), 'utf8')); } catch { return {}; } })();
+const tr = (v) => (v.startsWith('t:') ? v.slice(2).split('.').reduce((o, k) => (o == null ? undefined : o[k]), schemaLocale) : v);
 const path = require('path');
 const errs = [];
 const schemas = {};
@@ -22,7 +24,11 @@ const check = (where, def, val) => {
   if (def.type === 'range' && (val < def.min || val > def.max || (val - def.min) % def.step !== 0)) errs.push(`${where}: range ${val} invalid`);
 };
 const labels = (where, s) => {
-  (s.options || []).forEach((o) => { if (String(o.label).length > 50) errs.push(`${where}: option label >50 chars`); });
+  (s.options || []).forEach((o) => {
+    const label = tr(String(o.label));
+    if (label === undefined) errs.push(`${where}: missing translation ${o.label}`);
+    else if (label.length > 50) errs.push(`${where}: option label >50 chars`);
+  });
   if (s.default === '' && TEXTY.includes(s.type)) errs.push(`${where}: empty default`);
   if (s.type === 'range' && (s.max - s.min) / s.step > 101) errs.push(`${where}: range >101 steps`);
 };

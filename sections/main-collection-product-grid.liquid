@@ -182,36 +182,128 @@
 
 {% schema %}
 {
-  "name": "Product grid",
+  "name": "t:sections.main_collection_product_grid.name",
   "class": "section-collection-grid",
   "settings": [
-    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 16 },
     {
-      "type": "select", "id": "columns", "label": "Desktop columns",
-      "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }],
+      "type": "range",
+      "id": "per_page",
+      "label": "t:sections.main_collection_product_grid.settings.per_page.label",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "t:sections.main_collection_product_grid.settings.columns.label",
+      "options": [
+        {
+          "value": "3",
+          "label": "t:sections.main_collection_product_grid.settings.columns.options__1.label"
+        },
+        {
+          "value": "4",
+          "label": "t:sections.main_collection_product_grid.settings.columns.options__2.label"
+        }
+      ],
       "default": "4"
     },
     {
-      "type": "select", "id": "pagination", "label": "Pagination",
-      "options": [{ "value": "load_more", "label": "Load more button" }, { "value": "numbers", "label": "Page numbers" }],
+      "type": "select",
+      "id": "pagination",
+      "label": "t:sections.main_collection_product_grid.settings.pagination.label",
+      "options": [
+        {
+          "value": "load_more",
+          "label": "t:sections.main_collection_product_grid.settings.pagination.options__1.label"
+        },
+        {
+          "value": "numbers",
+          "label": "t:sections.main_collection_product_grid.settings.pagination.options__2.label"
+        }
+      ],
       "default": "load_more"
     },
-    { "type": "checkbox", "id": "sticky_toolbar", "label": "Sticky toolbar", "default": true },
-    { "type": "header", "content": "Filtering & sorting" },
-    { "type": "checkbox", "id": "enable_filtering", "label": "Enable filtering", "default": true, "info": "Set up filters with the Shopify Search & Discovery app." },
-    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true },
-    { "type": "range", "id": "open_filters", "label": "Filter groups open by default", "min": 0, "max": 6, "step": 1, "default": 2 },
-    { "type": "text", "id": "quick_filter", "label": "Quick-filter chips: filter name", "default": "Product type", "info": "Shows that filter's values as one-tap chips under the toolbar. Must match a filter name in Search & Discovery." },
-    { "type": "text", "id": "quick_all_label", "label": "“All” chip label", "info": "Defaults to the collection title." }
+    {
+      "type": "checkbox",
+      "id": "sticky_toolbar",
+      "label": "t:sections.main_collection_product_grid.settings.sticky_toolbar.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main_collection_product_grid.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:sections.main_collection_product_grid.settings.enable_filtering.label",
+      "default": true,
+      "info": "t:sections.main_collection_product_grid.settings.enable_filtering.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:sections.main_collection_product_grid.settings.enable_sorting.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "open_filters",
+      "label": "t:sections.main_collection_product_grid.settings.open_filters.label",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "text",
+      "id": "quick_filter",
+      "label": "t:sections.main_collection_product_grid.settings.quick_filter.label",
+      "default": "Product type",
+      "info": "t:sections.main_collection_product_grid.settings.quick_filter.info"
+    },
+    {
+      "type": "text",
+      "id": "quick_all_label",
+      "label": "t:sections.main_collection_product_grid.settings.quick_all_label.label",
+      "info": "t:sections.main_collection_product_grid.settings.quick_all_label.info"
+    }
   ],
   "blocks": [
     {
-      "type": "promo", "name": "Inline note", "limit": 1,
+      "type": "promo",
+      "name": "t:sections.main_collection_product_grid.blocks.promo.name",
+      "limit": 1,
       "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "Made for everyday adventures" },
-        { "type": "text", "id": "link_label", "label": "Link label", "default": "Explore every essential" },
-        { "type": "url", "id": "link", "label": "Link" },
-        { "type": "range", "id": "position", "label": "Show after product", "min": 2, "max": 12, "step": 1, "default": 4 }
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.main_collection_product_grid.blocks.promo.settings.text.label",
+          "default": "Made for everyday adventures"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.main_collection_product_grid.blocks.promo.settings.link_label.label",
+          "default": "Explore every essential"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.main_collection_product_grid.blocks.promo.settings.link.label"
+        },
+        {
+          "type": "range",
+          "id": "position",
+          "label": "t:sections.main_collection_product_grid.blocks.promo.settings.position.label",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "default": 4
+        }
       ]
     }
   ]

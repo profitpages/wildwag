@@ -8,10 +8,15 @@
 
 {% schema %}
 {
-  "name": "Page",
+  "name": "t:sections.main_page.name",
   "class": "section-main-page",
   "settings": [
-    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true }
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "t:sections.main_page.settings.show_breadcrumbs.label",
+      "default": true
+    }
   ]
 }
 {% endschema %}

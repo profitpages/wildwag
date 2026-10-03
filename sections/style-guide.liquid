@@ -101,16 +101,40 @@
 
 {% schema %}
 {
-  "name": "Style guide",
+  "name": "t:sections.style_guide.name",
   "class": "section-style-guide",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Wildwag brand system" },
     {
-      "type": "select", "id": "tone", "label": "Background",
-      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }, { "value": "mint", "label": "Mint" }],
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.style_guide.settings.heading.label",
+      "default": "Wildwag brand system"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.style_guide.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.style_guide.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.style_guide.settings.tone.options__2.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.style_guide.settings.tone.options__3.label"
+        }
+      ],
       "default": "cream"
     }
   ],
-  "presets": [{ "name": "Style guide" }]
+  "presets": [
+    {
+      "name": "t:sections.style_guide.presets.name"
+    }
+  ]
 }
 {% endschema %}

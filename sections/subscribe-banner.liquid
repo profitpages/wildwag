@@ -21,29 +21,102 @@
 
 {% schema %}
 {
-  "name": "Subscribe banner",
+  "name": "t:sections.subscribe_banner.name",
   "tag": "div",
   "class": "section-subscribe-banner",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Delivery, made happier" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Save 15% on every delivery" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Their favourites, right on time. Pause or skip whenever life gets wonderfully messy.</p>" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Build a happy box" },
-    { "type": "url", "id": "button_link", "label": "Button link", "info": "Point this at a subscription product or collection." },
-    { "type": "image_picker", "id": "image", "label": "Image" },
     {
-      "type": "select", "id": "media_style", "label": "Image style",
-      "options": [{ "value": "cutout", "label": "Cut-out (no frame)" }, { "value": "rounded", "label": "Rounded photo" }],
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.subscribe_banner.settings.eyebrow.label",
+      "default": "Delivery, made happier"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.subscribe_banner.settings.heading.label",
+      "default": "Save 15% on every delivery"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.subscribe_banner.settings.text.label",
+      "default": "<p>Their favourites, right on time. Pause or skip whenever life gets wonderfully messy.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.subscribe_banner.settings.button_label.label",
+      "default": "Build a happy box"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.subscribe_banner.settings.button_link.label",
+      "info": "t:sections.subscribe_banner.settings.button_link.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.subscribe_banner.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "media_style",
+      "label": "t:sections.subscribe_banner.settings.media_style.label",
+      "options": [
+        {
+          "value": "cutout",
+          "label": "t:sections.subscribe_banner.settings.media_style.options__1.label"
+        },
+        {
+          "value": "rounded",
+          "label": "t:sections.subscribe_banner.settings.media_style.options__2.label"
+        }
+      ],
       "default": "rounded"
     },
-    { "type": "checkbox", "id": "tilt", "label": "Playful tilt", "default": true },
-    { "type": "checkbox", "id": "float", "label": "Gentle float animation", "default": true },
     {
-      "type": "select", "id": "tone", "label": "Panel colour",
-      "options": [{ "value": "apricot", "label": "Apricot" }, { "value": "mint", "label": "Mint" }, { "value": "oat", "label": "Oat" }, { "value": "teal", "label": "Teal" }],
+      "type": "checkbox",
+      "id": "tilt",
+      "label": "t:sections.subscribe_banner.settings.tilt.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "float",
+      "label": "t:sections.subscribe_banner.settings.float.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.subscribe_banner.settings.tone.label",
+      "options": [
+        {
+          "value": "apricot",
+          "label": "t:sections.subscribe_banner.settings.tone.options__1.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.subscribe_banner.settings.tone.options__2.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.subscribe_banner.settings.tone.options__3.label"
+        },
+        {
+          "value": "teal",
+          "label": "t:sections.subscribe_banner.settings.tone.options__4.label"
+        }
+      ],
       "default": "apricot"
     }
   ],
-  "presets": [{ "name": "Subscribe banner" }]
+  "presets": [
+    {
+      "name": "t:sections.subscribe_banner.presets.name"
+    }
+  ]
 }
 {% endschema %}
