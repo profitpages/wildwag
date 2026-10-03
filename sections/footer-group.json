@@ -1,1 +1,24 @@
-{ "type": "footer", "name": "Footer group", "sections": {}, "order": [] }
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": { "type": "menu", "settings": { "heading": "Shop", "menu": "footer" } },
+        "help": { "type": "menu", "settings": { "heading": "Help", "menu": "help" } },
+        "follow": { "type": "social", "settings": { "heading": "Follow" } }
+      },
+      "block_order": ["shop", "help", "follow"],
+      "settings": {
+        "tagline": "<p>Everyday adventures, happier tails.</p>",
+        "show_social": false,
+        "signoff": "Made for tiny moments & big love.",
+        "show_payment": true,
+        "show_policies": true,
+        "show_localization": true
+      }
+    }
+  },
+  "order": ["footer"]
+}

@@ -1,0 +1,8 @@
+{%- comment -%} Section Rendering API target: product recommendations for the cart drawer upsell. {%- endcomment -%}
+{%- if recommendations.performed and recommendations.products_count > 0 -%}
+  {%- render 'cart-upsell', products: recommendations.products -%}
+{%- endif -%}
+
+{% schema %}
+{ "name": "Cart upsell", "settings": [] }
+{% endschema %}

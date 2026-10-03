@@ -1,0 +1,143 @@
+{%- comment -%}
+  Footer — teal panel: wordmark + tagline, link lists (accordions on mobile), optional newsletter and socials,
+  then payment icons, country/language selectors, copyright and a handwritten sign-off.
+{%- endcomment -%}
+{{ 'component-footer.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign social_names = 'instagram,tiktok,pinterest,facebook,youtube' | split: ','
+-%}
+<footer class="site-footer tone-teal">
+  <div class="page-width">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="wordmark" href="{{ routes.root_url }}">
+          {%- if settings.logo_inverse != blank -%}
+            {%- assign inv_h = settings.logo_width | divided_by: settings.logo_inverse.aspect_ratio | round -%}
+            {{ settings.logo_inverse | image_url: width: 480 | image_tag: width: settings.logo_width, height: inv_h, alt: shop.name, loading: 'lazy', class: 'wordmark__img' }}
+          {%- else -%}
+            <span class="wordmark__text">{{ shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+        {%- if s.tagline != blank -%}<div class="rte site-footer__tagline">{{ s.tagline }}</div>{%- endif -%}
+        {%- if s.show_social -%}
+          <ul class="site-footer__socials" role="list">
+            {%- for name in social_names -%}
+              {%- assign key = 'social_' | append: name -%}
+              {%- if settings[key] != blank -%}
+                <li><a class="site-footer__social" href="{{ settings[key] }}" target="_blank" rel="noopener">{% render 'icon', name: name, size: 20 %}<span class="visually-hidden">{{ name | capitalize }} ({{ 'general.opens_new_window' | t }})</span></a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            {%- if block.settings.menu.links.size > 0 or request.design_mode -%}
+              <details class="site-footer__col" data-footer-accordion open {{ block.shopify_attributes }}>
+                <summary class="site-footer__heading">{{ block.settings.heading | escape }}<span class="accordion__icon" aria-hidden="true"></span></summary>
+                <ul class="site-footer__links" role="list">
+                  {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+                </ul>
+              </details>
+            {%- endif -%}
+          {%- when 'social' -%}
+            {%- assign has_social = false -%}
+            {%- for name in social_names -%}{%- assign key = 'social_' | append: name -%}{%- if settings[key] != blank -%}{%- assign has_social = true -%}{%- endif -%}{%- endfor -%}
+            {%- if has_social or request.design_mode -%}
+            <details class="site-footer__col" data-footer-accordion open {{ block.shopify_attributes }}>
+              <summary class="site-footer__heading">{{ block.settings.heading | escape }}<span class="accordion__icon" aria-hidden="true"></span></summary>
+              <ul class="site-footer__links" role="list">
+                {%- for name in social_names -%}
+                  {%- assign key = 'social_' | append: name -%}
+                  {%- if settings[key] != blank -%}<li><a href="{{ settings[key] }}" target="_blank" rel="noopener">{{ name | capitalize }}<span class="visually-hidden"> ({{ 'general.opens_new_window' | t }})</span></a></li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </details>
+            {%- endif -%}
+          {%- when 'text' -%}
+            <div class="site-footer__col site-footer__col--text" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<h2 class="site-footer__heading">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+              <div class="rte site-footer__text">{{ block.settings.text }}</div>
+            </div>
+          {%- when 'newsletter' -%}
+            <div class="site-footer__col site-footer__col--newsletter" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<h2 class="site-footer__heading">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+              {%- render 'newsletter-form', form_id: block.id, button_label: block.settings.button_label, compact: true -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}{% if s.show_policies %}{% for policy in shop.policies %} · <a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endfor %}{% endif %}</p>
+      {%- if s.show_localization -%}
+        {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+          {%- form 'localization', class: 'site-footer__localize' -%}
+            {%- if localization.available_countries.size > 1 -%}
+              <label class="visually-hidden" for="FooterCountry">{{ 'sections.footer.country' | t }}</label>
+              <select class="select site-footer__select" id="FooterCountry" name="country_code" data-autosubmit>
+                {%- for c in localization.available_countries -%}<option value="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.name }} ({{ c.currency.iso_code }} {{ c.currency.symbol }})</option>{%- endfor -%}
+              </select>
+            {%- endif -%}
+            {%- if localization.available_languages.size > 1 -%}
+              <label class="visually-hidden" for="FooterLanguage">{{ 'sections.footer.language' | t }}</label>
+              <select class="select site-footer__select" id="FooterLanguage" name="locale_code" data-autosubmit>
+                {%- for l in localization.available_languages -%}<option value="{{ l.iso_code }}" lang="{{ l.iso_code }}"{% if l.iso_code == localization.language.iso_code %} selected{% endif %}>{{ l.endonym_name | capitalize }}</option>{%- endfor -%}
+              </select>
+            {%- endif -%}
+            <noscript><button class="button button--cream button--sm" type="submit">{{ 'general.update' | t }}</button></noscript>
+          {%- endform -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
+        <ul class="site-footer__pay" role="list" aria-label="{{ 'sections.footer.payment' | t }}">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'pay-icon' }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.signoff != blank -%}<p class="site-footer__signoff">{{ s.signoff | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "richtext", "id": "tagline", "label": "Tagline", "default": "<p>Everyday adventures, happier tails.</p>" },
+    { "type": "checkbox", "id": "show_social", "label": "Show social icons under the tagline", "default": false, "info": "Add links in Theme settings › Social media." },
+    { "type": "text", "id": "signoff", "label": "Handwritten sign-off", "default": "Made for tiny moments & big love." },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true },
+    { "type": "checkbox", "id": "show_policies", "label": "Show policy links", "default": true },
+    { "type": "checkbox", "id": "show_localization", "label": "Show country / language selectors", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "menu", "name": "Link list",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    { "type": "social", "name": "Social links", "limit": 1, "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Follow" }] },
+    {
+      "type": "text", "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Say hello" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Questions about treats, toys or an order? We reply within one business day.</p>" }
+      ]
+    },
+    {
+      "type": "newsletter", "name": "Newsletter", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Join the pack" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Join" }
+      ]
+    }
+  ]
+}
+{% endschema %}

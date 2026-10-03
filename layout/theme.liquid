@@ -67,7 +67,7 @@
     {% sections 'footer-group' %}
 
     {%- if settings.cart_type == 'drawer' -%}
-      {%- render 'cart-drawer' -%}
+      {% section 'cart-drawer' %}
     {%- endif -%}
     {%- if settings.predictive_search -%}
       {%- render 'search-modal' -%}

@@ -1,0 +1,29 @@
+/* Search overlay + predictive results */
+.search-modal { width: min(720px, calc(100% - 24px)); max-height: min(86vh, 820px); margin: 80px auto auto; padding: 0; border: 0; border-radius: var(--radius-panel); box-shadow: var(--shadow-lift); }
+.search-modal::backdrop { background: rgba(var(--rgb-ink), .4); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.motion-on .search-modal[open] { animation: rise .35s var(--ease-out); }
+predictive-search { display: block; }
+.search-modal__inner { padding: 24px; }
+.search-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.search-modal__form { position: relative; }
+.search-modal__icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--color-teal); pointer-events: none; display: grid; }
+.search-modal__input { min-height: 56px; padding-left: 52px; font-size: calc(1.0625rem * var(--body-scale)); }
+.predictive:not(:empty) { margin-top: 20px; }
+.predictive__inner { display: grid; gap: 22px; }
+.predictive__group { display: grid; gap: 10px; }
+.predictive__products { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
+.predictive__product { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 18px; text-decoration: none; }
+.predictive__product:hover, .predictive__product:focus-visible, [aria-selected='true'] > .predictive__product { background: var(--color-oat); }
+.predictive__thumb { position: relative; flex: 0 0 64px; width: 64px; height: 64px; overflow: hidden; border-radius: 14px; background: var(--color-mint); }
+.predictive__thumb img, .predictive__thumb .placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.predictive__meta { display: grid; gap: 2px; }
+.predictive__title { font-weight: 700; color: var(--color-teal); }
+.predictive__meta .price { font-size: var(--fs-small); }
+.predictive__links { display: grid; gap: 2px; }
+.predictive__links a { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--color-teal); font-weight: 600; text-decoration: none; }
+.predictive__links a:hover { text-decoration: underline; }
+.predictive__empty { color: var(--muted); }
+@media (max-width: 749px) {
+  .search-modal { margin-top: 12px; width: calc(100% - 16px); }
+  .search-modal__inner { padding: 18px; }
+}

@@ -1,0 +1,34 @@
+{%- comment -%} Upsell rail in the cart drawer: small product rows with a one-tap add. {%- endcomment -%}
+{%- assign shown = 0 -%}
+{%- capture rows -%}
+  {%- for p in products limit: 4 -%}
+    {%- assign in_cart = false -%}
+    {%- for item in cart.items -%}{%- if item.product_id == p.id -%}{%- assign in_cart = true -%}{%- endif -%}{%- endfor -%}
+    {%- if in_cart == false and p.available -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li class="upsell">
+        <a class="upsell__media" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+          {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', widths: '80, 160', sizes: '64px' }}{%- else -%}{%- render 'media', placeholder: 'product' -%}{%- endif -%}
+        </a>
+        <div class="upsell__info">
+          <a class="upsell__title" href="{{ p.url }}">{{ p.title | escape }}</a>
+          {%- render 'price', product: p -%}
+        </div>
+        {%- if p.has_only_default_variant -%}
+          {%- form 'product', p, class: 'upsell__form', data-product-form: '' -%}
+            <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+            <button class="round-button upsell__add" type="submit" name="add" aria-label="{{ 'products.product.quick_add_title' | t: title: p.title | escape }}">{% render 'icon', name: 'plus', size: 18 %}</button>
+          {%- endform -%}
+        {%- else -%}
+          <a class="round-button upsell__add" href="{{ p.url }}" aria-label="{{ 'products.product.choose_options' | t }} — {{ p.title | escape }}">{% render 'icon', name: 'arrow-right', size: 18 %}</a>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+  <div class="cart-upsell">
+    <p class="eyebrow">{{ 'cart.upsell' | t }}</p>
+    <ul class="upsell-list" role="list">{{ rows }}</ul>
+  </div>
+{%- endif -%}

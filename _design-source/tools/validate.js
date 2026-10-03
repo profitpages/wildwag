@@ -12,7 +12,7 @@ for (const f of fs.readdirSync('sections').filter((n) => n.endsWith('.liquid')))
   try { schemas[f.replace('.liquid', '')] = JSON.parse(m[1]); } catch (e) { errs.push(`${f}: schema JSON ${e.message}`); }
 }
 const data = JSON.parse(fs.readFileSync('config/settings_data.json', 'utf8'));
-const schemeIds = new Set(Object.keys(data.current.color_schemes));
+const schemeIds = new Set(Object.keys(data.current.color_schemes || {}));
 const byId = (arr) => new Map((arr || []).filter((s) => s.id).map((s) => [s.id, s]));
 const TEXTY = ['text', 'textarea', 'richtext', 'inline_richtext', 'url', 'html', 'liquid'];
 const check = (where, def, val) => {

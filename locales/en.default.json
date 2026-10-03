@@ -95,6 +95,62 @@
       "card_note": "Soft shadow only — no hard borders.",
       "accordion": "Accordion · tap to open",
       "accordion_body": "Native details element with a smooth height animation where supported."
+    },
+    "announcement": {
+      "label": "Announcements",
+      "previous": "Previous announcement",
+      "next": "Next announcement"
+    },
+    "header": {
+      "view_all": "Shop all {{ title }}"
+    },
+    "footer": {
+      "country": "Country/region",
+      "language": "Language",
+      "payment": "Payment methods"
     }
+  },
+  "customer": {
+    "account": {
+      "title": "Account"
+    },
+    "login": {
+      "title": "Log in"
+    }
+  },
+  "cart": {
+    "title": "Your cart",
+    "note": "Add a note for us",
+    "checkout": "Check out securely",
+    "view_cart": "View cart",
+    "continue": "Keep shopping",
+    "empty": {
+      "title": "Your cart is feeling lonely",
+      "text": "Fill it with treats, toys and little everyday joys.",
+      "cta": "Shop bestsellers"
+    },
+    "remove": "Remove",
+    "remove_title": "Remove {{ title }}",
+    "upsell": "Pairs well with",
+    "items_subtotal": "Items",
+    "discounts": "Discounts",
+    "subtotal": "Subtotal",
+    "taxes_included": "Taxes included. Shipping calculated at checkout.",
+    "taxes_at_checkout": "Taxes and shipping calculated at checkout.",
+    "shipping": {
+      "threshold": "Free shipping over {{ amount }}",
+      "remaining": "You’re {{ amount }} away from free shipping",
+      "unlocked": "You’ve unlocked free shipping!",
+      "progress": "Free shipping progress"
+    }
+  },
+  "search": {
+    "modal_title": "Search",
+    "placeholder": "Search treats, toys & care",
+    "no_results": "No results for “{{ terms }}” — try a different word.",
+    "suggestions": "Suggestions",
+    "products": "Products",
+    "more": "Collections, pages & guides",
+    "view_all": "See all results for “{{ terms }}”"
   }
 }

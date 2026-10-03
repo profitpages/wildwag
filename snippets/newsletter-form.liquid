@@ -1,0 +1,32 @@
+{%- comment -%}
+  Shopify customer newsletter form (subscribers get the 'newsletter' tag + email marketing consent).
+  Usage: {% render 'newsletter-form', form_id: section.id, button_label: '...', placeholder: '...', success: '...', compact: false, show_label: true %}
+{%- endcomment -%}
+{%- liquid
+  assign nl_id = 'Newsletter-' | append: form_id
+  assign btn = button_label
+  if btn == blank
+    assign btn = 'newsletter.button' | t
+  endif
+  assign ph = placeholder
+  if ph == blank
+    assign ph = 'newsletter.placeholder' | t
+  endif
+  assign ok = success
+  if ok == blank
+    assign ok = 'newsletter.success' | t
+  endif
+-%}
+{%- form 'customer', id: nl_id, class: 'newsletter-form' -%}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  {%- if form.posted_successfully? -%}
+    <p class="form-message" role="status" tabindex="-1" autofocus>{% render 'icon', name: 'check-circle', size: 18 %}{{ ok | escape }}</p>
+  {%- else -%}
+    <label class="{% if show_label %}label newsletter-form__label{% else %}visually-hidden{% endif %}" for="{{ nl_id }}-email">{{ 'newsletter.label' | t }}</label>
+    <div class="newsletter-form__row{% if compact %} newsletter-form__row--compact{% endif %}">
+      <input class="input" id="{{ nl_id }}-email" type="email" name="contact[email]" autocomplete="email" required placeholder="{{ ph | escape }}"{% if form.errors %} aria-invalid="true" aria-describedby="{{ nl_id }}-error"{% endif %}>
+      <button class="button button--primary" type="submit">{{ btn | escape }}</button>
+    </div>
+    {%- if form.errors -%}<p class="form-message form-message--error" id="{{ nl_id }}-error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+  {%- endif -%}
+{%- endform -%}

@@ -261,3 +261,6 @@ input:focus-visible + .pill { outline: 3px solid var(--color-apricot); outline-o
 @media (max-width: 989px) { .desktop-only { display: none !important; } }
 @media (min-width: 990px) { .mobile-only { display: none !important; } }
 @media print { .site-header, .site-footer, .announcement, .cart-drawer, .sticky-atc { display: none !important; } }
+
+/* Scroll lock while a modal dialog (drawer, search) is open */
+html.is-locked { overflow: hidden; scrollbar-gutter: stable; }

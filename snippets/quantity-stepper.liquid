@@ -1,0 +1,10 @@
+{%- comment -%}
+  Quantity stepper (oat pill, − / input / +). Used by the product form and cart lines.
+  Usage: {% render 'quantity-stepper', id: 'x', name: 'quantity', value: 1, min: 1, max: 99, line: n, label: product.title, small: false, form: 'form-id' %}
+{%- endcomment -%}
+<quantity-stepper class="qty{% if small %} qty--sm{% endif %}">
+  <button class="qty__btn" type="button" name="minus" aria-label="{{ 'products.product.quantity_decrease' | t: product: label | escape }}">{% render 'icon', name: 'minus', size: 16 %}</button>
+  <label class="visually-hidden" for="{{ id }}">{{ 'products.product.quantity' | t }}</label>
+  <input class="qty__input" type="number" id="{{ id }}" name="{{ name | default: 'quantity' }}" value="{{ value | default: 1 }}" min="{{ min | default: 1 }}"{% if max %} max="{{ max }}"{% endif %} inputmode="numeric"{% if form %} form="{{ form }}"{% endif %}{% if line %} data-line="{{ line }}"{% endif %}>
+  <button class="qty__btn" type="button" name="plus" aria-label="{{ 'products.product.quantity_increase' | t: product: label | escape }}">{% render 'icon', name: 'plus', size: 16 %}</button>
+</quantity-stepper>

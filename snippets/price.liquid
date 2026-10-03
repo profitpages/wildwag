@@ -1,0 +1,48 @@
+{%- comment -%}
+  Price with compare-at and an optional Save % chip. Data comes from the product/variant.
+  Usage: {% render 'price', product: product, variant: variant, size: 'lg', show_save: true, selling_plan: plan %}
+{%- endcomment -%}
+{%- liquid
+  if variant
+    assign target = variant
+    assign price = variant.price
+    assign compare = variant.compare_at_price
+  else
+    assign target = product
+    assign price = product.price
+    assign compare = product.compare_at_price
+  endif
+  if selling_plan
+    for alloc in variant.selling_plan_allocations
+      if alloc.selling_plan.id == selling_plan.id
+        assign compare = alloc.compare_at_price
+        assign price = alloc.price
+      endif
+    endfor
+  endif
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+  endif
+  assign varies = false
+  if variant == blank and product.price_varies
+    assign varies = true
+  endif
+-%}
+<div class="price{% if size %} price--{{ size }}{% endif %}{% if on_sale %} price--sale{% endif %}">
+  {%- if on_sale -%}<span class="visually-hidden">{{ 'products.product.sale_price' | t }}</span>{%- endif -%}
+  <span class="price__current">
+    {%- if varies -%}{%- assign from_price = price | money -%}{{ 'products.product.from_price' | t: price: from_price }}{%- else -%}{{ price | money }}{%- endif -%}
+  </span>
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+    <s class="price__compare">{{ compare | money }}</s>
+    {%- if show_save -%}
+      {%- assign pct = compare | minus: price | times: 100.0 | divided_by: compare | round -%}
+      <span class="chip-save">{{ 'products.product.save_percent' | t: percent: pct }}</span>
+    {%- endif -%}
+  {%- endif -%}
+  {%- if target.unit_price_measurement -%}
+    <small class="price__unit">{{ target.unit_price | money }}/{% if target.unit_price_measurement.reference_value != 1 %}{{ target.unit_price_measurement.reference_value }}{% endif %}{{ target.unit_price_measurement.reference_unit }}</small>
+  {%- endif -%}
+</div>

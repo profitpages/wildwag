@@ -1,0 +1,168 @@
+{%- comment -%}
+  Header — sticky glass bar. Wordmark (or logo), navigation from a Shopify menu (dropdowns; a third level or a
+  "Mega menu promo" block turns a top-level item into a mega menu), search (predictive), account and cart count.
+  Mobile: logo + search/cart/menu; navigation moves into a slide-in drawer.
+{%- endcomment -%}
+{{ 'component-header.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign menu = s.menu
+-%}
+<site-header class="site-header site-header--logo-{{ s.logo_position }}{% if s.sticky %} site-header--sticky{% endif %}" data-sticky="{{ s.sticky }}">
+  <div class="site-header__inner page-width">
+    <button class="icon-button site-header__burger" type="button" aria-controls="MenuDrawer" aria-expanded="false" data-menu-open>
+      {%- render 'icon', name: 'menu', size: 22 -%}<span class="visually-hidden">{{ 'general.menu' | t }}</span>
+    </button>
+
+    {%- capture logo_html -%}
+      <a class="wordmark" href="{{ routes.root_url }}">
+        {%- if settings.logo != blank -%}
+          {%- assign logo_h = settings.logo_width | divided_by: settings.logo.aspect_ratio | round -%}
+          {{ settings.logo | image_url: width: 480 | image_tag: width: settings.logo_width, height: logo_h, alt: shop.name, loading: 'eager', widths: '160, 240, 320, 480', class: 'wordmark__img' }}
+        {%- else -%}
+          <span class="wordmark__text">{{ shop.name | escape }}</span>
+        {%- endif -%}
+      </a>
+    {%- endcapture -%}
+    <div class="site-header__logo">{{ logo_html }}</div>
+
+    <nav class="site-nav" aria-label="{{ 'accessibility.primary_navigation' | t }}">
+      <ul class="site-nav__list" role="list">
+        {%- for link in menu.links -%}
+          {%- liquid
+            assign promo = nil
+            for block in section.blocks
+              assign target = block.settings.menu_item | downcase | strip
+              assign title_down = link.title | downcase | strip
+              if target == title_down
+                assign promo = block
+              endif
+            endfor
+            assign is_mega = false
+            for child in link.links
+              if child.links.size > 0
+                assign is_mega = true
+              endif
+            endfor
+            if promo
+              assign is_mega = true
+            endif
+          -%}
+          <li class="site-nav__item">
+            {%- if link.links.size > 0 -%}
+              <details class="site-nav__dropdown{% if is_mega %} site-nav__dropdown--mega{% endif %}" data-dropdown>
+                <summary class="site-nav__link{% if link.child_active %} is-active{% endif %}">{{ link.title | escape }}{% render 'icon', name: 'chevron-down', size: 14 %}</summary>
+                <div class="site-nav__panel">
+                  <div class="site-nav__panel-inner{% if is_mega %} page-width{% endif %}">
+                    <ul class="site-nav__cols" role="list">
+                      {%- for child in link.links -%}
+                        <li>
+                          <a class="site-nav__child{% if child.links.size > 0 %} site-nav__child--head{% endif %}" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                          {%- if child.links.size > 0 -%}
+                            <ul class="site-nav__grand" role="list">
+                              {%- for grand in child.links -%}<li><a href="{{ grand.url }}"{% if grand.current %} aria-current="page"{% endif %}>{{ grand.title | escape }}</a></li>{%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                    {%- if promo -%}
+                      <a class="site-nav__promo" href="{{ promo.settings.link | default: link.url }}" {{ promo.shopify_attributes }}>
+                        <span class="media site-nav__promo-media">{%- render 'media', image: promo.settings.image, sizes: '300px', max: 600, placeholder: 'lifestyle', label: 'Menu promo' -%}</span>
+                        {%- if promo.settings.kicker != blank -%}<span class="eyebrow">{{ promo.settings.kicker | escape }}</span>{%- endif -%}
+                        <span class="h4">{{ promo.settings.heading | escape }}</span>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </details>
+            {%- else -%}
+              <a class="site-nav__link{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="site-header__icons">
+      {%- if s.show_search -%}
+        <a class="icon-button" href="{{ routes.search_url }}" data-search-open aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search', size: 21 %}</a>
+      {%- endif -%}
+      {%- if shop.customer_accounts_enabled and s.show_account -%}
+        <a class="icon-button site-header__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'user', size: 21 %}</a>
+      {%- endif -%}
+      <a class="icon-button site-header__cart" href="{{ routes.cart_url }}" data-cart-open id="cart-icon-bubble" aria-label="{{ 'general.cart' | t }}">
+        {%- render 'icon', name: 'bag', size: 21 -%}
+        {%- render 'cart-count' -%}
+      </a>
+    </div>
+  </div>
+
+  {%- comment -%} Mobile menu drawer {%- endcomment -%}
+  <dialog id="MenuDrawer" class="menu-drawer tone-cream" aria-label="{{ 'accessibility.mobile_navigation' | t }}" data-menu-drawer>
+    <div class="menu-drawer__head">
+      <span class="wordmark"><span class="wordmark__text">{{ shop.name | escape }}</span></span>
+      <button class="icon-button" type="button" data-menu-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 22 %}</button>
+    </div>
+    <nav class="menu-drawer__nav" aria-label="{{ 'accessibility.mobile_navigation' | t }}">
+      <ul role="list">
+        {%- for link in menu.links -%}
+          <li class="menu-drawer__item" style="--i: {{ forloop.index }};">
+            {%- if link.links.size > 0 -%}
+              <details class="menu-drawer__group">
+                <summary class="menu-drawer__link">{{ link.title | escape }}<span class="accordion__icon" aria-hidden="true"></span></summary>
+                <ul class="menu-drawer__sub" role="list">
+                  <li><a href="{{ link.url }}">{{ 'sections.header.view_all' | t: title: link.title }}</a></li>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                    {%- for grand in child.links -%}<li class="menu-drawer__grand"><a href="{{ grand.url }}">{{ grand.title | escape }}</a></li>{%- endfor -%}
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a class="menu-drawer__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <div class="menu-drawer__foot">
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="menu-drawer__util" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% render 'icon', name: 'user', size: 18 %}{% if customer %}{{ 'customer.account.title' | t }}{% else %}{{ 'customer.login.title' | t }}{% endif %}</a>
+      {%- endif -%}
+      {%- if s.drawer_note != blank -%}<p class="menu-drawer__note accent-script">{{ s.drawer_note | escape }}</p>{%- endif -%}
+    </div>
+  </dialog>
+</site-header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Nested links become dropdowns; a third level becomes a mega menu." },
+    {
+      "type": "select", "id": "logo_position", "label": "Desktop layout",
+      "options": [{ "value": "left", "label": "Logo left, menu centred (homepage)" }, { "value": "center", "label": "Menu left, logo centred" }],
+      "default": "left"
+    },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "checkbox", "id": "show_account", "label": "Show account", "default": true },
+    { "type": "text", "id": "drawer_note", "label": "Mobile menu note", "default": "everyday adventures, happier tails" }
+  ],
+  "blocks": [
+    {
+      "type": "promo", "name": "Mega menu promo",
+      "settings": [
+        { "type": "text", "id": "menu_item", "label": "Show in menu item", "default": "Dogs", "info": "Type the top-level menu title exactly." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "kicker", "label": "Kicker", "default": "New in" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "The adventure stash" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ]
+}
+{% endschema %}

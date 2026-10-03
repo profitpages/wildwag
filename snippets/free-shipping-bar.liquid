@@ -1,0 +1,33 @@
+{%- comment -%}
+  Free-shipping progress (cart drawer, cart page, product page). The threshold is set in the store currency;
+  it's converted with the cart's presentment rate so it stays right in other markets.
+{%- endcomment -%}
+{%- if settings.free_shipping_threshold > 0 -%}
+  {%- liquid
+    assign rate = cart.currency.rate | default: 1
+    assign threshold = settings.free_shipping_threshold | times: 100 | times: rate | round
+    assign total = cart.total_price
+    assign remaining = threshold | minus: total
+    assign pct = total | times: 100 | divided_by: threshold
+    if pct > 100
+      assign pct = 100
+    endif
+    assign threshold_money = threshold | money_without_trailing_zeros
+  -%}
+  <div class="ship-bar{% if remaining <= 0 %} ship-bar--done{% endif %}">
+    <div class="ship-bar__line">
+      <span>{{ 'cart.shipping.threshold' | t: amount: threshold_money }}</span>
+      <span>
+        {%- if remaining > 0 -%}
+          {%- assign remaining_money = remaining | money -%}
+          {{ 'cart.shipping.remaining' | t: amount: remaining_money }}
+        {%- else -%}
+          {{ 'cart.shipping.unlocked' | t }}
+        {%- endif -%}
+      </span>
+    </div>
+    <div class="ship-bar__track" role="progressbar" aria-label="{{ 'cart.shipping.progress' | t }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}">
+      <span class="ship-bar__fill" style="--pct: {{ pct }}%;"></span>
+    </div>
+  </div>
+{%- endif -%}
