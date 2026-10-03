@@ -18,7 +18,7 @@
         <h2 class="h2" id="Story-{{ section.id }}">{{ s.heading | escape }}</h2>
         {%- if s.text != blank -%}<div class="lead rte">{{ s.text }}</div>{%- endif -%}
         {%- if s.benefits != blank -%}
-          <ul class="sparkle-list" role="list">
+          <ul class="sparkle-list{% if s.list_icon == 'check' %} sparkle-list--check{% endif %}" role="list">
             {%- for b in benefits -%}{%- assign t = b | strip -%}{%- if t != blank -%}<li>{{ t | escape }}</li>{%- endif -%}{%- endfor -%}
           </ul>
         {%- endif -%}
@@ -38,6 +38,11 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Made with vets. Loved by pets." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We make everyday pet care feel warm, simple and a little more joyful — because family deserves the good stuff.</p>" },
     { "type": "textarea", "id": "benefits", "label": "Benefits", "default": "Designed with caring vets\nBuilt for the beautiful everyday\nMade for every kind of family", "info": "One per line." },
+    {
+      "type": "select", "id": "list_icon", "label": "List marker",
+      "options": [{ "value": "sparkle", "label": "Sparkle" }, { "value": "check", "label": "Check" }],
+      "default": "sparkle"
+    },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Meet WILDWAG" },
     { "type": "url", "id": "button_link", "label": "Button link" },
     { "type": "header", "content": "Art" },

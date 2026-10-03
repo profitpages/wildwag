@@ -1,0 +1,65 @@
+{%- comment -%}
+  Collection banner (Canva C01 breadcrumb + C02 collection hero): oat→cream gradient panel, handwritten callout,
+  H1, description, CTA that jumps to the grid, and an image slot.
+  Per-collection overrides via metafields: custom.headline (single line text), custom.callout (single line text).
+{%- endcomment -%}
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign headline = collection.metafields.custom.headline.value | default: collection.title
+  assign callout = collection.metafields.custom.callout.value | default: s.callout
+  assign img = collection.image | default: s.fallback_image
+  if s.image_source == 'setting' and s.fallback_image != blank
+    assign img = s.fallback_image
+  endif
+-%}
+<div class="page-width collection-banner">
+  {%- if s.show_breadcrumbs -%}{%- render 'breadcrumbs' -%}{%- endif -%}
+  <section class="collection-hero{% if s.show_image == false %} collection-hero--text{% endif %}" aria-labelledby="CollectionTitle">
+    <div class="collection-hero__copy">
+      {%- if callout != blank -%}<p class="accent-script collection-hero__callout anim-rise" style="--i: 0;">{{ callout | escape }}</p>{%- endif -%}
+      <h1 class="h1 collection-hero__title anim-rise" style="--i: 1;" id="CollectionTitle">{{ headline | escape }}</h1>
+      {%- if s.show_description and collection.description != blank -%}
+        <div class="rte collection-hero__text anim-rise" style="--i: 2;">{{ collection.description }}</div>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}
+        <a class="button button--primary anim-rise" style="--i: 3;" href="{{ s.button_link | default: '#ProductGridSection' }}">{{ s.button_label | escape }}{% render 'icon', name: 'arrow-down', size: 18 %}</a>
+      {%- endif -%}
+    </div>
+    {%- if s.show_image -%}
+      <div class="collection-hero__art{% if s.float %} anim-float{% endif %}">
+        <div class="collection-hero__frame collection-hero__frame--{{ s.media_style }} media">
+          {%- render 'media', image: img, sizes: '(min-width: 990px) 520px, 90vw', priority: true, placeholder: 'collection', label: 'Collection image' -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "class": "section-collection-banner",
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "text", "id": "callout", "label": "Handwritten callout", "default": "good choices for good dogs", "info": "A collection's custom.callout metafield replaces this. The custom.headline metafield replaces the title." },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop bestsellers" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to the product grid below." },
+    { "type": "header", "content": "Image" },
+    { "type": "checkbox", "id": "show_image", "label": "Show image", "default": true },
+    {
+      "type": "select", "id": "image_source", "label": "Image source",
+      "options": [{ "value": "collection", "label": "Collection image" }, { "value": "setting", "label": "Image below" }],
+      "default": "collection"
+    },
+    { "type": "image_picker", "id": "fallback_image", "label": "Image", "info": "Used when the collection has no image, or always when chosen above." },
+    {
+      "type": "select", "id": "media_style", "label": "Image style",
+      "options": [{ "value": "cutout", "label": "Cut-out (no frame)" }, { "value": "rounded", "label": "Rounded photo" }],
+      "default": "cutout"
+    },
+    { "type": "checkbox", "id": "float", "label": "Gentle float animation", "default": false }
+  ]
+}
+{% endschema %}

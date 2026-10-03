@@ -18,7 +18,8 @@
     "cart": "Cart",
     "menu": "Menu",
     "update": "Update",
-    "opens_new_window": "Opens in a new window"
+    "opens_new_window": "Opens in a new window",
+    "page": "Page {{ page }}"
   },
   "accessibility": {
     "skip_to_content": "Skip to content",
@@ -117,6 +118,9 @@
       "verified": "Verified buyer",
       "previous": "Previous review",
       "next": "Next review"
+    },
+    "recently_viewed": {
+      "clear": "Clear"
     }
   },
   "customer": {
@@ -160,6 +164,35 @@
     "suggestions": "Suggestions",
     "products": "Products",
     "more": "Collections, pages & guides",
-    "view_all": "See all results for “{{ terms }}”"
+    "view_all": "See all results for “{{ terms }}”",
+    "title": "Search"
+  },
+  "collections": {
+    "title": "Collections",
+    "count": {
+      "one": "{{ count }} thoughtful find",
+      "other": "{{ count }} thoughtful finds"
+    },
+    "filter": "Filter",
+    "sort_by": "Sort by",
+    "remove_filter": "Remove filter",
+    "clear_all": "Clear all",
+    "apply": "Apply",
+    "show_results": {
+      "one": "Show {{ count }} result",
+      "other": "Show {{ count }} results"
+    },
+    "price_from": "From",
+    "price_to": "To",
+    "load_more": "Load more tail-waggers",
+    "showing": "Showing {{ shown }} of {{ total }}",
+    "empty": {
+      "title": "Nothing here yet",
+      "text": "This collection is still filling up. Have a sniff around everything else in the meantime."
+    },
+    "empty_filtered": {
+      "title": "No matches for those filters",
+      "text": "Try removing a filter or two — there’s plenty more to wag about."
+    }
   }
 }

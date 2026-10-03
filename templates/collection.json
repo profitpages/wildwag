@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_breadcrumbs": true,
+        "callout": "good choices for good dogs",
+        "show_description": true,
+        "button_label": "Shop bestsellers",
+        "show_image": true,
+        "image_source": "collection",
+        "media_style": "cutout",
+        "float": false
+      }
+    },
+    "grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "note": {
+          "type": "promo",
+          "settings": { "text": "Made for everyday adventures", "link_label": "Explore every essential", "position": 4 }
+        }
+      },
+      "block_order": ["note"],
+      "settings": {
+        "per_page": 16,
+        "columns": "4",
+        "pagination": "load_more",
+        "sticky_toolbar": true,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "open_filters": 2,
+        "quick_filter": "Product type"
+      }
+    },
+    "promo": {
+      "type": "brand-story",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Made for the little moments that matter.",
+        "text": "",
+        "benefits": "Ingredients you can recognise\nEveryday care, considered\nTested by very good dogs",
+        "list_icon": "check",
+        "button_label": "Meet our everyday standards",
+        "media_style": "cutout",
+        "pedestal": true,
+        "motion": "turn",
+        "layout": "art-left",
+        "tone": "teal"
+      }
+    },
+    "trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "stethoscope", "title": "Vet-approved", "text": "Made for everyday wellbeing" } },
+        "t2": { "type": "item", "settings": { "icon": "leaf", "title": "Natural ingredients", "text": "Thoughtful, simple picks" } },
+        "t3": { "type": "item", "settings": { "icon": "heart-handshake", "title": "Free returns", "text": "Easy 30-day happiness promise" } },
+        "t4": { "type": "item", "settings": { "icon": "truck", "title": "Fast delivery", "text": "Adventure essentials, pronto" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": { "style": "ribbon", "tone": "mint" }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": { "heading": "Still thinking about these?", "limit": 4, "show_clear": true, "tone": "cream" }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "A note for your inbox",
+        "heading": "Join the pack, get 10% off",
+        "text": "<p>Small joys, useful dog-parent notes, and a welcome treat for your inbox.</p>",
+        "button_label": "Join the pack",
+        "media_style": "cutout",
+        "float": true,
+        "tone": "oat"
+      }
+    }
+  },
+  "order": ["banner", "grid", "promo", "trust", "recent", "newsletter"]
+}

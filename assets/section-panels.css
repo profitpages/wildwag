@@ -47,3 +47,4 @@
   .split--newsletter .split__art { min-height: 0; }
 }
 @media (min-width: 990px) { .split--newsletter { grid-template-columns: 1fr .75fr; gap: 30px; padding: 58px 70px; } }
+.sparkle-list--check li::before { content: '✓'; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 10px; border-radius: 50%; background: var(--color-apricot); color: var(--color-teal); font-size: 12px; font-weight: 700; }

@@ -1,6 +1,6 @@
 {%- comment -%} Trust strip (Canva 04_TrustStrip): mint band of icon + title + line items. {%- endcomment -%}
 {{ 'section-trust.css' | asset_url | stylesheet_tag }}
-<section class="trust tone-{{ section.settings.tone }}">
+<section class="trust trust--{{ section.settings.style }} tone-{{ section.settings.tone }}">
   <ul class="page-width trust__grid" role="list" style="--cols: {{ section.blocks.size | at_most: 4 }};" data-reveal-group>
     {%- for block in section.blocks -%}
       <li class="trust__item" data-reveal {{ block.shopify_attributes }}>
@@ -22,6 +22,11 @@
   "max_blocks": 6,
   "settings": [
     {
+      "type": "select", "id": "style", "label": "Style",
+      "options": [{ "value": "tiles", "label": "Icon tiles with text" }, { "value": "ribbon", "label": "Compact ribbon" }],
+      "default": "tiles"
+    },
+    {
       "type": "select", "id": "tone", "label": "Background",
       "options": [{ "value": "mint", "label": "Mint" }, { "value": "oat", "label": "Oat" }, { "value": "cream", "label": "Cream" }],
       "default": "mint"
@@ -35,7 +40,7 @@
           "type": "select", "id": "icon", "label": "Icon",
           "options": [
             { "value": "shield-check", "label": "Shield" }, { "value": "leaf", "label": "Leaf" }, { "value": "rotate", "label": "Returns" },
-            { "value": "truck", "label": "Delivery" }, { "value": "heart", "label": "Heart" }, { "value": "stethoscope", "label": "Vet" },
+            { "value": "truck", "label": "Delivery" }, { "value": "heart", "label": "Heart" }, { "value": "heart-handshake", "label": "Care" }, { "value": "stethoscope", "label": "Vet" },
             { "value": "badge-check", "label": "Badge" }, { "value": "gift", "label": "Gift" }, { "value": "paw", "label": "Paw" }, { "value": "sprout", "label": "Sprout" }
           ],
           "default": "shield-check"

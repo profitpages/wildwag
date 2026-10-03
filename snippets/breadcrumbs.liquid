@@ -1,0 +1,85 @@
+{%- comment -%}
+  Breadcrumbs + BreadcrumbList JSON-LD for product, collection, blog, article, page and search templates.
+  Usage: {% render 'breadcrumbs', class: 'page-width' %}
+  On a product page reached from a collection (/collections/x/products/y) the collection appears as the middle crumb.
+{%- endcomment -%}
+{%- liquid
+  capture home_name
+    echo 'general.home' | t
+  endcapture
+  assign names = home_name
+  assign urls = routes.root_url
+
+  case request.page_type
+    when 'product'
+      if collection
+        assign names = names | append: '|||' | append: collection.title
+        assign urls = urls | append: '|||' | append: collection.url
+      endif
+      assign names = names | append: '|||' | append: product.title
+      assign urls = urls | append: '|||' | append: product.url
+    when 'collection'
+      assign names = names | append: '|||' | append: collection.title
+      assign urls = urls | append: '|||' | append: collection.url
+      if current_tags
+        assign tag_list = current_tags | join: ', '
+        assign names = names | append: '|||' | append: tag_list
+        assign urls = urls | append: '|||' | append: request.path
+      endif
+    when 'blog'
+      assign names = names | append: '|||' | append: blog.title
+      assign urls = urls | append: '|||' | append: blog.url
+    when 'article'
+      assign names = names | append: '|||' | append: blog.title | append: '|||' | append: article.title
+      assign urls = urls | append: '|||' | append: blog.url | append: '|||' | append: article.url
+    when 'page'
+      assign names = names | append: '|||' | append: page.title
+      assign urls = urls | append: '|||' | append: page.url
+    when 'search'
+      capture search_name
+        echo 'search.title' | t
+      endcapture
+      assign names = names | append: '|||' | append: search_name
+      assign urls = urls | append: '|||' | append: routes.search_url
+    when 'list-collections'
+      capture all_name
+        echo 'collections.title' | t
+      endcapture
+      assign names = names | append: '|||' | append: all_name
+      assign urls = urls | append: '|||' | append: routes.collections_url
+  endcase
+
+  assign name_list = names | split: '|||'
+  assign url_list = urls | split: '|||'
+-%}
+{%- if name_list.size > 1 -%}
+  <nav class="breadcrumbs{% if class %} {{ class }}{% endif %}" aria-label="{{ 'accessibility.breadcrumbs' | t }}">
+    <ol class="breadcrumbs__list" role="list">
+      {%- for name in name_list -%}
+        <li class="breadcrumbs__item">
+          {%- if forloop.last -%}
+            <span aria-current="page">{{ name | escape }}</span>
+          {%- else -%}
+            <a href="{{ url_list[forloop.index0] }}">{{ name | escape }}</a><span class="breadcrumbs__sep" aria-hidden="true">›</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </nav>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {%- for name in name_list -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ name | json }},
+            "item": {{ request.origin | append: url_list[forloop.index0] | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}

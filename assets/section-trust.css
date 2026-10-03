@@ -9,3 +9,10 @@
 @media (max-width: 749px) { .trust__item { align-items: flex-start; } }
 @media (max-width: 439px) { .trust__grid { grid-template-columns: 1fr; } }
 @media (min-width: 990px) { .trust__grid { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); } }
+
+/* Compact ribbon (collection page C06) */
+.trust--ribbon { padding-block: 28px; }
+.trust--ribbon .trust__item { justify-content: center; gap: 10px; }
+.trust--ribbon .trust__icon { flex-basis: auto; width: auto; height: auto; background: none; box-shadow: none; border-radius: 0; }
+.trust--ribbon .trust__text { display: none; }
+@media (max-width: 749px) { .trust--ribbon .trust__item { justify-content: flex-start; } .trust--ribbon .trust__title { font-size: var(--fs-xs); } }

@@ -33,4 +33,6 @@ const reveal = (root = document) => {
 
 reveal();
 document.addEventListener('shopify:section:load', (e) => reveal(e.target));
+// Content swapped in by AJAX (filters, load more, recommendations)
+['facets:updated', 'cart:updated', 'reveal:refresh'].forEach((ev) => document.addEventListener(ev, () => reveal()));
 reduce.addEventListener('change', () => reveal());
