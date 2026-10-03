@@ -57,7 +57,13 @@ W.utils = { $, $$, debounce, parse, toast, openDialog, closeDialog, formatMoney,
 /* ---------- Header ---------- */
 class SiteHeader extends HTMLElement {
   connectedCallback() {
-    const setH = () => document.documentElement.style.setProperty('--header-h', `${this.offsetHeight}px`);
+    // --header-h is only read by OTHER elements (sticky offsets, anchors). Never use it to size the header itself,
+    // or the header measures itself, grows, re-measures and keeps growing.
+    let lastH = 0;
+    const setH = () => {
+      const h = Math.round(this.getBoundingClientRect().height);
+      if (h && h !== lastH) { lastH = h; document.documentElement.style.setProperty('--header-h', `${h}px`); }
+    };
     setH();
     new ResizeObserver(setH).observe(this);
     const onScroll = () => this.classList.toggle('is-scrolled', window.scrollY > 8);
