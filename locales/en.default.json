@@ -1,0 +1,100 @@
+{
+  "general": {
+    "meta": {
+      "tagged_with": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "errors": {
+      "generic": "Something went wrong — please try again."
+    },
+    "home": "Home",
+    "shop_all": "Shop all",
+    "view_all": "View all",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "menu": "Menu",
+    "update": "Update",
+    "opens_new_window": "Opens in a new window"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "loading": "Loading",
+    "breadcrumbs": "Breadcrumbs",
+    "pagination": "Pagination",
+    "primary_navigation": "Primary navigation",
+    "mobile_navigation": "Mobile navigation",
+    "cart_count": {
+      "one": "{{ count }} item in cart",
+      "other": "{{ count }} items in cart"
+    },
+    "rating": "Rated {{ rating }} out of {{ max }}",
+    "slide": "Slide {{ index }} of {{ count }}"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "added": "Added!",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quick_add": "Quick add",
+      "quick_add_title": "Quick add {{ title }}",
+      "choose_options": "Choose options",
+      "save_percent": "Save {{ percent }}%",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "from_price": "From {{ price }}",
+      "quantity": "Quantity",
+      "quantity_decrease": "Decrease quantity for {{ product }}",
+      "quantity_increase": "Increase quantity for {{ product }}",
+      "reviews_count": {
+        "one": "{{ count }} review",
+        "other": "{{ count }} reviews"
+      },
+      "placeholder_title": "Your product"
+    },
+    "badges": {
+      "bestseller": "Bestseller",
+      "sale": "Sale",
+      "low_stock": "Low stock",
+      "new": "New",
+      "sold_out": "Sold out"
+    }
+  },
+  "newsletter": {
+    "label": "Email address",
+    "placeholder": "Your email address",
+    "button": "Join the pack",
+    "success": "You’re in the pack — your welcome treat is on its way!"
+  },
+  "sections": {
+    "style_guide": {
+      "eyebrow": "Style board · developer handoff",
+      "tagline": "everyday adventures, happier tails",
+      "colors": "Colour tokens",
+      "type": "Type scale",
+      "h1_sample": "Treats, toys & care they’ll wag for.",
+      "h2_sample": "Big joy. Small rituals.",
+      "h3_sample": "The five-minute happy walk reset",
+      "body_sample": "Thoughtful everyday essentials for the pets who turn ordinary days into little adventures.",
+      "accent_sample": "dogs go nuts for these",
+      "eyebrow_sample": "For every kind of wag",
+      "buttons": "Buttons",
+      "primary": "Primary CTA",
+      "disabled": "Disabled",
+      "ghost": "Ghost secondary",
+      "teal": "Teal utility",
+      "cream": "Cream on teal",
+      "controls": "Pills, inputs, badges, price & rating",
+      "pills": "Size options",
+      "surfaces": "Cards & accordions",
+      "card": "24px card radius",
+      "card_note": "Soft shadow only — no hard borders.",
+      "accordion": "Accordion · tap to open",
+      "accordion_body": "Native details element with a smooth height animation where supported."
+    }
+  }
+}

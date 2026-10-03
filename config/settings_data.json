@@ -1,0 +1,17 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_cream": "#FFF8EE",
+      "color_oat": "#F5EBDD",
+      "color_teal": "#1F4D45",
+      "color_apricot": "#FFB84D",
+      "color_coral": "#FF6B4A",
+      "color_mint": "#CFEBE2",
+      "color_ink": "#1E2A28",
+      "font_source": "bundled",
+      "cart_type": "drawer",
+      "free_shipping_threshold": 49
+    }
+  }
+}

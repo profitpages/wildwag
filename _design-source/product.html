@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wild Bites Salmon Training Treats | WILDWAG</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#FFF8EE; --oat:#F5EBDD; --forest:#1F4D45; --apricot:#FFB84D;
+      --coral:#FF6B4A; --mint:#CFEBE2; --ink:#1E2A28; --shadow:0 18px 50px rgba(31,77,69,.13);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
+    button,input{font:inherit} button{cursor:pointer} button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--apricot);outline-offset:3px}
+    .page-shell{width:100%;overflow:hidden}.site-width{width:calc(100% - 64px);max-width:1200px;margin:auto}
+    .headline{font-family:Fraunces,serif;letter-spacing:-.045em}.hand{font-family:Caveat,cursive}
+    .announcement{background:var(--forest);color:var(--cream);font-size:13px;text-align:center;padding:9px 16px;letter-spacing:.02em}
+    .site-header{height:76px;position:sticky;top:0;z-index:30;background:rgba(255,248,238,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(31,77,69,.1)}
+    .header-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{color:var(--forest);font-weight:700;letter-spacing:.16em;font-size:19px}
+    .nav-links{display:flex;gap:26px}.nav-links a,.header-icon{color:var(--forest);text-decoration:none;font-size:14px;font-weight:600}.utility{display:flex;align-items:center;gap:16px}
+    .cart-wrap{position:relative}.cart-count{position:absolute;right:-8px;top:-9px;min-width:18px;height:18px;padding:1px 5px;border-radius:20px;background:var(--coral);color:var(--cream);font-size:11px;text-align:center}
+    .view-switcher{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;padding:5px;border-radius:18px;background:var(--ink);box-shadow:var(--shadow)}
+    .view-switcher button{border:0;background:transparent;color:var(--cream);padding:9px 11px;border-radius:13px;font-size:11px;font-weight:700}.view-switcher button.active{background:var(--apricot);color:var(--ink)}
+    .breadcrumb{padding:28px 0 20px;color:var(--forest);font-size:13px;font-weight:600}.breadcrumb span{opacity:.55;margin:0 8px}
+    .product-hero{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start;padding-bottom:72px}
+    .gallery-layout{display:grid;grid-template-columns:74px 1fr;gap:16px}.thumbs{display:flex;flex-direction:column;gap:12px}.thumb{width:72px;height:72px;border-radius:20px;border:2px solid transparent;background:var(--oat);display:grid;place-items:center;padding:5px}.thumb.active{border-color:var(--forest)}
+    .mini-pack{width:29px;height:41px;border-radius:8px 8px 11px 11px;background:linear-gradient(135deg,#ffb84d,#ff8d67);box-shadow:inset 3px 3px 7px #ffffff99,3px 5px 7px #77452a33}.mini-dot{width:25px;height:25px;border-radius:50%;background:#ffb84d;box-shadow:inset 3px 3px 5px #fff8}
+    .main-art{min-height:560px;background:var(--oat);border-radius:32px;position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:var(--shadow)}
+    .badge{position:absolute;z-index:2;top:24px;left:24px;border-radius:99px;padding:9px 14px;font-size:12px;font-weight:700;background:var(--apricot);color:var(--ink)}
+    .rotate-badge{position:absolute;bottom:22px;right:22px;border-radius:99px;background:var(--cream);padding:10px 13px;font-size:12px;font-weight:700;color:var(--forest);display:flex;gap:7px;align-items:center}
+    .sun{position:absolute;width:340px;height:340px;border-radius:50%;background:var(--apricot);opacity:.8;top:105px}.pedestal{position:absolute;width:330px;height:72px;border-radius:50%;bottom:75px;background:#d3b99f;box-shadow:inset 0 15px 20px #fff8,0 18px 18px #926d4a33}
+    .pack{position:relative;z-index:2;width:207px;height:301px;background:linear-gradient(150deg,#ffb84d 0%,#ffad42 34%,#fb835c 100%);border-radius:25px 25px 38px 38px;box-shadow:inset 12px 12px 20px #fff7,inset -10px -12px 18px #a94b4438,18px 27px 28px #58372d38;transform:rotate(-4deg);animation:float 4s ease-in-out infinite}
+    .pack:before{content:"";position:absolute;left:15px;right:15px;top:15px;height:54px;border-radius:15px;background:#1f4d45;box-shadow:inset 0 4px 7px #ffffff30}.pack-brand{position:absolute;top:29px;width:100%;text-align:center;color:var(--cream);font-size:12px;font-weight:700;letter-spacing:.15em}.pack-title{position:absolute;top:96px;width:100%;padding:0 18px;text-align:center;color:var(--forest);font:700 29px/1 Fraunces,serif}.pack-fish{position:absolute;left:66px;bottom:55px;width:78px;height:43px;border-radius:60% 42% 42% 60%;background:#ef7256;box-shadow:inset 8px 6px 10px #ffffff80}.pack-fish:before{content:"";position:absolute;right:-18px;top:7px;border-top:14px solid transparent;border-bottom:14px solid transparent;border-right:0;border-left:22px solid #ef7256}
+    .treat{position:absolute;z-index:3;width:42px;height:27px;border-radius:55% 45% 50% 45%;background:#ef7256;box-shadow:inset 5px 4px 6px #fff8,5px 9px 10px #51372e22;animation:drift 5s ease-in-out infinite}.t1{top:145px;left:17%}.t2{right:14%;top:232px;animation-delay:-2s}.t3{bottom:144px;right:20%;animation-delay:-3s}
+    .gallery-caption{font-size:13px;color:var(--forest);margin-top:14px;font-weight:600}
+    .buy-box{position:sticky;top:98px;padding-top:4px}.rating{display:flex;align-items:center;gap:8px;color:var(--forest);font-size:14px;font-weight:700}.rating a{color:var(--forest)}.buy-box h1{font-size:44px;line-height:1.16;margin:15px 0;color:var(--forest)}.subtitle{font-size:17px;line-height:1.55;margin:0 0 4px}.callout{color:var(--forest);font-size:24px;margin:4px 0 19px}.low-stock{display:inline-block;background:var(--apricot);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:700;margin-bottom:17px}
+    .price-row{display:flex;align-items:center;gap:11px;margin-bottom:22px}.sale{font:700 31px Fraunces,serif;color:var(--forest)}.compare{text-decoration:line-through;color:#6c7772}.save{background:var(--mint);border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700;color:var(--forest)}
+    .option-label{font-size:13px;font-weight:700;color:var(--forest);display:block;margin:17px 0 9px}.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{min-height:48px;padding:0 16px;border:1px solid rgba(31,77,69,.3);color:var(--forest);border-radius:99px;background:transparent;font-size:14px;font-weight:700}.pill.selected{background:var(--forest);color:var(--cream);border-color:var(--forest)}.flavor{width:48px;padding:0;display:grid;place-items:center}.flavor i{width:18px;height:18px;border-radius:50%;background:#ef7256;box-shadow:inset 3px 3px 4px #fff9}.flavor.disabled{opacity:.35}
+    .subscribe{width:100%;text-align:left;margin:20px 0;border:0;border-radius:24px;padding:16px;background:var(--mint);color:var(--forest);display:flex;align-items:center;gap:12px}.subscribe-dot{width:22px;height:22px;border:2px solid var(--forest);border-radius:50%;display:grid;place-items:center}.subscribe.selected .subscribe-dot:after{content:"";width:11px;height:11px;border-radius:50%;background:var(--forest)}.subscribe strong{font-size:14px;display:block}.subscribe small{font-size:12px}
+    .quantity-row{display:flex;gap:12px;align-items:center;margin-bottom:15px}.quantity{height:48px;border-radius:15px;background:var(--oat);display:flex;align-items:center;gap:14px;padding:4px}.quantity button{border:0;background:transparent;color:var(--forest);width:36px;height:36px;border-radius:10px}.quantity output{width:22px;text-align:center;font-weight:700}
+    .primary-btn{border:0;border-radius:18px;background:var(--coral);color:var(--cream);min-height:60px;width:100%;font-weight:700;font-size:16px;transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 10px 18px #ff6b4a44}.primary-btn:hover{transform:translateY(-2px);box-shadow:0 14px 22px #ff6b4a55}.primary-btn:active,.primary-btn.pressed{transform:scale(.97)}.added-text{display:none;margin-top:8px;color:var(--forest);font-size:13px;font-weight:700}.added-text.show{display:block;animation:rise .35s ease}
+    .shop-btn{margin-top:10px;width:100%;min-height:48px;border-radius:16px;border:1px solid var(--forest);background:transparent;color:var(--forest);font-weight:700}.delivery{display:flex;gap:10px;align-items:center;margin:18px 0;font-size:13px;color:var(--forest);font-weight:600}.shipping-box{background:#fff1dd;border-radius:20px;padding:13px 15px;margin:16px 0}.shipping-line{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--forest);margin-bottom:9px}.progress{height:8px;border-radius:20px;background:#e8d8c4;overflow:hidden}.progress b{display:block;height:100%;width:68%;border-radius:20px;background:var(--forest)}
+    .trust-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;padding:14px 0 17px}.trust-mini div{display:flex;gap:7px;align-items:center;color:var(--forest);font-size:12px;font-weight:700}.trust-mini svg{width:17px}
+    .accordion{border-top:1px solid rgba(31,77,69,.17)}.accordion button{border:0;background:transparent;width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;color:var(--forest);font-weight:700;text-align:left}.accordion .answer{display:none;padding:0 0 18px;color:#4c5c57;font-size:14px;line-height:1.55}.accordion.open .answer{display:block;animation:rise .35s ease}.accordion.open .plus{transform:rotate(45deg)}
+    .trust-ribbon{background:var(--mint);padding:22px 0}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.trust-grid div{color:var(--forest);display:flex;justify-content:center;align-items:center;gap:9px;font-size:13px;font-weight:700}
+    section{padding:88px 0}.section-kicker{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--forest);font-weight:700}.section-title{font-size:42px;line-height:1.12;color:var(--forest);margin:10px 0 28px}
+    .why-panel{background:var(--forest);border-radius:32px;color:var(--cream);padding:56px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;overflow:hidden;position:relative}.why-panel h2{font-size:42px;line-height:1.1;margin:12px 0 22px}.benefits{display:grid;gap:18px}.benefit{display:flex;gap:14px;align-items:center}.benefit-icon{width:48px;height:48px;border-radius:17px;background:var(--apricot);color:var(--forest);display:grid;place-items:center;flex:none}.nutrition{padding:22px;border-radius:25px;background:var(--cream);color:var(--forest);align-self:center;box-shadow:var(--shadow)}.nutrition h3{margin:0 0 13px;font:700 24px Fraunces,serif}.nutrition div{padding:8px 0;border-top:1px solid #d8c9b9;display:flex;justify-content:space-between;font-size:13px}.why-pack{height:220px;transform:scale(.67);margin:-25px auto -32px}
+    .comparison{background:#fffdf8;border-radius:32px;padding:24px;box-shadow:var(--shadow);overflow:auto}.comparison table{width:100%;border-collapse:collapse;text-align:left;min-width:600px}.comparison th{font:700 17px Fraunces,serif;color:var(--forest);padding:17px}.comparison td{padding:17px;border-top:1px solid #eee0d0;color:#53635e;font-size:14px}.comparison td:first-child{font-weight:700;color:var(--forest)}.yes{color:var(--forest);font-weight:700}.no{color:#9b9b92}
+    .review-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px}.score{background:var(--oat);border-radius:28px;padding:30px}.score-number{font:700 70px/.9 Fraunces,serif;color:var(--forest)}.stars{color:#ba6b16;letter-spacing:1px}.bar-row{display:grid;grid-template-columns:20px 1fr 26px;gap:8px;align-items:center;margin-top:8px;font-size:12px;color:var(--forest)}.bar-row i{height:7px;background:#e3d4c1;border-radius:10px;overflow:hidden}.bar-row i b{height:100%;display:block;background:var(--forest);border-radius:10px}.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.filter-chip{border:1px solid #cdd2ce;background:transparent;border-radius:99px;padding:9px 13px;color:var(--forest);font-size:12px;font-weight:700}.filter-chip.active{background:var(--forest);color:var(--cream)}
+    .review-card{background:#fffdf8;border-radius:25px;padding:22px;margin-bottom:13px;box-shadow:0 8px 22px #4b3c2c0d}.review-top{display:flex;justify-content:space-between;gap:12px}.review-person{display:flex;gap:11px;align-items:center}.avatar{width:42px;height:42px;border-radius:50%;background:var(--mint);position:relative;overflow:hidden}.avatar:after{content:"";position:absolute;width:22px;height:25px;background:#c48256;border-radius:50% 50% 42% 42%;left:10px;top:14px}.verified{font-size:11px;color:var(--forest);background:var(--mint);border-radius:99px;padding:4px 7px;font-weight:700}.review-card p{font-size:14px;line-height:1.55;color:#4c5c57}.helpful{border:0;background:transparent;color:var(--forest);padding:0;font-size:12px;font-weight:700}
+    .ugc-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr 1.2fr;gap:16px}.ugc{height:260px;border-radius:27px;overflow:hidden;position:relative;background:var(--oat)}.ugc:nth-child(2){background:var(--mint)}.ugc:nth-child(3){background:#ffe3ba}.ugc:nth-child(4){background:#d8e9e0}.dog-shape{position:absolute;width:135px;height:100px;background:#bb7e55;border-radius:60% 50% 46% 42%;bottom:37px;left:50%;transform:translateX(-50%);box-shadow:inset 12px 10px 15px #fff5}.dog-shape:before{content:"";position:absolute;width:64px;height:72px;background:#bb7e55;border-radius:52% 48% 44% 50%;left:-33px;top:-31px;transform:rotate(-15deg)}.dog-shape:after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:var(--ink);left:-5px;top:-2px}.ugc-tag{position:absolute;bottom:13px;left:14px;background:var(--cream);padding:7px 10px;border-radius:99px;color:var(--forest);font-size:11px;font-weight:700}
+    .faq-wrap{max-width:850px}.faq-note{font-size:22px;color:var(--forest);margin:0 0 18px}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product-card{background:#fffdf8;border-radius:26px;padding:14px;box-shadow:0 9px 20px #3d382a0c}.card-art{height:166px;border-radius:19px;background:var(--oat);display:grid;place-items:center;position:relative;overflow:hidden}.card-art .pack{transform:scale(.42) rotate(-5deg);animation:none}.product-card h3{font:700 18px/1.15 Fraunces,serif;color:var(--forest);margin:14px 0 6px}.product-card p{margin:0;color:var(--forest);font-size:13px}.quick-add{margin-top:14px;width:100%;min-height:42px;border:0;border-radius:13px;background:var(--coral);color:var(--cream);font-weight:700;font-size:13px}
+    .recent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.recent{display:flex;align-items:center;gap:13px;background:var(--oat);border-radius:20px;padding:11px}.recent-art{width:60px;height:60px;background:#f3c271;border-radius:16px;flex:none;display:grid;place-items:center}.recent-art .mini-pack{transform:scale(.7)}.recent strong{font:700 15px Fraunces,serif;color:var(--forest);display:block}.recent span{font-size:12px;color:var(--forest)}
+    .newsletter{border-radius:32px;background:var(--apricot);padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.newsletter h2{font-size:38px;line-height:1.1;margin:0;color:var(--forest)}.newsletter p{color:var(--forest);line-height:1.5}.email-row{display:flex;gap:9px}.email-row input{min-height:52px;flex:1;border:0;border-radius:15px;padding:0 15px;color:var(--forest)}.email-row button{border:0;border-radius:15px;background:var(--coral);color:var(--cream);padding:0 18px;font-weight:700}.email-status{min-height:18px;font-size:12px;color:var(--forest);font-weight:700;margin:7px 0 0}
+    footer{background:var(--forest);color:var(--cream);padding:55px 0 28px}.footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:34px}.footer-grid h3{font:700 20px Fraunces,serif;margin:0 0 14px}.footer-grid a{display:block;color:#e6eee8;text-decoration:none;font-size:13px;margin:8px 0}.footer-bottom{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff33;margin-top:37px;padding-top:20px;font-size:12px;color:#e6eee8}
+    .mobile-bar{display:none}.view{display:none}.view.active{display:block}.handoff{background:#ecf3ed;min-height:calc(100 * min(var(--vh, 1vh), 1vh));padding:52px 0 96px}.handoff-head{max-width:1200px;margin:auto;padding:0 32px}.handoff-head h1{font-size:44px;color:var(--forest);margin:8px 0}.sheet-grid{max-width:1200px;margin:26px auto;padding:0 32px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.sheet-panel{background:var(--cream);padding:24px;border-radius:28px;box-shadow:var(--shadow)}.sheet-panel h2{font:700 22px Fraunces,serif;color:var(--forest);margin:0 0 17px}.mini-desktop{border:8px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--cream);min-height:300px}.mini-mobile{width:250px;margin:auto;border:8px solid var(--ink);border-radius:28px;overflow:hidden;background:var(--cream);min-height:300px}.component-ann{font-size:9px;padding:6px;text-align:center;background:var(--forest);color:var(--cream)}.component-nav{display:flex;justify-content:space-between;padding:12px;font-size:11px;color:var(--forest);font-weight:700}.component-gallery{height:120px;background:var(--oat);position:relative;display:grid;place-items:center}.component-buy{padding:14px;color:var(--forest)}.component-buy h3{font:700 18px Fraunces,serif;margin:5px 0}.tiny-primary{background:var(--coral);color:var(--cream);border:0;border-radius:10px;padding:9px;width:100%;font-size:11px;font-weight:700}.state-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.state{border-radius:16px;padding:14px;background:var(--oat);color:var(--forest);font-size:12px;font-weight:700}.open-sample{display:block!important}.notes{max-width:900px;margin:25px auto;padding:30px;background:var(--cream);border-radius:30px;box-shadow:var(--shadow);color:var(--forest)}.notes h2{font:700 26px Fraunces,serif}.notes li{line-height:1.65;margin:10px 0}
+    @keyframes float{50%{transform:translateY(-9px) rotate(-2deg)}}@keyframes drift{50%{transform:translateY(-11px) rotate(9deg)}}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes bounce{50%{transform:scale(1.35)}}.bounce{animation:bounce .45s ease}
+    .buy-box>*{animation:rise .55s both}.buy-box>*:nth-child(2){animation-delay:.1s}.buy-box>*:nth-child(3){animation-delay:.2s}.buy-box>*:nth-child(4){animation-delay:.3s}
+    @media(max-width:749px){
+      .site-width{width:calc(100% - 32px)}.announcement{font-size:11px}.site-header{height:64px}.nav-links,.header-icon.text-link{display:none}.logo{font-size:16px}.header-in:before{content:"☰";font-size:21px;color:var(--forest)}.utility{gap:11px}.breadcrumb{padding:18px 0 15px;font-size:11px;white-space:nowrap;overflow:hidden}.product-hero{display:block;padding-bottom:40px}.gallery-layout{display:block;margin-left:-16px;margin-right:-16px}.thumbs{display:none}.main-art{min-height:390px;border-radius:0}.sun{width:245px;height:245px;top:78px}.pack{transform:scale(.83) rotate(-4deg)}.pedestal{width:260px;bottom:44px}.badge{top:17px;left:17px}.rotate-badge{bottom:15px;right:15px}.gallery-caption{margin:10px 16px}.buy-box{position:static;padding:20px 0}.buy-box h1{font-size:34px;line-height:1.12;margin:9px 0}.subtitle{font-size:16px}.callout{font-size:21px}.low-stock{margin-bottom:13px}.sale{font-size:28px}.pills{flex-wrap:nowrap;overflow:auto;padding-bottom:3px}.pill{flex:none}.trust-mini{grid-template-columns:1fr 1fr}.shop-btn{display:none}.trust-ribbon{padding:16px 0}.trust-grid{grid-template-columns:1fr 1fr;gap:14px}.trust-grid div{justify-content:flex-start;font-size:11px}.trust-grid svg{width:16px}section{padding:58px 0}.section-title{font-size:34px}.why-panel{padding:31px 25px;display:block;border-radius:26px}.why-panel h2{font-size:34px}.why-pack{margin:-12px auto -35px}.nutrition{margin-top:24px}.comparison{margin-left:-16px;margin-right:-16px;border-radius:0;padding:14px}.review-layout{display:block}.score{padding:23px}.review-card:not(:first-of-type){display:none}.ugc-grid{display:flex;overflow:auto;margin-right:-16px;padding-right:16px}.ugc{min-width:220px;height:220px}.products{display:flex;overflow:auto;margin-right:-16px;padding-right:16px}.product-card{min-width:255px}.recent-grid{display:flex;overflow:auto;margin-right:-16px;padding-right:16px}.recent{min-width:230px}.newsletter{display:block;padding:30px 24px;border-radius:26px}.newsletter h2{font-size:32px}.email-row{display:block}.email-row button{height:52px;width:100%;margin-top:9px}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{display:block;line-height:1.8}.mobile-bar{position:fixed;bottom:0;left:0;right:0;z-index:50;display:none;align-items:center;gap:12px;background:var(--cream);box-shadow:0 -10px 30px #173f3722;padding:10px 16px}.mobile-bar.show{display:flex}.mobile-price{color:var(--forest);font:700 20px Fraunces,serif;white-space:nowrap}.mobile-bar .primary-btn{min-height:56px;border-radius:15px}.sheet-grid{grid-template-columns:1fr;padding:0 16px}.handoff-head{padding:0 16px}.handoff-head h1{font-size:36px}.view-switcher{right:12px;bottom:12px}.view-switcher button{padding:8px;font-size:10px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  
+  
+  
+ </head>
+ <body data-template-id="__page-root">
+  <div id="product-view" class="view active">
+   <div class="page-shell">
+    <div data-template-id="announcement-bar" class="announcement canva-banner">
+     FREE SHIPPING ON ORDERS OVER $49 • EVERYDAY ADVENTURES, HAPPIER TAILS.
+    </div>
+    <header class="site-header">
+     <div class="site-width header-in">
+      <nav class="nav-links" aria-label="Primary navigation">
+       <a href="#why">Shop dogs</a><a href="#reviews">Reviews</a><a href="#pairs">Best sellers</a>
+      </nav><a href="#top" class="logo" aria-label="WILDWAG home">WILDWAG</a>
+      <div class="utility"><a class="header-icon text-link" href="#faq">Help</a><button class="header-icon" aria-label="Search"><i data-lucide="search"></i></button> <button class="header-icon cart-wrap" aria-label="Cart"><i data-lucide="shopping-bag"></i><span id="cart-count" class="cart-count">0</span></button>
+      </div>
+     </div>
+    </header>
+    <main id="top">
+     <div class="site-width">
+      <nav id="P01_Breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+       <a href="#top">Home</a><span>›</span><a href="#top">Dogs</a><span>›</span><a href="#top">Treats</a><span>›</span><strong>Wild Bites Salmon</strong>
+      </nav>
+      <section class="product-hero !pt-0">
+       <div id="P02_Gallery">
+        <div class="gallery-layout">
+         <div class="thumbs" aria-label="Product views"><button class="thumb active" aria-label="3D product packshot" data-view="Packshot"><span class="mini-pack"></span></button> <button class="thumb" aria-label="Back label view" data-view="Back label"><span class="mini-pack" style="background:var(--forest)"></span></button> <button class="thumb" aria-label="Lifestyle dog view" data-view="Happy dog"><span class="mini-dot" style="background:#bb7e55"></span></button> <button class="thumb" aria-label="Ingredients flat lay" data-view="Ingredients"><span class="mini-dot"></span></button> <button class="thumb" aria-label="Size comparison" data-view="Size comparison"><span class="mini-pack" style="transform:scale(.7)"></span></button>
+         </div>
+         <div>
+          <div id="main-art" class="main-art" aria-live="polite"><span data-template-id="bestseller-badge" class="badge canva-tag">Bestseller</span>
+           <div class="sun"></div>
+           <div class="pedestal"></div>
+           <div class="treat t1"></div>
+           <div class="treat t2"></div>
+           <div class="treat t3"></div>
+           <div class="pack">
+            <span class="pack-brand">WILDWAG</span><span class="pack-title">WILD<br>
+             BITES</span><span class="pack-fish"></span>
+           </div><span data-template-id="rotate-badge" class="rotate-badge canva-tag"><i data-lucide="rotate-3d"></i> 360° rotate</span>
+          </div>
+          <p id="gallery-caption" class="gallery-caption">3D packshot</p>
+         </div>
+        </div>
+       </div>
+       <aside id="P03_BuyBox" class="buy-box">
+        <div class="rating">
+         <span>★ 4.9</span><a href="#reviews">1,284 reviews</a>
+        </div>
+        <h1 data-template-id="product-title" class="headline canva-text">Wild Bites Salmon Training Treats</h1>
+        <p data-template-id="product-subtitle" class="subtitle canva-text">Premium salmon rewards made small for everyday training wins.</p>
+        <p data-template-id="caveat-callout" class="callout hand canva-text">dogs go nuts for these</p><span data-template-id="low-stock-chip" class="low-stock canva-tag">Low stock: only 12 left</span>
+        <div class="price-row">
+         <span data-template-id="sale-price" class="sale canva-text">$18.99</span><span data-template-id="compare-price" class="compare canva-text">$22.99</span><span data-template-id="save-chip" class="save canva-tag">Save 17%</span>
+        </div><span class="option-label">Size: <span id="size-output">150g</span></span>
+        <div class="pills" role="radiogroup" aria-label="Choose size"><button class="pill selected" role="radio" aria-checked="true" data-size="150g">150g</button> <button class="pill" role="radio" aria-checked="false" data-size="300g">300g</button> <button class="pill" role="radio" aria-checked="false" data-size="600g">600g</button>
+        </div><span class="option-label">Flavour: Salmon</span>
+        <div class="pills" role="radiogroup" aria-label="Choose flavour"><button class="pill flavor selected" aria-label="Salmon selected" role="radio" aria-checked="true"><i></i></button> <button class="pill flavor disabled" aria-label="Chicken unavailable" disabled role="radio" aria-checked="false"><i style="background:#d4ab76"></i></button>
+        </div><button id="subscribe" class="subscribe selected" aria-pressed="true"><span class="subscribe-dot"></span><span><strong>Subscribe &amp; Save 15%</strong><small>Skip or cancel anytime</small></span></button>
+        <div class="quantity-row">
+         <span class="option-label !m-0">Quantity</span>
+         <div class="quantity">
+          <button id="decrease" aria-label="Decrease quantity"><i data-lucide="minus"></i></button><output id="quantity" aria-live="polite">1</output><button id="increase" aria-label="Increase quantity"><i data-lucide="plus"></i></button>
+         </div>
+        </div><button id="add-cart" data-template-id="add-cart-button" class="primary-btn canva-button">Add to Cart • $18.99</button>
+        <p id="added-message" class="added-text" aria-live="polite">✓ Added! Your adventure stash is growing.</p><button data-template-id="shop-pay-button" class="shop-btn canva-button">Buy with Shop Pay</button>
+        <div class="delivery">
+         <i data-lucide="truck"></i><span data-template-id="delivery-estimate" class="canva-text">Order today, dispatches within 1–2 days</span>
+        </div>
+        <div class="shipping-box">
+         <div class="shipping-line">
+          <span data-template-id="shipping-line" class="canva-text">Free shipping over $49</span><span>$30.01 to go</span>
+         </div>
+         <div class="progress" aria-label="Shipping progress">
+          <b></b>
+         </div>
+        </div>
+        <div class="trust-mini">
+         <div>
+          <i data-lucide="badge-check"></i>Vet-approved
+         </div>
+         <div>
+          <i data-lucide="leaf"></i>Natural ingredients
+         </div>
+         <div>
+          <i data-lucide="heart"></i>30-day guarantee
+         </div>
+         <div>
+          <i data-lucide="rotate-ccw"></i>Free returns
+         </div>
+        </div>
+        <div class="accordion">
+         <button aria-expanded="false"><span>Description</span><i class="plus" data-lucide="plus"></i></button>
+         <div class="answer">
+          Tender, training-sized salmon bites with a naturally irresistible aroma for recall, tricks, and every very-good-dog moment.
+         </div>
+        </div>
+        <div class="accordion">
+         <button aria-expanded="false"><span>Ingredients</span><i class="plus" data-lucide="plus"></i></button>
+         <div class="answer">
+          Salmon, chickpea flour, flaxseed, vegetable glycerin, and a little love. No artificial colours or fillers.
+         </div>
+        </div>
+        <div class="accordion">
+         <button aria-expanded="false"><span>Feeding guide</span><i class="plus" data-lucide="plus"></i></button>
+         <div class="answer">
+          Use as a reward alongside a balanced diet. Break into smaller pieces for tiny learners.
+         </div>
+        </div>
+        <div class="accordion">
+         <button aria-expanded="false"><span>Shipping &amp; returns</span><i class="plus" data-lucide="plus"></i></button>
+         <div class="answer">
+          Free returns and a 30-day happiness guarantee, because new favourites should feel risk-free.
+         </div>
+        </div>
+       </aside>
+      </section>
+     </div>
+     <section id="P04_TrustRibbon" class="trust-ribbon">
+      <div class="site-width trust-grid">
+       <div>
+        <i data-lucide="shield-check"></i>Thoughtfully vetted
+       </div>
+       <div>
+        <i data-lucide="sprout"></i>Kind ingredients
+       </div>
+       <div>
+        <i data-lucide="package-check"></i>Fast dispatch
+       </div>
+       <div>
+        <i data-lucide="heart-handshake"></i>Happy tail promise
+       </div>
+      </div>
+     </section>
+     <section id="why">
+      <div id="P05_WhyDogsLoveIt" class="site-width">
+       <div class="why-panel">
+        <div>
+         <span class="section-kicker" style="color:var(--apricot)">Why dogs love it</span>
+         <h2 class="headline">Small bites.<br>
+          Big tail wags.</h2>
+         <div class="benefits">
+          <div class="benefit">
+           <span class="benefit-icon"><i data-lucide="fish"></i></span><span><strong>Protein-rich salmon</strong><br><small>For plenty of get-up-and-go.</small></span>
+          </div>
+          <div class="benefit">
+           <span class="benefit-icon"><i data-lucide="wheat-off"></i></span><span><strong>Grain-free goodness</strong><br><small>Simple, purposeful ingredients.</small></span>
+          </div>
+          <div class="benefit">
+           <span class="benefit-icon"><i data-lucide="target"></i></span><span><strong>Training-sized</strong><br><small>Reward fast. Keep play moving.</small></span>
+          </div>
+         </div>
+        </div>
+        <div>
+         <div class="why-pack">
+          <div class="pedestal"></div>
+          <div class="pack">
+           <span class="pack-brand">WILDWAG</span><span class="pack-title">WILD<br>
+            BITES</span><span class="pack-fish"></span>
+          </div>
+         </div>
+         <div class="nutrition">
+          <h3>Nutrition facts</h3>
+          <div>
+           <span>Crude protein</span><strong>24%</strong>
+          </div>
+          <div>
+           <span>Crude fat</span><strong>10%</strong>
+          </div>
+          <div>
+           <span>Moisture</span><strong>18%</strong>
+          </div>
+          <div>
+           <span>Per treat</span><strong>3 kcal</strong>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+     <section id="P06_Comparison">
+      <div class="site-width">
+       <span class="section-kicker">The WILDWAG difference</span>
+       <h2 class="section-title headline">Less fuss. More fetch.</h2>
+       <div class="comparison canva-table">
+        <table>
+         <thead>
+          <tr>
+           <th></th>
+           <th>WILDWAG Wild Bites</th>
+           <th>Typical treats</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td>Real salmon first</td>
+           <td class="yes">✓ Always</td>
+           <td class="no">Often unclear</td>
+          </tr>
+          <tr>
+           <td>Perfect training size</td>
+           <td class="yes">✓ Tiny and tidy</td>
+           <td class="no">Too big or crumbly</td>
+          </tr>
+          <tr>
+           <td>Artificial fillers</td>
+           <td class="yes">✓ Never</td>
+           <td class="no">Commonly used</td>
+          </tr>
+          <tr>
+           <td>Happiness guarantee</td>
+           <td class="yes">✓ 30 days</td>
+           <td class="no">Not usually</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </section>
+     <section id="reviews">
+      <div id="P07_Reviews" class="site-width">
+       <span class="section-kicker">Tail-wagging proof</span>
+       <h2 class="section-title headline">Loved by the snack committee.</h2>
+       <div class="review-layout">
+        <div class="score">
+         <div class="score-number">
+          4.9
+         </div>
+         <div class="stars">
+          ★★★★★
+         </div>
+         <p>Based on 1,284 happy-pup reviews</p>
+         <div class="bar-row">
+          <span>5</span><i><b style="width:91%"></b></i><span>91%</span>
+         </div>
+         <div class="bar-row">
+          <span>4</span><i><b style="width:7%"></b></i><span>7%</span>
+         </div>
+         <div class="bar-row">
+          <span>3</span><i><b style="width:2%"></b></i><span>2%</span>
+         </div>
+         <div class="bar-row">
+          <span>2</span><i><b style="width:1%"></b></i><span>0%</span>
+         </div>
+         <div class="bar-row">
+          <span>1</span><i><b style="width:1%"></b></i><span>0%</span>
+         </div>
+        </div>
+        <div>
+         <div class="filter-row">
+          <button class="filter-chip active">With photos</button><button class="filter-chip">Dogs under 10 kg</button><button class="filter-chip">Puppies</button>
+         </div>
+         <article class="review-card">
+          <div class="review-top">
+           <div class="review-person">
+            <span class="avatar"></span><span><strong>Mia &amp; Percy</strong><br><span class="verified">Verified buyer</span></span>
+           </div><span class="stars">★★★★★</span>
+          </div>
+          <p>“Percy suddenly thinks recall is the best game in the world. These are soft enough for fast rewards and disappear in seconds.”</p><button class="helpful">Helpful · 42</button>
+         </article>
+         <article class="review-card">
+          <div class="review-top">
+           <div class="review-person">
+            <span class="avatar" style="background:#ffe3ba"></span><span><strong>Alana &amp; Miso</strong><br><span class="verified">Verified buyer</span></span>
+           </div><span class="stars">★★★★★</span>
+          </div>
+          <p>“Our puppy class secret weapon. No crumbs in my pocket, just very focused eyes.”</p><button class="helpful">Helpful · 19</button>
+         </article><button id="next-review" class="filter-chip" aria-label="Show next review">Next review →</button>
+        </div>
+       </div>
+      </div>
+     </section>
+     <section id="P08_CustomerPhotos" class="!pt-0">
+      <div class="site-width">
+       <span class="section-kicker">Community tails</span>
+       <h2 class="section-title headline">Spotted out in the wild.</h2>
+       <div class="ugc-grid">
+        <div class="ugc">
+         <div class="dog-shape"></div><span class="ugc-tag">@wildwag · morning tricks</span>
+        </div>
+        <div class="ugc">
+         <div class="dog-shape" style="background:#ede0c6;transform:translateX(-50%) scale(.8)"></div><span class="ugc-tag">@wildwag</span>
+        </div>
+        <div class="ugc">
+         <div class="dog-shape" style="background:#4a3b33;transform:translateX(-50%) scale(.72)"></div><span class="ugc-tag">@wildwag</span>
+        </div>
+        <div class="ugc">
+         <div class="dog-shape" style="background:#d5a270;transform:translateX(-50%) scale(.92)"></div><span class="ugc-tag">@wildwag · park day</span>
+        </div>
+       </div>
+      </div>
+     </section>
+     <section id="P09_FAQ">
+      <div class="site-width faq-wrap">
+       <span class="section-kicker">Good to know</span>
+       <h2 class="section-title headline">Frequently fetched questions.</h2>
+       <p class="faq-note hand">Still curious? Chat with our pet nutritionist</p>
+       <div class="accordion">
+        <button aria-expanded="false"><span>Are these suitable for puppies?</span><i class="plus" data-lucide="plus"></i></button>
+        <div class="answer">
+         Yes — their little size makes them ideal for puppy training. Always supervise treats and adjust meals accordingly.
+        </div>
+       </div>
+       <div class="accordion">
+        <button aria-expanded="false"><span>How many treats are in a bag?</span><i class="plus" data-lucide="plus"></i></button>
+        <div class="answer">
+         Each 150g pouch contains approximately 120 training-sized rewards.
+        </div>
+       </div>
+       <div class="accordion">
+        <button aria-expanded="false"><span>Can I use them every day?</span><i class="plus" data-lucide="plus"></i></button>
+        <div class="answer">
+         Absolutely. Keep treats to no more than 10% of your dog’s daily energy intake.
+        </div>
+       </div>
+       <div class="accordion">
+        <button aria-expanded="false"><span>Are they made with artificial flavours?</span><i class="plus" data-lucide="plus"></i></button>
+        <div class="answer">
+         No artificial flavours, colours, or unnecessary fillers — just purposeful ingredients.
+        </div>
+       </div>
+       <div class="accordion">
+        <button aria-expanded="false"><span>What if my dog is not impressed?</span><i class="plus" data-lucide="plus"></i></button>
+        <div class="answer">
+         Our 30-day happiness guarantee means we will make it right.
+        </div>
+       </div>
+      </div>
+     </section>
+     <section id="pairs">
+      <div id="P10_PairsWellWith" class="site-width">
+       <span class="section-kicker">Make it a walk in the park</span>
+       <h2 class="section-title headline">Pairs well with play.</h2>
+       <div class="products">
+        <article class="product-card">
+         <div class="card-art">
+          <div class="pack">
+           <span class="pack-brand">WILDWAG</span><span class="pack-title">BEEF<br>
+            BITES</span>
+          </div>
+         </div>
+         <h3>Beef Bites</h3>
+         <p>★ 4.8 · $18.99</p><button class="quick-add">Quick add</button>
+        </article>
+        <article class="product-card">
+         <div class="card-art" style="background:var(--mint)">
+          <div class="pack">
+           <span class="pack-brand">WILDWAG</span><span class="pack-title">CALM<br>
+            CHEWS</span>
+          </div>
+         </div>
+         <h3>Calm Chews</h3>
+         <p>★ 4.9 · $21.99</p><button class="quick-add">Quick add</button>
+        </article>
+        <article class="product-card">
+         <div class="card-art" style="background:#ffe3ba">
+          <div class="pack">
+           <span class="pack-brand">WILDWAG</span><span class="pack-title">WALK<br>
+            POUCH</span>
+          </div>
+         </div>
+         <h3>Adventure Pouch</h3>
+         <p>★ 4.8 · $26.99</p><button class="quick-add">Quick add</button>
+        </article>
+        <article class="product-card">
+         <div class="card-art" style="background:#d9ebe2">
+          <div class="pack">
+           <span class="pack-brand">WILDWAG</span><span class="pack-title">DENTAL<br>
+            STICKS</span>
+          </div>
+         </div>
+         <h3>Dental Sticks</h3>
+         <p>★ 4.7 · $16.99</p><button class="quick-add">Quick add</button>
+        </article>
+       </div>
+      </div>
+     </section>
+     <section id="P11_RecentlyViewed" class="!pt-0">
+      <div class="site-width">
+       <span class="section-kicker">A little throwback</span>
+       <h2 class="section-title headline">Recently viewed.</h2>
+       <div class="recent-grid">
+        <div class="recent">
+         <span class="recent-art"><span class="mini-pack"></span></span><span><strong>Chicken Crunchies</strong><span>$15.99</span></span>
+        </div>
+        <div class="recent">
+         <span class="recent-art"><span class="mini-pack" style="background:var(--forest)"></span></span><span><strong>Trail Lead</strong><span>$31.99</span></span>
+        </div>
+        <div class="recent">
+         <span class="recent-art"><span class="mini-pack" style="background:#d7b089"></span></span><span><strong>Snuffle Ball</strong><span>$24.99</span></span>
+        </div>
+       </div>
+      </div>
+     </section>
+     <section id="P12_Newsletter">
+      <div class="site-width">
+       <div class="newsletter">
+        <div>
+         <p class="hand" style="font-size:26px;margin:0">A note for your inbox</p>
+         <h2 class="headline">More good walks,<br>
+          straight to you.</h2>
+        </div>
+        <div>
+         <p>New treats, trail tales, and small reasons to spoil your best mate.</p>
+         <form id="newsletter-form">
+          <label class="sr-only" for="email">Email address</label>
+          <div class="email-row">
+           <input id="email" type="email" placeholder="Your email address" required><button type="submit">Join the pack</button>
+          </div>
+          <p id="email-status" class="email-status" aria-live="polite"></p>
+         </form>
+        </div>
+       </div>
+      </div>
+     </section>
+    </main>
+    <footer id="P13_Footer">
+     <div class="site-width">
+      <div class="footer-grid">
+       <div>
+        <div class="logo" style="color:var(--cream)">
+         WILDWAG
+        </div>
+        <p class="hand" style="font-size:25px;margin:14px 0">Everyday adventures, happier tails.</p>
+       </div>
+       <div>
+        <h3>Shop</h3><a href="#pairs">Treats</a><a href="#pairs">Walkies</a><a href="#pairs">Best sellers</a>
+       </div>
+       <div>
+        <h3>Help</h3><a href="#faq">FAQ</a><a href="#faq">Delivery &amp; returns</a><a href="#reviews">Reviews</a>
+       </div>
+       <div>
+        <h3>Follow along</h3><a href="#top">Instagram</a><a href="#top">TikTok</a><a href="#top">Pinterest</a>
+       </div>
+      </div>
+      <div class="footer-bottom">
+       <span>© 2026 WILDWAG</span><span>VISA · MC · AMEX · APPLE PAY</span><span class="hand">made for muddy paws</span>
+      </div>
+     </div>
+    </footer>
+   </div>
+   <div id="mobile-bar" class="mobile-bar">
+    <strong class="mobile-price">$18.99</strong><button id="mobile-add" class="primary-btn">Add to Cart</button>
+   </div>
+  </div>
+  <div id="sheet-view" class="view handoff">
+   <div id="COMPONENT_SHEET">
+    <div class="handoff-head">
+     <span class="section-kicker">WILDWAG handoff</span>
+     <h1 class="headline">COMPONENT_SHEET</h1>
+     <p>Desktop and mobile reference states. Coral remains reserved for primary cart actions.</p>
+    </div>
+    <div class="sheet-grid">
+     <div class="sheet-panel">
+      <h2>Shared header · desktop</h2>
+      <div class="mini-desktop">
+       <div class="component-ann">
+        FREE SHIPPING ON ORDERS OVER $49
+       </div>
+       <div class="component-nav">
+        <span>Shop dogs · Reviews · Best sellers</span><strong>WILDWAG</strong><span>Help · ◯ · Bag</span>
+       </div>
+       <div class="component-gallery">
+        <span class="mini-pack" style="transform:scale(2)"></span>
+       </div>
+      </div>
+     </div>
+     <div class="sheet-panel">
+      <h2>Shared header + gallery · mobile</h2>
+      <div class="mini-mobile">
+       <div class="component-ann">
+        FREE SHIPPING OVER $49
+       </div>
+       <div class="component-nav">
+        <span>☰</span><strong>WILDWAG</strong><span>⌕ · Bag</span>
+       </div>
+       <div class="component-gallery">
+        <span class="badge" style="top:10px;left:10px;font-size:9px;padding:5px 7px">Bestseller</span><span class="mini-pack" style="transform:scale(2)"></span>
+       </div>
+       <div style="text-align:center;padding:8px;color:var(--forest)">
+        ● ○ ○ ○ ○
+       </div>
+      </div>
+     </div>
+     <div class="sheet-panel">
+      <h2>Buy box + subscription</h2>
+      <div class="component-buy">
+       <small>★ 4.9 · 1,284 reviews</small>
+       <h3>Wild Bites Salmon Training Treats</h3><strong style="font:700 25px Fraunces,serif">$18.99 <s style="font:400 13px DM Sans;color:#75807b">$22.99</s></strong>
+       <div class="pills" style="margin:10px 0">
+        <button class="pill selected" style="min-height:34px">150g</button><button class="pill" style="min-height:34px">300g</button>
+       </div>
+       <div class="subscribe selected" style="margin:8px 0;padding:10px">
+        <span class="subscribe-dot"></span><span><strong>Subscribe &amp; Save</strong><small>Skip or cancel anytime</small></span>
+       </div><button class="tiny-primary">Add to Cart • $18.99</button>
+      </div>
+     </div>
+     <div class="sheet-panel">
+      <h2>Option &amp; CTA states</h2>
+      <div class="state-row">
+       <div class="state">
+        Pill · default
+       </div>
+       <div class="state" style="background:var(--forest);color:var(--cream)">
+        Pill · selected
+       </div>
+       <div class="state" style="opacity:.45">
+        Pill · disabled
+       </div>
+       <div class="state" style="background:var(--coral);color:var(--cream)">
+        CTA · default
+       </div>
+       <div class="state" style="background:var(--coral);color:var(--cream);transform:scale(.96)">
+        CTA · pressed
+       </div>
+       <div class="state" style="background:var(--mint)">
+        ✓ CTA · added
+       </div>
+      </div>
+     </div>
+     <div class="sheet-panel">
+      <h2>Accordion + review card</h2>
+      <div class="accordion">
+       <button><span>Description · closed</span><span>+</span></button>
+      </div>
+      <div class="accordion open">
+       <button><span>Ingredients · open</span><span>−</span></button>
+       <div class="answer open-sample">
+        Salmon-forward, grain-free, and made for training momentum.
+       </div>
+      </div>
+      <article class="review-card" style="margin-top:15px">
+       <div class="review-person">
+        <span class="avatar"></span><span><strong>Percy</strong><br><span class="verified">Verified buyer</span></span>
+       </div>
+       <p>“Fast rewards, focused pup.”</p>
+      </article>
+     </div>
+     <div class="sheet-panel">
+      <h2>Trust ribbon + sticky mobile bar</h2>
+      <div style="padding:14px;background:var(--mint);border-radius:18px;color:var(--forest);font-size:11px;font-weight:700;display:flex;justify-content:space-between">
+       <span>✓ Vetted</span><span>♧ Natural</span><span>♡ Promise</span>
+      </div>
+      <div style="display:flex;gap:9px;align-items:center;margin-top:18px;padding:10px;background:var(--cream);box-shadow:0 -5px 15px #173f3718">
+       <strong style="color:var(--forest)">$18.99</strong><button class="tiny-primary">Add to Cart</button>
+      </div>
+      <div class="shipping-box">
+       <div class="shipping-line">
+        <span>Free shipping</span><span>$30 to go</span>
+       </div>
+       <div class="progress">
+        <b></b>
+       </div>
+      </div>
+     </div>
+     <div class="sheet-panel">
+      <h2>Footer reference</h2>
+      <div style="background:var(--forest);color:var(--cream);padding:24px;border-radius:18px">
+       <strong style="letter-spacing:.16em">WILDWAG</strong>
+       <p class="hand" style="font-size:20px;margin:9px 0">Everyday adventures, happier tails.</p><small>Shop · Help · Instagram · Visa · Apple Pay</small>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div id="notes-view" class="view handoff">
+   <div id="DEVELOPER_NOTES" class="notes"><span class="section-kicker">WILDWAG handoff</span>
+    <h1 class="headline">DEVELOPER_NOTES</h1>
+    <h2>Responsive system</h2>
+    <ul>
+     <li><strong>Mobile:</strong> under 750px. Four-column grid, 16px margins, 8px tap-target spacing.</li>
+     <li><strong>Tablet:</strong> 750–989px.</li>
+     <li><strong>Desktop:</strong> 990px and up. Twelve-column layout, 120px maximum page margins, 8-point spacing grid.</li>
+    </ul>
+    <h2>Shared Shopify components</h2>
+    <ul>
+     <li>Announcement bar, sticky header, newsletter, and footer are treated as shared Page 1 components.</li>
+     <li><strong>P03_BuyBox</strong> maps to Shopify <code>main-product</code>.</li>
+     <li><strong>P02_Gallery</strong> maps to product media.</li>
+     <li><strong>P10_PairsWellWith</strong> and <strong>P11_RecentlyViewed</strong> map to product recommendations.</li>
+     <li><strong>P07_Reviews</strong> maps to reviews blocks; <strong>P09_FAQ</strong> maps to FAQ/accordion content.</li>
+    </ul>
+    <h2>Design and accessibility</h2>
+    <ul>
+     <li>Fonts loaded: Fraunces for editorial headings, DM Sans for UI/body, Caveat for limited handwritten callouts. No fallback substitution is needed.</li>
+     <li>Coral Pop is reserved only for Add to Cart and primary CTA interaction states.</li>
+     <li>Maintain keyboard navigation, visible focus indicators, aria labels for gallery views, option pills, cart, accordions, and form controls.</li>
+     <li>Respect reduced-motion preferences; nonessential float, drift, and confirmation effects become effectively static.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="view-switcher" aria-label="Handoff view switcher"><button class="active" data-target="product-view">PAGE 2</button><button data-target="sheet-view">SHEET</button><button data-target="notes-view">NOTES</button>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const thumbs = document.querySelectorAll('.thumb');
+      const caption = document.getElementById('gallery-caption');
+      thumbs.forEach(thumb => thumb.addEventListener('click', () => {
+        thumbs.forEach(item => item.classList.remove('active'));
+        thumb.classList.add('active');
+        const art = document.getElementById('main-art');
+        art.style.opacity = '0';
+        setTimeout(() => { caption.textContent = thumb.dataset.view; art.style.opacity = '1'; }, 150);
+      }));
+
+      document.querySelectorAll('.pill[role="radio"]').forEach(pill => pill.addEventListener('click', () => {
+        const group = pill.parentElement;
+        group.querySelectorAll('.pill').forEach(item => { item.classList.remove('selected'); item.setAttribute('aria-checked','false'); });
+        pill.classList.add('selected'); pill.setAttribute('aria-checked','true');
+        if (pill.dataset.size) document.getElementById('size-output').textContent = pill.dataset.size;
+      }));
+
+      const subscribe = document.getElementById('subscribe');
+      subscribe.addEventListener('click', () => { const selected = subscribe.classList.toggle('selected'); subscribe.setAttribute('aria-pressed', String(selected)); });
+
+      let quantity = 1;
+      const output = document.getElementById('quantity');
+      document.getElementById('decrease').addEventListener('click', () => { quantity = Math.max(1, quantity - 1); output.textContent = quantity; });
+      document.getElementById('increase').addEventListener('click', () => { quantity = Math.min(9, quantity + 1); output.textContent = quantity; });
+
+      function addToCart() {
+        const button = document.getElementById('add-cart');
+        const badge = document.getElementById('cart-count');
+        button.classList.add('pressed');
+        document.getElementById('added-message').classList.add('show');
+        badge.textContent = String(Number(badge.textContent) + quantity);
+        badge.classList.remove('bounce'); void badge.offsetWidth; badge.classList.add('bounce');
+        setTimeout(() => button.classList.remove('pressed'), 220);
+      }
+      document.getElementById('add-cart').addEventListener('click', addToCart);
+      document.getElementById('mobile-add').addEventListener('click', addToCart);
+      document.querySelectorAll('.quick-add').forEach(button => button.addEventListener('click', () => { document.getElementById('cart-count').textContent = String(Number(document.getElementById('cart-count').textContent) + 1); }));
+
+      document.querySelectorAll('.accordion button').forEach(button => button.addEventListener('click', () => {
+        const item = button.parentElement; const open = item.classList.toggle('open'); button.setAttribute('aria-expanded', String(open));
+      }));
+      document.querySelectorAll('.filter-chip').forEach(chip => chip.addEventListener('click', () => {
+        if (!chip.id) { chip.parentElement.querySelectorAll('.filter-chip').forEach(item => item.classList.remove('active')); chip.classList.add('active'); }
+      }));
+      document.getElementById('next-review').addEventListener('click', () => {
+        const reviews = document.querySelectorAll('.review-card'); reviews[0].style.display = reviews[0].style.display === 'none' ? '' : 'none'; reviews[1].style.display = reviews[1].style.display === 'none' ? '' : 'none';
+      });
+
+      const addButton = document.getElementById('add-cart'), mobileBar = document.getElementById('mobile-bar');
+      const observer = new IntersectionObserver(entries => { mobileBar.classList.toggle('show', !entries[0].isIntersecting); }, {threshold:.2});
+      observer.observe(addButton);
+
+      document.getElementById('newsletter-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const email = document.getElementById('email');
+        const status = document.getElementById('email-status');
+        status.textContent = email.validity.valid ? 'You’re on the pack list — welcome!' : 'Please enter a valid email address.';
+        if (email.validity.valid) email.value = '';
+      });
+
+      document.querySelectorAll('.view-switcher button').forEach(button => button.addEventListener('click', () => {
+        document.querySelectorAll('.view-switcher button').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+        document.getElementById(button.dataset.target).classList.add('active');
+        window.scrollTo({top:0, behavior:'smooth'});
+      }));
+    });
+  </script>
+ </body>
+</html>

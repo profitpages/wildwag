@@ -1,0 +1,5 @@
+_design-source/*
+*.md
+.gitignore
+.gitattributes
+.theme-check.yml

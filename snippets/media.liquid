@@ -1,0 +1,36 @@
+{%- comment -%}
+  Responsive image (or video) with explicit width/height to prevent layout shift; a soft branded placeholder
+  shows when the merchant hasn't picked one yet.
+  Usage:
+    {% render 'media', image: block.settings.image, sizes: '(min-width: 990px) 50vw, 100vw', class: 'hero__img',
+       priority: true, widths: '...', alt: '', placeholder: 'hero', label: 'Hero image', video: section.settings.video %}
+  priority: true → loading="eager" + fetchpriority="high" (hero only). Everything else lazy-loads.
+  placeholder names: pet, product, lifestyle, hero, collection, blog (all render the same soft art + label).
+{%- endcomment -%}
+{%- if video != blank -%}
+  {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', class: class, image_size: '1200x' }}
+{%- elsif image != blank -%}
+  {%- liquid
+    assign img_widths = widths | default: '240, 360, 480, 640, 800, 1000, 1200, 1500, 1800, 2200'
+    assign img_alt = alt | default: image.alt | escape
+    assign max_w = max | default: 2200
+    if image.width < max_w
+      assign max_w = image.width
+    endif
+  -%}
+  {%- if priority -%}
+    {{ image | image_url: width: max_w | image_tag: widths: img_widths, sizes: sizes, alt: img_alt, class: class, loading: 'eager', fetchpriority: 'high' }}
+  {%- else -%}
+    {{ image | image_url: width: max_w | image_tag: widths: img_widths, sizes: sizes, alt: img_alt, class: class, loading: 'lazy' }}
+  {%- endif -%}
+{%- else -%}
+  <div class="placeholder {{ class }}" role="presentation">
+    {%- case placeholder -%}
+      {%- when 'product' -%}
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M38 30h44l6 14v52a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8V44z"/><path d="M32 44h56"/><path d="M50 66c0-6 4-10 10-10s10 4 10 10-4 12-10 16c-6-4-10-10-10-16z"/></svg>
+      {%- else -%}
+        <svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true" focusable="false"><ellipse cx="60" cy="78" rx="20" ry="17"/><ellipse cx="34" cy="56" rx="9" ry="12"/><ellipse cx="50" cy="40" rx="9" ry="12"/><ellipse cx="70" cy="40" rx="9" ry="12"/><ellipse cx="86" cy="56" rx="9" ry="12"/></svg>
+    {%- endcase -%}
+    {%- if label != blank and request.design_mode -%}<span class="placeholder__label">{{ label | escape }}</span>{%- endif -%}
+  </div>
+{%- endif -%}

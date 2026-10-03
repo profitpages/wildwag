@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "style_guide": { "type": "style-guide", "settings": { "heading": "Wildwag brand system", "tone": "cream" } }
+  },
+  "order": ["style_guide"]
+}

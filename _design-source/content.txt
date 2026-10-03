@@ -1,0 +1,99 @@
+add-cart-button | Add to Cart • $18.99 | #ff6b4a,#fff8ee | 16.0 bold
+announcement-bar |  | #1f4d45,#ffb84d
+announcement-bar | FREE SHIPPING ON ORDERS OVER $49 • EVERYDAY ADVENTURES, HAPPIER TAILS. | #1f4d45,#fff8ee | 13.0 bold
+announcement-bar | Free delivery on orders over $50 · Everyday adventures, happier tails. | #1f4d45,#fff8ee | 12.0 semibold
+announcement-text | Free shipping over $49 • 30-day happiness guarantee | #ffb84d | 18.0 bold
+announcement-text-repeat | Free shipping over $49 • 30-day happiness guarantee | #ffb84d | 18.0 bold
+announcement-text-repeat-two | Free shipping over $49 • 30-day happiness guarantee | #ffb84d | 18.0 bold
+best-eyebrow | BESTSELLERS | #1f4d45 | 18.0 bold
+best-title-text | Big joy. Small rituals. Crowd favourites. | #1f4d45 | 27.0 semibold
+best-view-all | See what pets love | #f5ebdd,#1f4d45 | 18.0 bold
+bestseller-badge | Bestseller | #ffb84d,#1e2a28 | 12.0 bold
+brand-wordmark | WILDWAG | #1f4d45 | 21.0 bold
+breadcrumb-current | Dogs | #1f4d45 | 13.0 normal
+breadcrumb-home | Home | #1f4d45 | 13.0 semibold
+category-cats | Cats | #1f4d45 | 18.0 semibold
+category-dogs | Dogs | #1f4d45 | 18.0 semibold
+category-fishbirds | Fish & Birds | #1f4d45 | 18.0 semibold
+category-small | Small Pets | #1f4d45 | 18.0 semibold
+caveat-callout | dogs go nuts for these | #1f4d45 | 24.0 semibold
+collection-copy | Thoughtful treats, playful toys, and everyday care made for every trail, sofa snooze, and tail-thumping homecoming. | #315a53 | 17.0 normal
+collection-title | Dog essentials, chosen for happier tails. | #1f4d45 | 32.0 semibold
+compare-price | $22.99 | #6c7772 | 16.0 normal
+delivery-estimate | Order today, dispatches within 1–2 days | #1f4d45 | 13.0 semibold
+email-label | Your email address | #fff8ee | 18.0 semibold
+footer-signoff | Made for tiny moments & big love. | #ffb84d | 18.0 semibold
+footer-tagline | Everyday adventures, happier tails. | #fff8ee | 15.0 normal
+footer-tagline | Everyday adventures, happier tails. | #fff8ee | 18.0 medium
+footer-wordmark | WILDWAG | #fff8ee | 19.0 semibold
+guide-one-title | The five-minute happy walk reset | #1f4d45 | 21.0 semibold
+guide-three-title | Tiny pet care, big peaceful energy | #1f4d45 | 21.0 semibold
+guide-two-title | How to make playtime feel brand new | #1f4d45 | 21.0 semibold
+guides-cta | Explore care guides | #ff6b4a,#fff8ee | 18.0 bold
+guides-eyebrow | CARE GUIDES | #1f4d45 | 18.0 bold
+guides-title | Good care looks good on them. | #1f4d45 | 27.0 semibold
+hero-callout | good choices for good dogs | #1f4d45 | 25.0 semibold
+hero-copy | Thoughtful everyday essentials for the pets who turn ordinary days into little adventures. | #1e2a28 | 18.0 normal
+hero-cta | Shop bestsellers | #ff6b4a,#fff8ee | 15.0 bold
+hero-eyebrow | FOR EVERY KIND OF WAG | #1f4d45 | 18.0 bold
+hero-primary-cta | Shop for your pet | #ff6b4a,#fff8ee | 18.0 bold
+hero-secondary-cta | Take the 1-min pet quiz | #fff8ee,#1f4d45 | 18.0 bold
+hero-title-text | Treats, toys & care they’ll wag for. | #1f4d45 | 72.0 semibold
+low-stock-chip | Low stock: only 12 left | #ffb84d,#1e2a28 | 12.0 bold
+newsletter-copy | Good pet days, gentle care ideas, and first dibs on fresh WILDWAG drops. | #fff8ee | 18.0 normal
+newsletter-copy | Small joys, useful dog-parent notes, and a welcome treat for your inbox. | #42665e | 16.0 normal
+newsletter-eyebrow | A NOTE FOR YOUR INBOX | #ffb84d | 18.0 bold
+newsletter-submit | Get 10% off | #ff6b4a,#fff8ee | 18.0 bold
+newsletter-submit | Join the pack | #ff6b4a,#fff8ee | 15.0 bold
+newsletter-title | Join the pack, get 10% off | #1f4d45 | 24.0 semibold
+newsletter-title | Join the pack, get 10% off. | #fff8ee | 48.0 semibold
+product-four-badge | Bestseller | #ffb84d,#1f4d45 | 18.0 bold
+product-four-name | Wild Sip Travel Bowl | #1f4d45 | 21.0 semibold
+product-one-badge | Bestseller | #ffb84d,#1f4d45 | 18.0 bold
+product-one-name | Morning Crunch Treats | #1f4d45 | 21.0 semibold
+product-subtitle | Premium salmon rewards made small for everyday training wins. | #1e2a28 | 17.0 normal
+product-three-badge | Bestseller | #ffb84d,#1f4d45 | 18.0 bold
+product-three-name | Trail Tugger Toy | #1f4d45 | 21.0 semibold
+product-title | Wild Bites Salmon Training Treats | #1f4d45 | 32.0 bold
+product-two-badge | Bestseller | #ffb84d,#1f4d45 | 18.0 bold
+product-two-name | Catnap Calm Bites | #1f4d45 | 21.0 semibold
+promo-link | Meet our everyday standards | #fff8ee,#1f4d45 | 14.0 bold
+promo-title | Made for the little moments that matter. | #fff8ee | 24.0 semibold
+quick-add-four | Quick add | #ff6b4a,#fff8ee | 18.0 bold
+quick-add-one | Quick add | #ff6b4a,#fff8ee | 18.0 bold
+quick-add-three | Quick add | #ff6b4a,#fff8ee | 18.0 bold
+quick-add-two | Quick add | #ff6b4a,#fff8ee | 18.0 bold
+quiz-copy | Tell us about their quirks, zoomies and snack preferences. We’ll point you toward a joyful starting place. | #1e2a28 | 18.0 normal
+quiz-cta | Start the 1-min quiz | #ff6b4a,#fff8ee | 18.0 bold
+quiz-eyebrow | A PERFECT LITTLE MATCH | #1f4d45 | 18.0 bold
+quiz-title | Find your pet’s perfect match. | #1f4d45 | 48.0 semibold
+recent-title | Still thinking about these? | #1f4d45 | 24.0 semibold
+review-eyebrow | HAPPY HUMANS, HAPPIER PETS | #1f4d45 | 18.0 bold
+review-side-copy | Real little moments from the WILDWAG pack. | #fff8ee | 18.0 semibold
+review-side-label | VERIFIED LOVE NOTES | #ffb84d | 18.0 bold
+review-title | Tail wags tell the truth. | #1f4d45 | 27.0 semibold
+rotate-badge |  | #fff8ee,#1f4d45
+sale-price | $18.99 | #1f4d45 | 31.0 bold
+save-chip | Save 17% | #cfebe2,#1f4d45 | 12.0 bold
+scroll-cue | Scroll for happy tails ↓ | #1f4d45 | 18.0 bold
+shared-header |  | #fff8ee
+shipping-line | Free shipping over $49 | #1f4d45 | 12.0 bold
+shop-eyebrow | SHOP BY PET | #1f4d45 | 18.0 bold
+shop-pay-button | Buy with Shop Pay | IMG https://canva-hosted-embed.com/codelet/DP_96b40315653848168c578257850639aa/cm4vqmvt3d2k063z | #1f4d45,#fff8ee | 15.0 bold
+shop-title-text | For every wonderfully wild personality. | #1f4d45 | 27.0 semibold
+story-copy | We make everyday pet care feel warm, simple and a little more joyful — because family deserves the good stuff. | #fff8ee | 18.0 normal
+story-cta | Meet WILDWAG | #fff8ee,#1f4d45 | 18.0 bold
+story-eyebrow | OUR PROMISE | #ffb84d | 18.0 bold
+story-title-text | Made with vets. Loved by pets. | #fff8ee | 27.0 semibold
+subscribe-copy | Their favourites, right on time. Pause or skip whenever life gets wonderfully messy. | #1e2a28 | 18.0 normal
+subscribe-cta | Build a happy box | #ff6b4a,#fff8ee | 18.0 bold
+subscribe-eyebrow | DELIVERY, MADE HAPPIER | #1f4d45 | 18.0 bold
+subscribe-title | Save 15% on every delivery | #1f4d45 | 48.0 semibold
+trust-delivery | Fast delivery | #1f4d45 | 14.0 bold
+trust-natural | Natural ingredients | #1f4d45 | 14.0 bold
+trust-returns | Free returns | #1f4d45 | 14.0 bold
+trust-vet | Vet-approved | #1f4d45 | 14.0 bold
+ugc-cta | Join the pack | #ff6b4a,#fff8ee | 18.0 bold
+ugc-eyebrow | @WILDWAG | #1f4d45 | 18.0 bold
+ugc-title | A little wild looks good on you. | IMG https://canva-hosted-embed.com/codelet/DP_40c67d949c8a4d919e15a336c11ec6d8/cm4vffwce8qgapmz | #1f4d45,#fff8ee | 27.0 semibold
+utility-note | Made for everyday adventures | #1f4d45,#000000,#ffffff | 15.0 bold

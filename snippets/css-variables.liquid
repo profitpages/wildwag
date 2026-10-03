@@ -1,0 +1,79 @@
+{%- comment -%}
+  Wildwag design tokens → CSS custom properties. Fonts are self-hosted WOFF2 (Fraunces, DM Sans, Caveat)
+  unless Theme settings › Typography switches to the Shopify font library.
+{%- endcomment -%}
+{%- liquid
+  if settings.font_source == 'shopify'
+    assign f_head = settings.font_heading.family | append: ', ' | append: settings.font_heading.fallback_families
+    assign f_body = settings.font_body.family | append: ', ' | append: settings.font_body.fallback_families
+    assign f_accent = settings.font_accent.family | append: ', ' | append: settings.font_accent.fallback_families
+  else
+    assign f_head = '"Fraunces", Georgia, "Times New Roman", serif'
+    assign f_body = '"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif'
+    assign f_accent = '"Caveat", "Segoe Script", cursive'
+  endif
+  assign shadow_k = settings.shadow_strength | divided_by: 100.0
+  assign btn_radius = settings.radius_button
+  if btn_radius >= 40
+    assign btn_radius = 999
+  endif
+  assign input_radius = settings.radius_input
+  if input_radius >= 40
+    assign input_radius = 999
+  endif
+-%}
+{%- if settings.font_source == 'shopify' -%}
+  <style>
+    {{ settings.font_heading | font_face: font_display: 'swap' }}
+    {%- assign head_bold = settings.font_heading | font_modify: 'weight', 'bold' -%}
+    {{ head_bold | font_face: font_display: 'swap' }}
+    {{ settings.font_body | font_face: font_display: 'swap' }}
+    {%- assign body_bold = settings.font_body | font_modify: 'weight', 'bold' -%}
+    {{ body_bold | font_face: font_display: 'swap' }}
+    {{ settings.font_accent | font_face: font_display: 'swap' }}
+  </style>
+{%- else -%}
+  {{ 'fraunces-latin-var.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("{{ 'fraunces-latin-var.woff2' | asset_url }}") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "DM Sans"; src: url("{{ 'dm-sans-latin-var.woff2' | asset_url }}") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Caveat"; src: url("{{ 'caveat-latin-var.woff2' | asset_url }}") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
+{%- endif -%}
+<style>
+  :root {
+    /* Brand tokens */
+    --color-cream: {{ settings.color_cream }};
+    --color-oat: {{ settings.color_oat }};
+    --color-teal: {{ settings.color_teal }};
+    --color-apricot: {{ settings.color_apricot }};
+    --color-coral: {{ settings.color_coral }};
+    --color-mint: {{ settings.color_mint }};
+    --color-ink: {{ settings.color_ink }};
+    --color-stars: {{ settings.color_stars }};
+    --color-sale: {{ settings.color_sale }};
+    --rgb-teal: {{ settings.color_teal.red }}, {{ settings.color_teal.green }}, {{ settings.color_teal.blue }};
+    --rgb-ink: {{ settings.color_ink.red }}, {{ settings.color_ink.green }}, {{ settings.color_ink.blue }};
+    --rgb-cream: {{ settings.color_cream.red }}, {{ settings.color_cream.green }}, {{ settings.color_cream.blue }};
+    --rgb-coral: {{ settings.color_coral.red }}, {{ settings.color_coral.green }}, {{ settings.color_coral.blue }};
+
+    /* Type */
+    --font-heading: {{ f_head }};
+    --font-body: {{ f_body }};
+    --font-accent: {{ f_accent }};
+    --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+
+    /* Layout & shape */
+    --page-width: {{ settings.page_width }}px;
+    --section-space-desktop: {{ settings.section_space_desktop }}px;
+    --section-space-mobile: {{ settings.section_space_mobile }}px;
+    --radius-card: {{ settings.radius_card }}px;
+    --radius-panel: {{ settings.radius_panel }}px;
+    --radius-button: {{ btn_radius }}px;
+    --radius-input: {{ input_radius }}px;
+    --shadow-k: {{ shadow_k }};
+    --button-drop: {% if settings.button_shadow %}0 9px 0 rgba(var(--rgb-teal), .13){% else %}none{% endif %};
+    --button-drop-hover: {% if settings.button_shadow %}0 13px 0 rgba(var(--rgb-teal), .12){% else %}0 10px 20px rgba(var(--rgb-coral), .28){% endif %};
+  }
+</style>
