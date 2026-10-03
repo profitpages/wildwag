@@ -7,8 +7,9 @@
 .card__img--alt { opacity: 0; }
 @media (hover: hover) {
   .card--swap:hover .card__img--alt { opacity: 1; }
-  .card--swap:hover .card__img:not(.card__img--alt) { opacity: 0; transform: scale(1.04); }
-  .card:not(.card--swap):hover .card__img { transform: scale(1.04); }
+  .card--swap:hover .card__img:not(.card__img--alt) { opacity: 0; }
+  .motion-on .card--swap:hover .card__img:not(.card__img--alt) { transform: scale(1.04); }
+  .motion-on .card:not(.card--swap):hover .card__img { transform: scale(1.04); }
 }
 .card .badges { position: absolute; z-index: 2; top: 13px; left: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
 /* Badges pop once, as the card itself rises in */

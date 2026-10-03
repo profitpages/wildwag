@@ -11,7 +11,7 @@
 .pet__link:focus-visible { outline: 0; }
 .pet__link:focus-visible::after { outline: 3px solid var(--color-apricot); outline-offset: 3px; }
 .pet__chip { flex: 0 0 45px; display: grid; place-items: center; width: 45px; height: 45px; border-radius: 50%; background: var(--color-cream); color: var(--color-teal); transition: transform .3s var(--ease); }
-.pet:hover .pet__chip { transform: rotate(45deg); }
+.motion-on .pet:hover .pet__chip { transform: rotate(45deg); }
 @media (max-width: 749px) {
   .pet { min-height: 220px; padding: 18px; border-radius: var(--radius-card); }
   .pet__name { font-size: calc(1.375rem * var(--heading-scale)); }

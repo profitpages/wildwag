@@ -27,7 +27,7 @@
       </span>
     </div>
     <div class="ship-bar__track" role="progressbar" aria-label="{{ 'cart.shipping.progress' | t }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}">
-      <span class="ship-bar__fill" style="--pct: {{ pct }}%;"></span>
+      <span class="ship-bar__fill" style="--pct: {{ pct | divided_by: 100.0 }};"></span>
     </div>
   </div>
 {%- endif -%}

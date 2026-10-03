@@ -27,6 +27,9 @@ const renderSections = (sections = {}) => {
   const active = document.activeElement;
   const focusId = active?.id || (active?.closest('[data-line]') && `CartQty-${active.closest('[data-line]').dataset.line}`);
 
+  const oldPct = {};
+  document.querySelectorAll('.ship-bar__fill').forEach((f, i) => { oldPct[i] = f.style.getPropertyValue('--pct'); });
+
   Object.entries(sections).forEach(([id, html]) => {
     if (!html) return;
     const doc = parse(html);
@@ -43,6 +46,16 @@ const renderSections = (sections = {}) => {
       if (host && next) host.replaceWith(next);
     }
   });
+
+  // Free-shipping bars glide from their previous value (transform only)
+  if (W.animations !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.ship-bar__fill').forEach((f, i) => {
+      const next = f.style.getPropertyValue('--pct');
+      if (oldPct[i] === undefined || oldPct[i] === next) return;
+      f.style.setProperty('--pct', oldPct[i]);
+      requestAnimationFrame(() => requestAnimationFrame(() => f.style.setProperty('--pct', next)));
+    });
+  }
 
   if (focusId) {
     const el = document.getElementById(focusId);
@@ -111,8 +124,22 @@ document.addEventListener('submit', async (e) => {
 
     const inDrawer = form.closest('[data-cart-drawer]');
     if (!inDrawer) {
-      // Let the "Added!" pop register before the drawer slides in
-      setTimeout(() => { if (!openDrawer(btn)) toast(W.strings.added); }, 380);
+      // Let the "Added!" pop register before the drawer slides in (instant when animations are off)
+      const delay = W.animations === false || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380;
+      setTimeout(() => {
+        const d = drawer();
+        if (!d) { toast(W.strings.added); return; }
+        // Confirmation line at the top of the drawer; the next cart render removes it
+        const body = d.querySelector('.cart-drawer__body');
+        if (body && !body.querySelector('.cart-drawer__added')) {
+          const note = document.createElement('p');
+          note.className = 'cart-drawer__added';
+          note.setAttribute('role', 'status');
+          note.textContent = `✓ ${W.strings.added}`;
+          body.prepend(note);
+        }
+        openDrawer(btn);
+      }, delay);
     }
   } catch (err) {
     btn?.classList.remove('is-loading');

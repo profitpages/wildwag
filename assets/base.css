@@ -129,7 +129,8 @@ body { --heading: var(--color-teal); --muted: color-mix(in srgb, var(--color-ink
 .button[disabled], .button[aria-disabled='true'] { opacity: .48; cursor: not-allowed; transform: none; box-shadow: none; }
 .button.is-loading { color: transparent !important; pointer-events: none; }
 .button.is-loading::after { content: ''; position: absolute; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--btn-fg); border-right-color: transparent; animation: spin .7s linear infinite; }
-.button.is-added { --btn-bg: var(--color-teal); --btn-fg: var(--color-cream); animation: pop .45s var(--ease); }
+.button.is-added { --btn-bg: var(--color-teal); --btn-fg: var(--color-cream); }
+.motion-on .button.is-added { animation: pop .45s var(--ease); }
 .button .icon { flex-shrink: 0; }
 .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .icon-button { position: relative; display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--heading); transition: background-color .2s; }
@@ -214,11 +215,9 @@ input:focus-visible + .pill { outline: 3px solid var(--color-apricot); outline-o
 .accordion__icon::after { transform: rotate(90deg); }
 .accordion[open] .accordion__icon { transform: rotate(45deg); }
 .accordion__content { padding: 0 0 18px; color: var(--muted); font-size: var(--fs-small); line-height: 1.6; }
-@supports (interpolate-size: allow-keywords) {
-  :root { interpolate-size: allow-keywords; }
-  .accordion::details-content { block-size: 0; overflow: hidden; transition: block-size .35s var(--ease), content-visibility .35s allow-discrete; }
-  .accordion[open]::details-content { block-size: auto; }
-}
+/* Opening animates opacity + transform only (no height animation, so nothing below jumps mid-frame) */
+.motion-on .accordion[open] > .accordion__content { animation: accordion-in .35s var(--ease-out); }
+@keyframes accordion-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Toast ---------- */
 .toast { position: fixed; z-index: 400; left: 50%; bottom: 24px; max-width: calc(100% - 32px); padding: 14px 22px; border-radius: 999px; background: var(--color-teal); color: var(--color-cream); font-weight: 700; font-size: var(--fs-small); box-shadow: var(--shadow); transform: translate(-50%, 180%); transition: transform .4s var(--ease); pointer-events: none; }
@@ -253,8 +252,9 @@ input:focus-visible + .pill { outline: 3px solid var(--color-apricot); outline-o
 /* Reduced motion: static fallbacks, no transforms */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .has-reveal [data-reveal] { opacity: 1; transform: none; }
+  .hover-lift .lift:hover { transform: none; }
 }
 
 /* ---------- Utilities ---------- */
@@ -268,3 +268,6 @@ html.is-locked { overflow: hidden; scrollbar-gutter: stable; }
 
 /* In-page anchors clear the sticky header */
 [id] { scroll-margin-top: calc(var(--header-h, 80px) + 16px); }
+
+/* Animations switched off in Theme settings: panels open instantly, decorative hover motion stays still */
+body:not(.motion-on) .cart-drawer, body:not(.motion-on) .menu-drawer, body:not(.motion-on) .facets-drawer, body:not(.motion-on) .toast { transition: none; }

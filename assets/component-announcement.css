@@ -31,3 +31,6 @@ announcement-bar { display: block; }
   .announcement__group[aria-hidden] { display: none; }
   .announcement__group { flex-wrap: wrap; justify-content: center; gap: 8px 32px; padding: 0 16px; }
 }
+body:not(.motion-on) .announcement__track { width: auto; justify-content: center; }
+body:not(.motion-on) .announcement__group[aria-hidden] { display: none; }
+body:not(.motion-on) .announcement__group { flex-wrap: wrap; justify-content: center; gap: 8px 32px; padding: 0 16px; }
