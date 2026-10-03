@@ -1,0 +1,48 @@
+{%- comment -%} Customer login + password recovery (classic customer accounts). {%- endcomment -%}
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+<div class="page-width customer customer--narrow">
+  <div class="customer__card" id="Login">
+    <h1 class="h2">{{ 'customer.login.title' | t }}</h1>
+    {%- form 'customer_login', novalidate: 'novalidate', class: 'customer__form' -%}
+      {%- if form.errors -%}<p class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <div class="stack">
+        <label class="label" for="LoginEmail">{{ 'customer.fields.email' | t }}</label>
+        <input class="input" type="email" name="customer[email]" id="LoginEmail" autocomplete="email" autocapitalize="off" required>
+      </div>
+      {%- if form.password_needed -%}
+        <div class="stack">
+          <label class="label" for="LoginPassword">{{ 'customer.fields.password' | t }}</label>
+          <input class="input" type="password" name="customer[password]" id="LoginPassword" autocomplete="current-password" required>
+        </div>
+        <a class="customer__link" href="#Recover">{{ 'customer.login.forgot' | t }}</a>
+      {%- endif -%}
+      <button class="button button--primary button--block" type="submit">{{ 'customer.login.submit' | t }}</button>
+      <p class="customer__alt">{{ 'customer.login.new' | t }} <a href="{{ routes.account_register_url }}">{{ 'customer.register.title' | t }}</a></p>
+    {%- endform -%}
+  </div>
+
+  <div class="customer__card" id="Recover">
+    <h2 class="h3">{{ 'customer.recover.title' | t }}</h2>
+    <p class="small">{{ 'customer.recover.text' | t }}</p>
+    {%- form 'recover_customer_password', class: 'customer__form' -%}
+      {%- if form.posted_successfully? -%}<p class="form-message" role="status">{% render 'icon', name: 'check-circle', size: 18 %}{{ 'customer.recover.success' | t }}</p>{%- endif -%}
+      {%- if form.errors -%}<p class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <div class="stack">
+        <label class="label" for="RecoverEmail">{{ 'customer.fields.email' | t }}</label>
+        <input class="input" type="email" name="email" id="RecoverEmail" autocomplete="email" required>
+      </div>
+      <button class="button button--teal" type="submit">{{ 'customer.recover.submit' | t }}</button>
+    {%- endform -%}
+  </div>
+
+  {%- if shop.checkout.guest_login -%}
+    <div class="customer__card">
+      <h2 class="h3">{{ 'customer.login.guest_title' | t }}</h2>
+      {%- form 'guest_login' -%}<button class="button button--ghost" type="submit">{{ 'customer.login.guest' | t }}</button>{%- endform -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Customer login", "class": "section-main-login", "settings": [] }
+{% endschema %}

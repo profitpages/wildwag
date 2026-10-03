@@ -1,0 +1,17 @@
+{%- comment -%} Regular page: breadcrumbs, title, rich content. {%- endcomment -%}
+{{ 'section-article.css' | asset_url | stylesheet_tag }}
+<div class="page-width page-main">
+  {%- if section.settings.show_breadcrumbs -%}{%- render 'breadcrumbs' -%}{%- endif -%}
+  <h1 class="h1 page-main__title">{{ page.title | escape }}</h1>
+  <div class="rte page-main__content">{{ page.content }}</div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "class": "section-main-page",
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true }
+  ]
+}
+{% endschema %}

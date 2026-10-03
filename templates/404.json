@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "heading": "This trail went cold.",
+        "text": "We sniffed everywhere, but this page has wandered off. Let’s get you back to the good stuff.",
+        "button_label": "Back to the shop"
+      }
+    },
+    "bestsellers": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Bestsellers",
+        "heading": "Big joy. Small rituals. Crowd favourites.",
+        "button_label": "See what pets love",
+        "products_to_show": 4,
+        "columns": "4",
+        "mobile_layout": "rail",
+        "tone": "oat"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "bestsellers"
+  ]
+}

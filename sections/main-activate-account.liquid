@@ -1,0 +1,19 @@
+{%- comment -%} Activate account (invited customers set a password). {%- endcomment -%}
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+<div class="page-width customer customer--narrow">
+  <div class="customer__card">
+    <h1 class="h2">{{ 'customer.activate.title' | t }}</h1>
+    <p class="small">{{ 'customer.activate.text' | t }}</p>
+    {%- form 'activate_customer_password', class: 'customer__form' -%}
+      {%- if form.errors -%}<p class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <div class="stack"><label class="label" for="ActivatePassword">{{ 'customer.fields.password' | t }}</label><input class="input" type="password" name="customer[password]" id="ActivatePassword" autocomplete="new-password" required></div>
+      <div class="stack"><label class="label" for="ActivateConfirm">{{ 'customer.fields.password_confirm' | t }}</label><input class="input" type="password" name="customer[password_confirmation]" id="ActivateConfirm" autocomplete="new-password" required></div>
+      <button class="button button--primary button--block" type="submit">{{ 'customer.activate.submit' | t }}</button>
+      <button class="button button--link" type="submit" name="decline">{{ 'customer.activate.decline' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Activate account", "class": "section-main-activate", "settings": [] }
+{% endschema %}

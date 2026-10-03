@@ -1,0 +1,46 @@
+{%- comment -%} Customer addresses: list, edit, delete, add new (native <details> toggles, no JS needed except delete confirm). {%- endcomment -%}
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+<div class="page-width customer">
+  <div class="customer__head">
+    <div>
+      <a class="customer__link" href="{{ routes.account_url }}">{% render 'icon', name: 'arrow-left', size: 16 %}{{ 'customer.account.back' | t }}</a>
+      <h1 class="h2">{{ 'customer.addresses.title' | t }}</h1>
+    </div>
+  </div>
+
+  <details class="customer__card customer__add"{% if customer.addresses.size == 0 %} open{% endif %}>
+    <summary class="button button--primary">{% render 'icon', name: 'plus', size: 16 %}{{ 'customer.addresses.add' | t }}</summary>
+    {%- form 'customer_address', customer.new_address, class: 'customer__form' -%}
+      {%- render 'address-fields', form: form, prefix: 'New' -%}
+      <div class="button-row"><button class="button button--primary" type="submit">{{ 'customer.addresses.save' | t }}</button></div>
+    {%- endform -%}
+  </details>
+
+  {%- paginate customer.addresses by 10 -%}
+    <ul class="customer__addresses" role="list">
+      {%- for address in customer.addresses -%}
+        <li class="customer__card">
+          {%- if address == customer.default_address -%}<p class="badge badge--new">{{ 'customer.addresses.default' | t }}</p>{%- endif -%}
+          <address class="customer__address">{{ address | format_address }}</address>
+          <details class="customer__edit">
+            <summary class="button button--ghost button--sm">{{ 'customer.addresses.edit' | t }}</summary>
+            {%- form 'customer_address', address, class: 'customer__form' -%}
+              {%- assign edit_prefix = 'Edit' | append: address.id -%}
+              {%- render 'address-fields', form: form, prefix: edit_prefix -%}
+              <div class="button-row"><button class="button button--primary" type="submit">{{ 'customer.addresses.save' | t }}</button></div>
+            {%- endform -%}
+          </details>
+          <form method="post" action="{{ address.url }}" class="customer__delete" onsubmit="return confirm({{ 'customer.addresses.confirm_delete' | t | json | escape }});">
+            <input type="hidden" name="_method" value="delete">
+            <button class="button button--link" type="submit">{{ 'customer.addresses.delete' | t }}</button>
+          </form>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- render 'pagination', paginate: paginate -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{ "name": "Customer addresses", "class": "section-main-addresses", "settings": [] }
+{% endschema %}

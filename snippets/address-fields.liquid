@@ -1,0 +1,31 @@
+{%- comment -%} Address form fields shared by add/edit. Usage: {% render 'address-fields', form: form, prefix: 'New' %} {%- endcomment -%}
+{%- if form.errors -%}<p class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+<div class="customer__pair">
+  <div class="stack"><label class="label" for="{{ prefix }}First">{{ 'customer.fields.first_name' | t }}</label><input class="input" id="{{ prefix }}First" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+  <div class="stack"><label class="label" for="{{ prefix }}Last">{{ 'customer.fields.last_name' | t }}</label><input class="input" id="{{ prefix }}Last" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+</div>
+<div class="stack"><label class="label" for="{{ prefix }}Company">{{ 'customer.fields.company' | t }}</label><input class="input" id="{{ prefix }}Company" name="address[company]" value="{{ form.company }}" autocomplete="organization"></div>
+<div class="stack"><label class="label" for="{{ prefix }}Address1">{{ 'customer.fields.address1' | t }}</label><input class="input" id="{{ prefix }}Address1" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+<div class="stack"><label class="label" for="{{ prefix }}Address2">{{ 'customer.fields.address2' | t }}</label><input class="input" id="{{ prefix }}Address2" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></div>
+<div class="customer__pair">
+  <div class="stack"><label class="label" for="{{ prefix }}City">{{ 'customer.fields.city' | t }}</label><input class="input" id="{{ prefix }}City" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+  <div class="stack"><label class="label" for="{{ prefix }}Zip">{{ 'customer.fields.zip' | t }}</label><input class="input" id="{{ prefix }}Zip" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code" autocapitalize="characters"></div>
+</div>
+<div class="customer__pair">
+  <div class="stack">
+    <label class="label" for="{{ prefix }}Country">{{ 'customer.fields.country' | t }}</label>
+    <select class="select" id="{{ prefix }}Country" name="address[country]" data-default="{{ form.country }}" autocomplete="country">{{ all_country_option_tags }}</select>
+  </div>
+  <div class="stack">
+    <label class="label" for="{{ prefix }}Province">{{ 'customer.fields.province' | t }}</label>
+    <input class="input" id="{{ prefix }}Province" name="address[province]" value="{{ form.province }}" autocomplete="address-level1">
+  </div>
+</div>
+<div class="stack"><label class="label" for="{{ prefix }}Phone">{{ 'customer.fields.phone' | t }}</label><input class="input" type="tel" id="{{ prefix }}Phone" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+<label class="checkbox"><input type="checkbox" name="address[default]" value="1"{% if form.set_as_default_checkbox contains 'checked' %} checked{% endif %}> <span>{{ 'customer.addresses.make_default' | t }}</span></label>
+<script>
+  (function () {
+    var sel = document.getElementById({{ prefix | append: 'Country' | json }});
+    if (sel && sel.dataset.default) sel.value = sel.dataset.default;
+  })();
+</script>

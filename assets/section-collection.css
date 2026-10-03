@@ -110,3 +110,11 @@ collection-facets.is-loading .collection__results { opacity: .55; transition: op
   .facets-drawer { inset: auto 0 0 0; margin: auto 0 0; width: 100%; height: auto; max-height: 88vh; border-radius: 28px 28px 0 0; transform: translateY(100%); }
   @starting-style { .facets-drawer[open] { transform: translateY(100%); } }
 }
+
+/* Search page */
+.search-page__hero { display: grid; gap: 18px; padding: 8px 0 8px; }
+.search-page__hero .h1 { margin: 0; font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); }
+.search-page__form { display: flex; gap: 10px; max-width: 640px; }
+.search-page__form .input { flex: 1; min-width: 0; }
+@media (max-width: 749px) { .search-page__form .button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+.search-result { height: 100%; }

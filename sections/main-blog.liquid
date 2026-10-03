@@ -1,0 +1,69 @@
+{%- comment -%} Blog (care guides): title, tag chips, article cards (shared with the Care guides section), pagination. {%- endcomment -%}
+{{ 'section-guides.css' | asset_url | stylesheet_tag }}
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign tones = 'mint,apricot,teal' | split: ','
+-%}
+<div class="page-width blog-page">
+  {%- render 'breadcrumbs' -%}
+  <div class="section-heading blog-page__head">
+    <div class="section-heading__main">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="h1">{{ blog.title | escape }}</h1>
+    </div>
+    {%- if s.intro != blank -%}<div class="section-heading__side lead">{{ s.intro }}</div>{%- endif -%}
+  </div>
+
+  {%- if s.show_tags and blog.all_tags.size > 0 -%}
+    <nav class="chips blog-page__tags" aria-label="{{ 'blogs.tags' | t }}">
+      <a class="chip{% if current_tags == blank %} is-selected{% endif %}" href="{{ blog.url }}"{% if current_tags == blank %} aria-current="page"{% endif %}>{{ 'blogs.all' | t }}</a>
+      {%- for tag in blog.all_tags -%}
+        {%- assign is_current = false -%}{%- if current_tags contains tag -%}{%- assign is_current = true -%}{%- endif -%}
+        <a class="chip{% if is_current %} is-selected{% endif %}" href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if is_current %} aria-current="page"{% endif %}>{{ tag | escape }}</a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+
+  {%- paginate blog.articles by s.per_page -%}
+    {%- if blog.articles.size > 0 -%}
+      <ul class="guides guides--grid blog-page__grid" role="list" data-reveal-group>
+        {%- for article in blog.articles -%}
+          {%- assign tone_i = forloop.index0 | modulo: 3 -%}
+          <li class="guide lift" data-reveal>
+            <div class="guide__media media tone-{{ tones[tone_i] }}">
+              {%- render 'media', image: article.image, sizes: '(min-width: 990px) 380px, (min-width: 750px) 46vw, 92vw', widths: '360, 540, 720, 900', placeholder: 'blog' -%}
+            </div>
+            <div class="guide__copy">
+              {%- if article.tags.size > 0 -%}<p class="guide__tag">{{ article.tags.first | escape }}</p>{%- endif -%}
+              <h2 class="guide__title"><a class="guide__link" href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+              {%- if s.show_excerpt -%}<p class="guide__text">{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p>{%- endif -%}
+              <p class="guide__date">
+                {{- article.published_at | time_tag: format: 'date' -}}
+                {%- if s.show_author %} · {{ article.author | escape }}{% endif -%}
+              </p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- else -%}
+      <div class="collection-empty"><h2 class="h3">{{ 'blogs.empty' | t }}</h2></div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "class": "section-main-blog",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Care guides" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "range", "id": "per_page", "label": "Posts per page", "min": 3, "max": 24, "step": 3, "default": 9 },
+    { "type": "checkbox", "id": "show_tags", "label": "Show tag filter", "default": true },
+    { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": false }
+  ]
+}
+{% endschema %}

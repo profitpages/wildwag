@@ -1,0 +1,70 @@
+{%- comment -%}
+  Filter groups for the facets drawer (collection + search). Search & Discovery filters: list (pills or swatches),
+  boolean, price range. Usage: {% render 'facet-filters', filters: collection.filters, section_id: section.id, open_filters: 2 %}
+{%- endcomment -%}
+            {%- for filter in filters -%}
+              {%- assign group_id = 'Facet-' | append: section_id | append: '-' | append: forloop.index -%}
+              {%- liquid
+                assign is_open = false
+                if forloop.index <= open_filters
+                  assign is_open = true
+                endif
+                if filter.active_values.size > 0
+                  assign is_open = true
+                endif
+              -%}
+              <details class="accordion facet" id="{{ group_id }}"{% if is_open %} open{% endif %}>
+                <summary>
+                  <span>{{ filter.label | escape }}{% if filter.active_values.size > 0 %} <span class="facet__active">({{ filter.active_values.size }})</span>{% endif %}</span>
+                  <span class="accordion__icon" aria-hidden="true"></span>
+                </summary>
+                <div class="accordion__content">
+                  {%- case filter.type -%}
+                    {%- when 'price_range' -%}
+                      {%- assign cur_sym = cart.currency.symbol -%}
+                      <div class="facet__price">
+                        <label class="facet__price-field">
+                          <span class="small">{{ 'collections.price_from' | t }}</span>
+                          <span class="facet__price-input"><span aria-hidden="true">{{ cur_sym }}</span>
+                            <input class="input" type="number" inputmode="decimal" min="0" max="{{ filter.range_max | money_without_currency | remove: ',' }}" step="1" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | money_without_currency | remove: ',' }}{% endif %}" placeholder="0">
+                          </span>
+                        </label>
+                        <label class="facet__price-field">
+                          <span class="small">{{ 'collections.price_to' | t }}</span>
+                          <span class="facet__price-input"><span aria-hidden="true">{{ cur_sym }}</span>
+                            <input class="input" type="number" inputmode="decimal" min="0" max="{{ filter.range_max | money_without_currency | remove: ',' }}" step="1" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | money_without_currency | remove: ',' }}{% endif %}" placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}">
+                          </span>
+                        </label>
+                      </div>
+                    {%- when 'boolean' -%}
+                      <div class="facet__options">
+                        {%- for value in filter.values -%}
+                          {%- assign vid = group_id | append: '-' | append: forloop.index -%}
+                          <input class="option__input" type="checkbox" id="{{ vid }}" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                          <label class="facet-option" for="{{ vid }}">{{ value.label | escape }} <span class="facet-option__count">({{ value.count }})</span></label>
+                        {%- endfor -%}
+                      </div>
+                    {%- else -%}
+                      <div class="facet__options{% if filter.presentation == 'swatch' %} facet__options--swatch{% endif %}">
+                        {%- for value in filter.values -%}
+                          {%- assign vid = group_id | append: '-' | append: forloop.index -%}
+                          <input class="option__input" type="checkbox" id="{{ vid }}" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                          <label class="facet-option" for="{{ vid }}">
+                            {%- if filter.presentation == 'swatch' and value.swatch -%}
+                              {%- liquid
+                                if value.swatch.image
+                                  assign sw = value.swatch.image | image_url: width: 60 | prepend: 'url(' | append: ')'
+                                else
+                                  assign sw = value.swatch.color
+                                endif
+                              -%}
+                              <span class="facet-option__swatch" style="--swatch: {{ sw }};" aria-hidden="true"></span>
+                            {%- endif -%}
+                            {{ value.label | escape }} <span class="facet-option__count">({{ value.count }})</span>
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                  {%- endcase -%}
+                </div>
+              </details>
+            {%- endfor -%}

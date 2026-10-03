@@ -1,0 +1,71 @@
+{%- comment -%}
+  Cart page: lines (large), free-shipping progress, order note, totals, checkout + accelerated checkout, empty state.
+  cart.js re-renders this section after every change (data-cart-section = section id).
+{%- endcomment -%}
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'section-cart-page.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="page-width cart-page" data-cart-section="{{ section.id }}">
+  <div class="cart-page__head">
+    <h1 class="h1 cart-page__title">{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count > 0 -%}<a class="button button--link" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>{%- endif -%}
+  </div>
+
+  {%- if cart.item_count > 0 -%}
+    <div class="cart-page__grid">
+      <div class="cart-page__main">
+        {%- if s.show_shipping_bar -%}{%- render 'free-shipping-bar' -%}{%- endif -%}
+        <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" novalidate>
+          <ul class="cart-lines" role="list">
+            {%- for item in cart.items -%}{%- render 'cart-line', item: item, index: forloop.index, size: 'lg' -%}{%- endfor -%}
+          </ul>
+          <noscript><button class="button button--ghost" type="submit" name="update">{{ 'cart.update' | t }}</button></noscript>
+        </form>
+        {%- if s.show_note -%}
+          <div class="cart-page__note">
+            <label class="label" for="CartPageNote">{{ 'cart.note' | t }}</label>
+            <textarea class="textarea" id="CartPageNote" name="note" form="CartPageForm" rows="3" data-cart-note>{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <aside class="cart-page__summary" aria-label="{{ 'cart.summary' | t }}">
+        <h2 class="h3">{{ 'cart.summary' | t }}</h2>
+        {%- render 'cart-totals' -%}
+        <button class="button button--primary button--block button--lg" type="submit" name="checkout" form="CartPageForm">{% render 'icon', name: 'shield-check', size: 18 %}{{ 'cart.checkout' | t }}</button>
+        {%- if additional_checkout_buttons and s.show_accelerated -%}
+          <div class="cart-page__accelerated">{{ content_for_additional_checkout_buttons }}</div>
+        {%- endif -%}
+        {%- if settings.cart_reassurance != blank -%}<p class="cart-drawer__reassure">{{ settings.cart_reassurance | escape }}</p>{%- endif -%}
+        {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
+          <ul class="cart-page__pay" role="list" aria-label="{{ 'sections.footer.payment' | t }}">
+            {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'pay-icon' }}</li>{%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </aside>
+    </div>
+  {%- else -%}
+    <div class="cart-empty cart-page__empty">
+      <span class="cart-empty__art" aria-hidden="true">{% render 'icon', name: 'paw', size: 56 %}</span>
+      <h2 class="h3">{{ 'cart.empty.title' | t }}</h2>
+      <p>{{ 'cart.empty.text' | t }}</p>
+      <a class="button button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty.cta' | t }}</a>
+      {%- if shop.customer_accounts_enabled and customer == null -%}
+        <p class="small">{{ 'cart.empty.login_html' | t: link: routes.account_login_url }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "class": "section-main-cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_shipping_bar", "label": "Show free-shipping progress", "default": true },
+    { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": true },
+    { "type": "checkbox", "id": "show_accelerated", "label": "Show accelerated checkout buttons", "default": true },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true }
+  ]
+}
+{% endschema %}

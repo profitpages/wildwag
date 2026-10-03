@@ -1,0 +1,108 @@
+{%- comment -%} Article: breadcrumbs, tag, title, meta, hero image, content, tags, share, prev/next, comments; Article JSON-LD. {%- endcomment -%}
+{{ 'section-article.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<article class="article">
+  <div class="page-width article__head">
+    {%- render 'breadcrumbs' -%}
+    {%- if article.tags.size > 0 -%}<p class="eyebrow">{{ article.tags.first | escape }}</p>{%- endif -%}
+    <h1 class="h1 article__title">{{ article.title | escape }}</h1>
+    <p class="article__meta">
+      {{- article.published_at | time_tag: format: 'date' -}}
+      {%- if s.show_author %} · {{ 'blogs.by' | t: author: article.author }}{% endif -%}
+      {%- if s.show_reading_time -%}
+        {%- assign words = article.content | strip_html | split: ' ' | size -%}
+        {%- assign minutes = words | divided_by: 220 | at_least: 1 -%}
+        · {{ 'blogs.reading_time' | t: count: minutes }}
+      {%- endif -%}
+    </p>
+  </div>
+  {%- if article.image and s.show_image -%}
+    <div class="page-width article__hero">
+      <div class="article__media media">
+        {{ article.image | image_url: width: 2000 | image_tag: widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 1250px) 1200px, 100vw', loading: 'eager', fetchpriority: 'high', alt: article.image.alt }}
+      </div>
+    </div>
+  {%- endif -%}
+  <div class="page-width article__body">
+    <div class="rte article__content">{{ article.content }}</div>
+
+    {%- if article.tags.size > 0 -%}
+      <ul class="article__tags" role="list">
+        {%- for tag in article.tags -%}<li><a class="chip" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a></li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if s.show_share -%}
+      {%- assign share_url = request.origin | append: article.url | url_encode -%}
+      {%- assign share_title = article.title | url_encode -%}
+      <div class="article__share">
+        <span class="small">{{ 'blogs.share' | t }}</span>
+        <a class="round-button" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener" aria-label="Facebook ({{ 'general.opens_new_window' | t }})">{% render 'icon', name: 'facebook', size: 18 %}</a>
+        <a class="round-button" href="https://pinterest.com/pin/create/button/?url={{ share_url }}&description={{ share_title }}" target="_blank" rel="noopener" aria-label="Pinterest ({{ 'general.opens_new_window' | t }})">{% render 'icon', name: 'pinterest', size: 18 %}</a>
+        <a class="round-button" href="mailto:?subject={{ share_title }}&body={{ share_url }}" aria-label="{{ 'blogs.share_email' | t }}">{% render 'icon', name: 'mail', size: 18 %}</a>
+      </div>
+    {%- endif -%}
+
+    <nav class="article__pager" aria-label="{{ 'blogs.more' | t }}">
+      {%- if blog.previous_article -%}<a class="button button--link" href="{{ blog.previous_article.url }}">{% render 'icon', name: 'arrow-left', size: 16 %}{{ blog.previous_article.title | escape }}</a>{%- endif -%}
+      <a class="button button--ghost button--sm" href="{{ blog.url }}">{{ 'blogs.back' | t: blog: blog.title }}</a>
+      {%- if blog.next_article -%}<a class="button button--link" href="{{ blog.next_article.url }}">{{ blog.next_article.title | escape }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>{%- endif -%}
+    </nav>
+
+    {%- if blog.comments_enabled? -%}
+      <section class="article__comments" aria-labelledby="Comments">
+        <h2 class="h3" id="Comments">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 10 -%}
+          {%- for comment in article.comments -%}
+            <div class="article__comment">
+              <div class="rte">{{ comment.content }}</div>
+              <p class="small">{{ comment.author | escape }} · {{ comment.created_at | time_tag: format: 'date' }}</p>
+            </div>
+          {%- endfor -%}
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endpaginate -%}
+        {%- form 'new_comment', article, class: 'article__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-message" role="status">{% if blog.moderated? %}{{ 'blogs.comments.moderated' | t }}{% else %}{{ 'blogs.comments.posted' | t }}{% endif %}</p>
+          {%- endif -%}
+          {%- if form.errors -%}<p class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <h3 class="h4">{{ 'blogs.comments.leave' | t }}</h3>
+          <div class="article__fields">
+            <div class="stack"><label class="label" for="CommentAuthor">{{ 'blogs.comments.name' | t }}</label><input class="input" id="CommentAuthor" name="comment[author]" value="{{ form.author }}" autocomplete="name" required></div>
+            <div class="stack"><label class="label" for="CommentEmail">{{ 'blogs.comments.email' | t }}</label><input class="input" id="CommentEmail" type="email" name="comment[email]" value="{{ form.email }}" autocomplete="email" required></div>
+          </div>
+          <div class="stack"><label class="label" for="CommentBody">{{ 'blogs.comments.message' | t }}</label><textarea class="textarea" id="CommentBody" name="comment[body]" rows="5" required>{{ form.body }}</textarea></div>
+          <button class="button button--primary" type="submit">{{ 'blogs.comments.post' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+</article>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ article.title | json }},
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+    "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+    "author": { "@type": "Person", "name": {{ article.author | json }} },
+    "publisher": { "@type": "Organization", "name": {{ shop.name | json }} },
+    {%- if article.image %}"image": [{{ article.image | image_url: width: 1200 | prepend: 'https:' | json }}],{% endif %}
+    "mainEntityOfPage": {{ request.origin | append: article.url | json }},
+    "description": {{ article.excerpt_or_content | strip_html | truncatewords: 40 | json }}
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "class": "section-main-article",
+  "settings": [
+    { "type": "checkbox", "id": "show_image", "label": "Show featured image", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": true },
+    { "type": "checkbox", "id": "show_reading_time", "label": "Show reading time", "default": true },
+    { "type": "checkbox", "id": "show_share", "label": "Show share buttons", "default": true }
+  ]
+}
+{% endschema %}

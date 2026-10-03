@@ -1,0 +1,53 @@
+{%- layout none -%}
+{%- liquid
+  assign initial_money = gift_card.initial_value | money
+  assign expiry = gift_card.expires_on | date: '%B %-d, %Y'
+-%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ 'gift_card.title' | t: value: initial_money }} – {{ shop.name }}</title>
+    {%- render 'css-variables' -%}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    <style>
+      body { min-height: 100svh; display: grid; place-items: center; padding: 32px 16px; background: var(--color-mint); }
+      .gc { display: grid; justify-items: center; gap: 18px; width: min(520px, 100%); padding: 36px 24px; border-radius: var(--radius-panel); background: var(--color-cream); box-shadow: var(--shadow); text-align: center; }
+      .gc__mark { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: -.04em; color: var(--color-teal); }
+      .gc__value { margin: 0; font-family: var(--font-heading); font-size: 3.5rem; font-weight: 700; line-height: 1; color: var(--color-teal); }
+      .gc__code { padding: 14px 20px; border-radius: 16px; background: var(--color-oat); font-size: 1.25rem; font-weight: 700; letter-spacing: .12em; color: var(--color-teal); }
+      .gc__qr img, .gc__qr canvas { margin: 0 auto; }
+      .gc .button-row { justify-content: center; }
+      @media print { body { background: none; } .gc .button-row { display: none; } }
+    </style>
+  </head>
+  <body>
+    <main class="gc tone-cream">
+      <span class="gc__mark">{{ shop.name | escape }}</span>
+      <h1 class="h3">{{ 'gift_card.heading' | t }}</h1>
+      <p class="gc__value">{{ gift_card.balance | money }}</p>
+      {%- if gift_card.balance != gift_card.initial_value -%}<p class="small">{{ 'gift_card.initial' | t: value: initial_money }}</p>{%- endif -%}
+      {%- if gift_card.expired or gift_card.enabled == false -%}
+        <p class="badge badge--sold-out">{% if gift_card.expired %}{{ 'gift_card.expired' | t }}{% else %}{{ 'gift_card.disabled' | t }}{% endif %}</p>
+      {%- elsif gift_card.expires_on -%}
+        <p class="small">{{ 'gift_card.expires' | t: date: expiry }}</p>
+      {%- endif -%}
+      <div class="gc__code" aria-label="{{ 'gift_card.code' | t }}">{{ gift_card.code | format_code }}</div>
+      <div class="gc__qr" id="QrCode" data-identifier="{{ gift_card.qr_identifier }}"></div>
+      <div class="button-row">
+        <a class="button button--primary" href="{{ shop.url }}" target="_blank" rel="noopener">{{ 'gift_card.shop' | t }}</a>
+        <button class="button button--ghost" type="button" onclick="window.print()">{{ 'gift_card.print' | t }}</button>
+        {%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}"><img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="{{ 'gift_card.wallet' | t }}" loading="lazy"></a>{%- endif -%}
+      </div>
+    </main>
+    <script>
+      window.addEventListener('load', function () {
+        var el = document.getElementById('QrCode');
+        if (el && window.QRCode) new QRCode(el, { text: el.dataset.identifier, width: 120, height: 120 });
+      });
+    </script>
+  </body>
+</html>

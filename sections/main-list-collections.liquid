@@ -1,0 +1,27 @@
+{%- comment -%} All collections: the shop-by-pet tile style for every collection. {%- endcomment -%}
+{{ 'section-shop-by-pet.css' | asset_url | stylesheet_tag }}
+{{ 'section-article.css' | asset_url | stylesheet_tag }}
+{%- assign tones = 'mint,oat,apricot,mint' | split: ',' -%}
+<div class="page-width section section--flush-top">
+  {%- render 'breadcrumbs' -%}
+  <h1 class="h1 page-main__title">{{ 'collections.title' | t }}</h1>
+  {%- paginate collections by 24 -%}
+    <ul class="pets" role="list" data-reveal-group>
+      {%- for c in collections -%}
+        {%- assign tone_i = forloop.index0 | modulo: 4 -%}
+        <li class="pet lift tone-{{ tones[tone_i] }}" data-reveal>
+          <div class="pet__media media">{%- render 'media', image: c.featured_image, sizes: '(min-width: 990px) 280px, 46vw', widths: '240, 360, 480, 640', placeholder: 'pet' -%}</div>
+          <div class="pet__foot">
+            <h2 class="pet__name"><a class="pet__link" href="{{ c.url }}">{{ c.title | escape }}</a></h2>
+            <span class="pet__chip" aria-hidden="true">{% render 'icon', name: 'arrow-up-right', size: 20 %}</span>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- render 'pagination', paginate: paginate -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{ "name": "Collections list", "class": "section-main-list-collections", "settings": [] }
+{% endschema %}

@@ -1,0 +1,177 @@
+{%- comment -%}
+  Search results: search box, result count, sort + Search & Discovery filters (same drawer as collections),
+  product cards, article/page results, load more / pagination, empty state. AJAX via assets/facets.js.
+{%- endcomment -%}
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-featured-collection.css' | asset_url | stylesheet_tag }}
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+{{ 'section-guides.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" type="module"></script>
+<script src="{{ 'variant-picker.js' | asset_url }}" type="module"></script>
+<script src="{{ 'quick-add.js' | asset_url }}" type="module"></script>
+{%- liquid
+  assign s = section.settings
+  assign sort_by = search.sort_by | default: search.default_sort_by
+  assign form_id = 'FacetForm-' | append: section.id
+  assign terms_q = search.terms | url_encode
+  assign base_url = routes.search_url | append: '?q=' | append: terms_q | append: '&options%5Bprefix%5D=last'
+  assign has_filters = false
+  if s.enable_filtering and search.performed and search.filters.size > 0
+    assign has_filters = true
+  endif
+  assign active_count = 0
+  for filter in search.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+-%}
+<collection-facets class="collection search-page" data-section="{{ section.id }}" data-url="{{ routes.search_url }}" id="ProductGridSection">
+  <div class="page-width">
+    {%- render 'breadcrumbs' -%}
+    <div class="search-page__hero">
+      <h1 class="h1">{%- if search.performed -%}{{ 'search.results_for' | t: terms: search.terms }}{%- else -%}{{ 'search.title' | t }}{%- endif -%}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+        <label class="visually-hidden" for="SearchPageInput">{{ 'search.placeholder' | t }}</label>
+        <input class="input" id="SearchPageInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="button button--primary" type="submit">{% render 'icon', name: 'search', size: 18 %}<span>{{ 'general.search' | t }}</span></button>
+      </form>
+    </div>
+  </div>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by s.per_page -%}
+      <div class="collection-toolbar">
+        <div class="page-width">
+          <div class="collection-toolbar__row">
+            <p class="collection-toolbar__count" role="status" data-facets-swap="count">{{ 'search.count' | t: count: search.results_count }}</p>
+            <div class="collection-toolbar__controls">
+              {%- if has_filters -%}
+                <button class="control" type="button" data-facets-open aria-haspopup="dialog" aria-controls="FacetDrawer-{{ section.id }}">
+                  {% render 'icon', name: 'sliders', size: 18 %}<span>{{ 'collections.filter' | t }}</span>
+                  <span class="control__count{% if active_count == 0 %} is-empty{% endif %}" data-facets-swap="active-count">{{ active_count }}</span>
+                </button>
+              {%- endif -%}
+              {%- if s.enable_sorting -%}
+                <div class="control control--select">
+                  <label class="visually-hidden" for="SortBy-{{ section.id }}">{{ 'collections.sort_by' | t }}</label>
+                  <select class="control__select" id="SortBy-{{ section.id }}" name="sort_by" form="{{ form_id }}" data-facets-sort>
+                    {%- for option in search.sort_options -%}
+                      <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+                    {%- endfor -%}
+                  </select>
+                  {% render 'icon', name: 'chevron-down', size: 16, class: 'control__chevron' %}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+          <div class="chips" data-facets-swap="chips">
+            {%- for filter in search.filters -%}
+              {%- for value in filter.active_values -%}
+                <a class="chip chip--active" href="{{ value.url_to_remove }}" data-facet-link>{{ filter.label | escape }}: {{ value.label | escape }}{% render 'icon', name: 'close', size: 14 %}<span class="visually-hidden">{{ 'collections.remove_filter' | t }}</span></a>
+              {%- endfor -%}
+              {%- if filter.type == 'price_range' -%}
+                {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+                  {%- assign pmin = filter.min_value.value | default: 0 | money -%}
+                  {%- assign pmax = filter.max_value.value | default: filter.range_max | money -%}
+                  <a class="chip chip--active" href="{{ filter.url_to_remove }}" data-facet-link>{{ pmin }}–{{ pmax }}{% render 'icon', name: 'close', size: 14 %}<span class="visually-hidden">{{ 'collections.remove_filter' | t }}</span></a>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if active_count > 0 -%}<a class="chip chip--clear" href="{{ base_url }}" data-facet-link>{{ 'collections.clear_all' | t }}</a>{%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="section collection__results">
+        <div class="page-width" data-facets-swap="results">
+          {%- if search.results_count > 0 -%}
+            <ul class="product-grid product-grid--4 product-grid--collection" id="ProductGrid-{{ section.id }}" role="list" data-reveal-group>
+              {%- for item in search.results -%}
+                <li data-grid-item>
+                  {%- case item.object_type -%}
+                    {%- when 'product' -%}
+                      {%- render 'product-card', card_product: item, sizes: '(min-width: 990px) 280px, (min-width: 750px) 30vw, 46vw' -%}
+                    {%- else -%}
+                      <article class="guide search-result" data-reveal>
+                        <div class="guide__media media tone-mint">
+                          {%- if item.image -%}
+                            {{ item.image | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '(min-width: 990px) 280px, 46vw', loading: 'lazy', alt: '' }}
+                          {%- else -%}
+                            {%- render 'media', placeholder: 'blog' -%}
+                          {%- endif -%}
+                        </div>
+                        <div class="guide__copy">
+                          <p class="guide__tag">{%- if item.object_type == 'article' -%}{{ 'search.type_article' | t }}{%- else -%}{{ 'search.type_page' | t }}{%- endif -%}</p>
+                          <h2 class="guide__title"><a class="guide__link" href="{{ item.url }}">{{ item.title | escape }}</a></h2>
+                          <p class="guide__text">{{ item.content | strip_html | truncatewords: 16 }}</p>
+                        </div>
+                      </article>
+                  {%- endcase -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- if paginate.next and s.pagination == 'load_more' -%}
+              <div class="collection__more" data-load-more-wrap>
+                {%- assign shown = paginate.current_offset | plus: search.results.size -%}
+                <p class="collection__progress small">{{ 'collections.showing' | t: shown: shown, total: paginate.items }}</p>
+                <a class="button button--teal" href="{{ paginate.next.url }}" data-load-more>{{ 'search.load_more' | t }}</a>
+              </div>
+            {%- endif -%}
+            {%- if s.pagination == 'numbers' or paginate.previous -%}{%- render 'pagination', paginate: paginate, anchor: '#ProductGridSection' -%}{%- endif -%}
+          {%- else -%}
+            <div class="collection-empty">
+              <span class="collection-empty__art" aria-hidden="true">{% render 'icon', name: 'search', size: 44 %}</span>
+              <h2 class="h3">{{ 'search.no_results' | t: terms: search.terms }}</h2>
+              <p>{{ 'search.empty_text' | t }}</p>
+              <a class="button button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty.cta' | t }}</a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if has_filters -%}
+        <dialog class="facets-drawer tone-cream" id="FacetDrawer-{{ section.id }}" aria-labelledby="FacetTitle-{{ section.id }}" data-facets-drawer>
+          <form id="{{ form_id }}" class="facets-drawer__inner" action="{{ routes.search_url }}" method="get" data-facets-form>
+            <input type="hidden" name="q" value="{{ search.terms | escape }}">
+            <input type="hidden" name="options[prefix]" value="last">
+            <div class="facets-drawer__head">
+              <h2 class="h3" id="FacetTitle-{{ section.id }}">{{ 'collections.filter' | t }}</h2>
+              <button class="icon-button" type="button" data-facets-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 22 %}</button>
+            </div>
+            <div class="facets-drawer__body" data-facets-swap="filters">
+              {%- render 'facet-filters', filters: search.filters, section_id: section.id, open_filters: 2 -%}
+              <noscript><button class="button button--teal button--block" type="submit">{{ 'collections.apply' | t }}</button></noscript>
+            </div>
+            <div class="facets-drawer__foot">
+              <a class="button button--ghost" href="{{ base_url }}" data-facet-link>{{ 'collections.clear_all' | t }}</a>
+              <button class="button button--primary" type="button" data-facets-close data-facets-swap="apply">{{ 'collections.show_results' | t: count: search.results_count }}</button>
+            </div>
+          </form>
+        </dialog>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</collection-facets>
+
+{% schema %}
+{
+  "name": "Search results",
+  "class": "section-main-search",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 16 },
+    {
+      "type": "select", "id": "pagination", "label": "Pagination",
+      "options": [{ "value": "load_more", "label": "Load more button" }, { "value": "numbers", "label": "Page numbers" }],
+      "default": "load_more"
+    },
+    { "type": "checkbox", "id": "enable_filtering", "label": "Enable filtering", "default": true },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true }
+  ]
+}
+{% endschema %}

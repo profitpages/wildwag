@@ -1,0 +1,68 @@
+{%- comment -%} Single order: line items, totals, addresses, fulfilment tracking. {%- endcomment -%}
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+<div class="page-width customer">
+  <div class="customer__head">
+    <div>
+      <a class="customer__link" href="{{ routes.account_url }}">{% render 'icon', name: 'arrow-left', size: 16 %}{{ 'customer.account.back' | t }}</a>
+      <h1 class="h2">{{ 'customer.order.title' | t: name: order.name }}</h1>
+      {%- assign placed = order.created_at | time_tag: format: 'date' -%}<p class="small">{{ 'customer.order.placed_html' | t: date: placed }}</p>
+    </div>
+  </div>
+  {%- if order.cancelled -%}<p class="form-message form-message--error">{%- assign cancelled_on = order.cancelled_at | date: format: 'date' -%}{{ 'customer.order.cancelled' | t: date: cancelled_on }} — {{ order.cancel_reason_label }}</p>{%- endif -%}
+  <div class="customer__grid">
+    <section class="customer__card" aria-labelledby="OrderItems">
+      <h2 class="h3" id="OrderItems">{{ 'customer.order.items' | t }}</h2>
+      <div class="customer__table-wrap" role="region" aria-labelledby="OrderItems" tabindex="0">
+        <table class="customer__table">
+          <thead><tr>
+            <th scope="col">{{ 'customer.order.product' | t }}</th>
+            <th scope="col">{{ 'customer.order.quantity' | t }}</th>
+            <th scope="col">{{ 'customer.orders.total' | t }}</th>
+          </tr></thead>
+          <tbody>
+            {%- for item in order.line_items -%}
+              <tr>
+                <td>
+                  <a href="{{ item.url }}">{{ item.title | escape }}</a>
+                  {%- if item.selling_plan_allocation -%}<br><span class="small">{{ item.selling_plan_allocation.selling_plan.name }}</span>{%- endif -%}
+                  {%- if item.fulfillment -%}
+                    {%- assign fulfilled_on = item.fulfillment.created_at | date: format: 'date' -%}
+                    <br><span class="small">{{ 'customer.order.fulfilled' | t: date: fulfilled_on }}
+                    {%- if item.fulfillment.tracking_url %} · <a href="{{ item.fulfillment.tracking_url }}" target="_blank" rel="noopener">{{ 'customer.order.track' | t }}</a>{% endif -%}</span>
+                  {%- endif -%}
+                </td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="2">{{ 'cart.subtotal' | t }}</th><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+            {%- for discount in order.cart_level_discount_applications -%}<tr><th scope="row" colspan="2">{{ discount.title | escape }}</th><td>−{{ discount.total_allocated_amount | money }}</td></tr>{%- endfor -%}
+            {%- for line in order.shipping_methods -%}<tr><th scope="row" colspan="2">{{ 'customer.order.shipping' | t }} ({{ line.title | escape }})</th><td>{{ line.price | money }}</td></tr>{%- endfor -%}
+            {%- for tax in order.tax_lines -%}<tr><th scope="row" colspan="2">{{ tax.title }} ({{ tax.rate_percentage }}%)</th><td>{{ tax.price | money }}</td></tr>{%- endfor -%}
+            <tr class="customer__total"><th scope="row" colspan="2">{{ 'customer.orders.total' | t }}</th><td>{{ order.total_net_amount | money_with_currency }}</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+    <aside class="customer__stack">
+      <div class="customer__card">
+        <h2 class="h4">{{ 'customer.order.billing' | t }}</h2>
+        <p class="small">{{ 'customer.orders.payment' | t }}: {{ order.financial_status_label }}</p>
+        <address class="customer__address">{{ order.billing_address | format_address }}</address>
+      </div>
+      {%- if order.shipping_address -%}
+        <div class="customer__card">
+          <h2 class="h4">{{ 'customer.order.shipping_address' | t }}</h2>
+          <p class="small">{{ 'customer.orders.fulfillment' | t }}: {{ order.fulfillment_status_label }}</p>
+          <address class="customer__address">{{ order.shipping_address | format_address }}</address>
+        </div>
+      {%- endif -%}
+    </aside>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Customer order", "class": "section-main-order", "settings": [] }
+{% endschema %}

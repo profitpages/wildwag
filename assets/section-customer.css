@@ -1,0 +1,32 @@
+/* Customer accounts */
+.customer { display: grid; gap: 24px; padding-block: 48px 96px; }
+.customer--narrow { max-width: 560px; }
+.customer__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.customer__head .h2, .customer__head p { margin: 0; }
+.customer__grid { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 990px) { .customer__grid { grid-template-columns: minmax(0, 1fr) 340px; } }
+.customer__stack { display: grid; gap: 24px; }
+.customer__card { display: grid; gap: 16px; padding: 28px; border-radius: var(--radius-panel); background: var(--color-oat); }
+.customer__card > .h2, .customer__card > .h3, .customer__card > .h4, .customer__card > p { margin: 0; }
+.customer__form { display: grid; gap: 16px; }
+.customer__pair { display: grid; gap: 16px; }
+@media (min-width: 750px) { .customer__pair { grid-template-columns: 1fr 1fr; } }
+.customer__link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-small); font-weight: 700; color: var(--color-teal); }
+.customer__alt { margin: 0; text-align: center; font-size: var(--fs-small); }
+.customer__alt a { color: var(--color-teal); font-weight: 700; }
+.customer__table-wrap { overflow-x: auto; }
+.customer__table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: var(--fs-small); }
+.customer__table th, .customer__table td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.customer__table thead th { font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.customer__table a { color: var(--color-teal); font-weight: 700; }
+.customer__table tfoot th { font-weight: 600; }
+.customer__total th, .customer__total td { font-weight: 700; color: var(--color-teal); border-bottom: 0; }
+.customer__address { font-style: normal; line-height: 1.6; }
+.customer__addresses { display: grid; gap: 16px; }
+@media (min-width: 750px) { .customer__addresses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.customer__add > summary, .customer__edit > summary { width: max-content; list-style: none; }
+.customer__add > summary::-webkit-details-marker, .customer__edit > summary::-webkit-details-marker { display: none; }
+.customer__add[open] > summary { margin-bottom: 8px; }
+.customer__edit[open] > summary { margin-bottom: 16px; }
+.customer__delete { margin: 0; }
+.customer .badge { justify-self: start; }

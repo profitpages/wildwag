@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_image": true,
+        "show_author": true,
+        "show_reading_time": true,
+        "show_share": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "A note for your inbox",
+        "heading": "Join the pack, get 10% off.",
+        "text": "<p>Good pet days, gentle care ideas, and first dibs on fresh WILDWAG drops.</p>",
+        "button_label": "Get 10% off",
+        "media_style": "cutout",
+        "float": true,
+        "tone": "teal"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "newsletter"
+  ]
+}
