@@ -1,0 +1,110 @@
+{%- comment -%}
+  Expert quote: a vet / trainer / founder note with portrait, large quote and handwritten sign-off.
+  Only quote real people, with their permission.
+{%- endcomment -%}
+{{ 'section-extras.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section tone-{{ s.tone }}">
+  <div class="page-width">
+    <figure class="xq{% if s.image == blank %} xq--no-image{% endif %}" data-reveal>
+      {%- if s.image != blank -%}
+        <div class="xq__portrait media">{%- render 'media', image: s.image, sizes: '(min-width: 990px) 360px, 70vw', widths: '300, 450, 600, 720' -%}</div>
+      {%- endif -%}
+      <div class="xq__body">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <span class="xq__mark" aria-hidden="true">“</span>
+        <blockquote class="xq__quote">{{ s.quote }}</blockquote>
+        <figcaption class="xq__by">
+          {%- if s.signature != blank -%}<span class="accent-script xq__signature">{{ s.signature | escape }}</span>{%- endif -%}
+          <strong class="xq__name">{{ s.name | escape }}</strong>
+          {%- if s.role != blank -%}<span class="xq__role">{{ s.role | escape }}</span>{%- endif -%}
+        </figcaption>
+        {%- if s.button_label != blank -%}<a class="button button--ghost" href="{{ s.button_link | default: '#' }}">{{ s.button_label | escape }}</a>{%- endif -%}
+      </div>
+    </figure>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.expert_quote.name",
+  "tag": "div",
+  "class": "section-expert-quote",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.expert_quote.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.expert_quote.settings.eyebrow.label",
+      "default": "A word from our vet"
+    },
+    {
+      "type": "richtext",
+      "id": "quote",
+      "label": "t:sections.expert_quote.settings.quote.label",
+      "default": "<p>Replace this with a genuine quote from your vet, trainer or founder.</p>",
+      "info": "t:sections.expert_quote.settings.quote.info"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "t:sections.expert_quote.settings.signature.label"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:sections.expert_quote.settings.name.label",
+      "default": "Name Surname"
+    },
+    {
+      "type": "text",
+      "id": "role",
+      "label": "t:sections.expert_quote.settings.role.label",
+      "default": "Role, credentials"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.expert_quote.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.expert_quote.settings.button_link.label"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.expert_quote.settings.tone.label",
+      "options": [
+        {
+          "value": "mint",
+          "label": "t:sections.expert_quote.settings.tone.options__1.label"
+        },
+        {
+          "value": "cream",
+          "label": "t:sections.expert_quote.settings.tone.options__2.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.expert_quote.settings.tone.options__3.label"
+        },
+        {
+          "value": "teal",
+          "label": "t:sections.expert_quote.settings.tone.options__4.label"
+        }
+      ],
+      "default": "mint"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.expert_quote.presets.name"
+    }
+  ]
+}
+{% endschema %}

@@ -57,6 +57,27 @@ Every colour, font, radius, spacing and motion token is a theme setting and is w
 | Page / page.contact | Page / Page + Contact form |
 | 404, list-collections, password, gift card, customers/* | Dedicated main sections |
 
+### Extra sections (add from *Add section* on any JSON template)
+
+| Section | Use it for |
+|---|---|
+| Video reviews | TikTok/Reels-style 9:16 customer clips; muted in-view previews, tap for full-size with sound, product linked |
+| Multicolumn | 2–4 columns of icon/image + title + text + link (soft cards or plain; swipe row on mobile) |
+| Multirow | Alternating image + text rows, each with its own panel colour |
+| Rich text | Eyebrow, heading, text, handwritten note and buttons, optionally on a coloured panel |
+| Video | Shopify-hosted, YouTube or Vimeo behind a cover — the player loads only on play; optional silent loop |
+| Shoppable image | Lifestyle photo with numbered product hotspots + product list (no JavaScript) |
+| Countdown banner | Live timer to a date; on expiry shows a message or hides itself |
+| How it works | 2–4 numbered steps on a dotted paw trail |
+| Stats band | Big numbers that count up once (use real figures) |
+| Logo list | “As featured in”/stockists, grid or slow marquee (only list genuine features) |
+| Scrolling text | Oversized Fraunces marquee band with paw/sparkle separators |
+| Promo tiles | 2–3 coloured clickable offer cards |
+| Expert quote | Vet/trainer/founder quote with portrait and handwritten sign-off (real people only) |
+| Featured product | One product with gallery strip, rating, price, variant pills, quantity and Add to Cart |
+
+All extra sections share `assets/section-extras.css`; only video reviews, video, countdown and stats load small scripts. Every one respects the *Animations* switch and reduced motion.
+
 Header group: Announcement bar (marquee / rotate / static) + Header. Footer group: Footer (menus, social, text, newsletter blocks). The cart drawer is a static section.
 
 ## 4. Metafields

@@ -1,0 +1,170 @@
+{%- comment -%}
+  Featured product: one product with a compact buy box anywhere (homepage launches, landing pages).
+  Image strip, rating, price, variant pills, quantity and Add to Cart (uses the cart drawer flow).
+{%- endcomment -%}
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-extras.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'variant-picker.js' | asset_url }}" type="module"></script>
+{%- liquid
+  assign s = section.settings
+  assign product = s.product
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'FeaturedForm-' | append: section.id
+-%}
+<section class="section tone-{{ s.tone }}" aria-labelledby="Featured-{{ section.id }}">
+  <div class="page-width">
+    <div class="fp panel tone-{{ s.panel_tone }}{% if s.layout == 'image-right' %} fp--flip{% endif %}" data-product-scope data-reveal>
+      <div class="fp__gallery">
+        <div class="fp__main media">
+          {%- if product.featured_media -%}
+            {{ product.featured_media | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 990px) 560px, 92vw', alt: product.featured_media.alt, loading: 'lazy', data-fp-main: '' }}
+          {%- else -%}
+            {%- render 'media', placeholder: 'product', label: 'Choose a product' -%}
+          {%- endif -%}
+          {%- if settings.card_show_badges and product != blank -%}{%- render 'badge', product: product, variant: variant -%}{%- endif -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <ul class="fp__thumbs" role="list">
+            {%- for m in product.media limit: 5 -%}
+              {%- if m.media_type == 'image' -%}
+                <li><button class="fp__thumb{% if forloop.first %} is-active{% endif %}" type="button" data-fp-thumb="{{ m | image_url: width: 1200 }}" data-fp-alt="{{ m.alt | escape }}" aria-label="{{ 'products.gallery.show' | t: index: forloop.index, count: product.media.size }}">
+                  {{ m | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '64px', alt: '', loading: 'lazy' }}
+                </button></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      <div class="fp__info">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="h2 fp__title" id="Featured-{{ section.id }}">{% if product != blank %}{{ product.title | escape }}{% else %}{{ 'products.product.placeholder_title' | t }}{% endif %}</h2>
+        {%- if product != blank -%}
+          {%- render 'rating-stars', rated: product, show_count: true -%}
+          <div data-price>{%- render 'price', product: product, variant: variant, size: 'lg', show_save: true -%}</div>
+          {%- if s.show_description and product.description != blank -%}<div class="rte fp__desc">{{ product.description | strip_html | truncatewords: s.description_words }}</div>{%- endif -%}
+          {%- render 'variant-picker', product: product, form_id: form_id, uid: section.id -%}
+          {%- if product.requires_selling_plan -%}
+            <a class="button button--primary button--lg" href="{{ product.url }}">{{ 'products.product.choose_options' | t }}</a>
+          {%- else -%}
+            {%- form 'product', product, id: form_id, class: 'fp__form', data-product-form: '' -%}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+              <div class="qa__row">
+                {%- assign qty_id = 'FeaturedQty-' | append: section.id -%}
+                {%- render 'quantity-stepper', id: qty_id, name: 'quantity', value: 1, min: 1, label: product.title -%}
+                <button class="button button--primary button--lg qa__add" type="submit" name="add"{% unless variant.available %} disabled{% endunless %}>
+                  <span data-add-label data-default="{{ 'products.product.add_to_cart' | t }}">{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+                </button>
+              </div>
+            {%- endform -%}
+          {%- endif -%}
+          <a class="button button--link" href="{{ product.url }}">{{ 'products.product.view_details' | t }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>
+        {%- else -%}
+          <p class="lead">{{ 'sections.featured_product.empty' | t }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- if product != blank -%}
+  <script type="module">
+    document.querySelectorAll('#shopify-section-{{ section.id }} [data-fp-thumb]').forEach((b) => b.addEventListener('click', () => {
+      const scope = b.closest('.fp');
+      const img = scope.querySelector('[data-fp-main]');
+      if (img) { img.srcset = ''; img.src = b.dataset.fpThumb; img.alt = b.dataset.fpAlt; }
+      scope.querySelectorAll('[data-fp-thumb]').forEach((t) => t.classList.toggle('is-active', t === b));
+    }));
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.featured_product.name",
+  "tag": "div",
+  "class": "section-featured-product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.featured_product.settings.product.label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.featured_product.settings.eyebrow.label",
+      "default": "Pet of the month pick"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.featured_product.settings.show_description.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "description_words",
+      "label": "t:sections.featured_product.settings.description_words.label",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.featured_product.settings.layout.label",
+      "options": [
+        {
+          "value": "image-left",
+          "label": "t:sections.featured_product.settings.layout.options__1.label"
+        },
+        {
+          "value": "image-right",
+          "label": "t:sections.featured_product.settings.layout.options__2.label"
+        }
+      ],
+      "default": "image-left"
+    },
+    {
+      "type": "select",
+      "id": "panel_tone",
+      "label": "t:sections.featured_product.settings.panel_tone.label",
+      "options": [
+        {
+          "value": "oat",
+          "label": "t:sections.featured_product.settings.panel_tone.options__1.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.featured_product.settings.panel_tone.options__2.label"
+        },
+        {
+          "value": "cream",
+          "label": "t:sections.featured_product.settings.panel_tone.options__3.label"
+        }
+      ],
+      "default": "oat"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.featured_product.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.featured_product.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.featured_product.settings.tone.options__2.label"
+        }
+      ],
+      "default": "cream"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured_product.presets.name"
+    }
+  ]
+}
+{% endschema %}

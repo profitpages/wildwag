@@ -1862,6 +1862,1039 @@
       "presets": {
         "name": "Community grid"
       }
+    },
+    "countdown_banner": {
+      "name": "Countdown banner",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "end_date": {
+          "label": "End date",
+          "info": "Format YYYY-MM-DD."
+        },
+        "end_time": {
+          "label": "End time",
+          "info": "24-hour HH:MM, in the shopper's own time zone."
+        },
+        "ended": {
+          "label": "When the timer ends",
+          "options__1": {
+            "label": "Show a message"
+          },
+          "options__2": {
+            "label": "Hide the section"
+          }
+        },
+        "ended_message": {
+          "label": "Ended message"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "float": {
+          "label": "Gentle float animation"
+        },
+        "tone": {
+          "label": "Panel colour",
+          "options__1": {
+            "label": "Apricot"
+          },
+          "options__2": {
+            "label": "Teal"
+          },
+          "options__3": {
+            "label": "Mint"
+          },
+          "options__4": {
+            "label": "Oat"
+          }
+        }
+      },
+      "presets": {
+        "name": "Countdown banner"
+      }
+    },
+    "expert_quote": {
+      "name": "Expert quote",
+      "settings": {
+        "image": {
+          "label": "Portrait"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "quote": {
+          "label": "Quote",
+          "info": "Only quote real people, with their permission."
+        },
+        "signature": {
+          "label": "Handwritten sign-off"
+        },
+        "name": {
+          "label": "Name"
+        },
+        "role": {
+          "label": "Role"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Mint"
+          },
+          "options__2": {
+            "label": "Cream"
+          },
+          "options__3": {
+            "label": "Oat"
+          },
+          "options__4": {
+            "label": "Teal"
+          }
+        }
+      },
+      "presets": {
+        "name": "Expert quote"
+      }
+    },
+    "featured_product": {
+      "name": "Featured product",
+      "settings": {
+        "product": {
+          "label": "Product"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "show_description": {
+          "label": "Show short description"
+        },
+        "description_words": {
+          "label": "Description length (words)"
+        },
+        "layout": {
+          "label": "Desktop layout",
+          "options__1": {
+            "label": "Image left"
+          },
+          "options__2": {
+            "label": "Image right"
+          }
+        },
+        "panel_tone": {
+          "label": "Panel colour",
+          "options__1": {
+            "label": "Oat"
+          },
+          "options__2": {
+            "label": "Mint"
+          },
+          "options__3": {
+            "label": "Cream"
+          }
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Cream"
+          },
+          "options__2": {
+            "label": "Oat"
+          }
+        }
+      },
+      "presets": {
+        "name": "Featured product"
+      }
+    },
+    "logo_list": {
+      "name": "Logo list",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "mono": {
+          "label": "Show logos in one colour"
+        },
+        "marquee": {
+          "label": "Scroll slowly",
+          "info": "Static for visitors who prefer reduced motion."
+        },
+        "speed": {
+          "label": "Scroll loop duration"
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Cream"
+          },
+          "options__2": {
+            "label": "Oat"
+          },
+          "options__3": {
+            "label": "Mint"
+          }
+        }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Logo",
+          "settings": {
+            "image": {
+              "label": "Logo",
+              "info": "Transparent PNG or SVG, about 320px wide."
+            },
+            "name": {
+              "label": "Name (alt text)"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Logo list"
+      }
+    },
+    "multicolumn": {
+      "name": "Multicolumn",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Intro"
+        },
+        "columns": {
+          "label": "Desktop columns",
+          "options__1": {
+            "label": "2"
+          },
+          "options__2": {
+            "label": "3"
+          },
+          "options__3": {
+            "label": "4"
+          }
+        },
+        "style": {
+          "label": "Style",
+          "options__1": {
+            "label": "Soft cards"
+          },
+          "options__2": {
+            "label": "Plain"
+          }
+        },
+        "align": {
+          "label": "Alignment",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Centre"
+          }
+        },
+        "image_ratio": {
+          "label": "Image shape",
+          "options__1": {
+            "label": "Landscape"
+          },
+          "options__2": {
+            "label": "Square"
+          },
+          "options__3": {
+            "label": "Portrait"
+          }
+        },
+        "mobile_rail": {
+          "label": "Swipe row on mobile"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Cream"
+          },
+          "options__2": {
+            "label": "Oat"
+          },
+          "options__3": {
+            "label": "Mint"
+          },
+          "options__4": {
+            "label": "Teal"
+          }
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Column",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__1": {
+                "label": "None"
+              },
+              "options__2": {
+                "label": "Paw"
+              },
+              "options__3": {
+                "label": "Heart"
+              },
+              "options__4": {
+                "label": "Leaf"
+              },
+              "options__5": {
+                "label": "Vet"
+              },
+              "options__6": {
+                "label": "Delivery"
+              },
+              "options__7": {
+                "label": "Subscription"
+              },
+              "options__8": {
+                "label": "Gift"
+              },
+              "options__9": {
+                "label": "Shield"
+              },
+              "options__10": {
+                "label": "Bone"
+              },
+              "options__11": {
+                "label": "Smile"
+              },
+              "options__12": {
+                "label": "Sparkle"
+              }
+            },
+            "image": {
+              "label": "Image",
+              "info": "Replaces the icon."
+            },
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Multicolumn"
+      }
+    },
+    "multirow": {
+      "name": "Multirow",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "first_image": {
+          "label": "First image position",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Right"
+          }
+        },
+        "alternate": {
+          "label": "Alternate sides"
+        },
+        "image_style": {
+          "label": "Image style",
+          "options__1": {
+            "label": "Rounded photo"
+          },
+          "options__2": {
+            "label": "Cut-out (no frame)"
+          },
+          "options__3": {
+            "label": "Arch"
+          }
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Cream"
+          },
+          "options__2": {
+            "label": "Oat"
+          }
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Row",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "video": {
+              "label": "Looping video (optional)"
+            },
+            "float": {
+              "label": "Gentle float animation"
+            },
+            "eyebrow": {
+              "label": "Eyebrow"
+            },
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "accent": {
+              "label": "Handwritten note"
+            },
+            "button_label": {
+              "label": "Button label"
+            },
+            "button_link": {
+              "label": "Button link"
+            },
+            "tone": {
+              "label": "Panel colour",
+              "options__1": {
+                "label": "None (section background)"
+              },
+              "options__2": {
+                "label": "Mint"
+              },
+              "options__3": {
+                "label": "Oat"
+              },
+              "options__4": {
+                "label": "Apricot"
+              },
+              "options__5": {
+                "label": "Teal"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Multirow"
+      }
+    },
+    "promo_tiles": {
+      "name": "Promo tiles",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Cream"
+          },
+          "options__2": {
+            "label": "Oat"
+          }
+        }
+      },
+      "blocks": {
+        "tile": {
+          "name": "Tile",
+          "settings": {
+            "image": {
+              "label": "Image",
+              "info": "Transparent product PNGs look best."
+            },
+            "float": {
+              "label": "Gentle float animation"
+            },
+            "eyebrow": {
+              "label": "Eyebrow"
+            },
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "button_label": {
+              "label": "Button label"
+            },
+            "link": {
+              "label": "Link",
+              "info": "The whole tile is clickable."
+            },
+            "tone": {
+              "label": "Tile colour",
+              "options__1": {
+                "label": "Mint"
+              },
+              "options__2": {
+                "label": "Apricot"
+              },
+              "options__3": {
+                "label": "Teal"
+              },
+              "options__4": {
+                "label": "Oat"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Promo tiles"
+      }
+    },
+    "rich_text": {
+      "name": "Rich text",
+      "settings": {
+        "align": {
+          "label": "Alignment",
+          "options__1": {
+            "label": "Centre"
+          },
+          "options__2": {
+            "label": "Left"
+          }
+        },
+        "width": {
+          "label": "Width",
+          "options__1": {
+            "label": "Narrow"
+          },
+          "options__2": {
+            "label": "Wide"
+          }
+        },
+        "panel": {
+          "label": "Show on a coloured panel"
+        },
+        "panel_tone": {
+          "label": "Panel colour",
+          "options__1": {
+            "label": "Mint"
+          },
+          "options__2": {
+            "label": "Oat"
+          },
+          "options__3": {
+            "label": "Apricot"
+          },
+          "options__4": {
+            "label": "Teal"
+          }
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Cream"
+          },
+          "options__2": {
+            "label": "Oat"
+          },
+          "options__3": {
+            "label": "Mint"
+          },
+          "options__4": {
+            "label": "Teal"
+          }
+        }
+      },
+      "blocks": {
+        "eyebrow": {
+          "name": "Eyebrow",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "heading": {
+          "name": "Heading",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "size": {
+              "label": "Size",
+              "options__1": {
+                "label": "Medium"
+              },
+              "options__2": {
+                "label": "Large"
+              }
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "accent": {
+          "name": "Handwritten note",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "buttons": {
+          "name": "Buttons",
+          "settings": {
+            "label_1": {
+              "label": "First button label"
+            },
+            "link_1": {
+              "label": "First button link"
+            },
+            "label_2": {
+              "label": "Second button label"
+            },
+            "link_2": {
+              "label": "Second button link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Rich text"
+      }
+    },
+    "scrolling_text": {
+      "name": "Scrolling text",
+      "settings": {
+        "size": {
+          "label": "Text size",
+          "options__1": {
+            "label": "Medium"
+          },
+          "options__2": {
+            "label": "Large"
+          }
+        },
+        "icon": {
+          "label": "Separator",
+          "options__1": {
+            "label": "Paw"
+          },
+          "options__2": {
+            "label": "Sparkle"
+          },
+          "options__3": {
+            "label": "Heart"
+          },
+          "options__4": {
+            "label": "Bone"
+          },
+          "options__5": {
+            "label": "None"
+          }
+        },
+        "speed": {
+          "label": "Loop duration"
+        },
+        "direction": {
+          "label": "Direction",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Right"
+          }
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Apricot"
+          },
+          "options__2": {
+            "label": "Teal"
+          },
+          "options__3": {
+            "label": "Mint"
+          },
+          "options__4": {
+            "label": "Oat"
+          }
+        }
+      },
+      "blocks": {
+        "phrase": {
+          "name": "Phrase",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Scrolling text"
+      }
+    },
+    "shoppable_image": {
+      "name": "Shoppable image",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "show_list": {
+          "label": "List products beside the image"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "layout": {
+          "label": "Desktop layout",
+          "options__1": {
+            "label": "Image left"
+          },
+          "options__2": {
+            "label": "Image right"
+          }
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Cream"
+          },
+          "options__2": {
+            "label": "Oat"
+          },
+          "options__3": {
+            "label": "Mint"
+          }
+        }
+      },
+      "blocks": {
+        "hotspot": {
+          "name": "Hotspot",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "x": {
+              "label": "Horizontal position"
+            },
+            "y": {
+              "label": "Vertical position"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Shoppable image"
+      }
+    },
+    "stats_band": {
+      "name": "Stats band",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "note": {
+          "label": "Footnote",
+          "info": "e.g. where the numbers come from."
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Teal"
+          },
+          "options__2": {
+            "label": "Apricot"
+          },
+          "options__3": {
+            "label": "Mint"
+          },
+          "options__4": {
+            "label": "Oat"
+          }
+        }
+      },
+      "blocks": {
+        "stat": {
+          "name": "Stat",
+          "settings": {
+            "value": {
+              "label": "Number",
+              "info": "Digits count up; text like “k+”, “%” or “★” is kept."
+            },
+            "label": {
+              "label": "Label"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Stats band"
+      }
+    },
+    "steps": {
+      "name": "How it works",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Cream"
+          },
+          "options__2": {
+            "label": "Mint"
+          },
+          "options__3": {
+            "label": "Oat"
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Step",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__1": {
+                "label": "Paw"
+              },
+              "options__2": {
+                "label": "Smile"
+              },
+              "options__3": {
+                "label": "Gift"
+              },
+              "options__4": {
+                "label": "Calendar"
+              },
+              "options__5": {
+                "label": "Delivery"
+              },
+              "options__6": {
+                "label": "Repeat"
+              },
+              "options__7": {
+                "label": "Heart"
+              },
+              "options__8": {
+                "label": "Bone"
+              },
+              "options__9": {
+                "label": "Check"
+              }
+            },
+            "image": {
+              "label": "Image (replaces icon)"
+            },
+            "title": {
+              "label": "Title"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "How it works"
+      }
+    },
+    "video_reviews": {
+      "name": "Video reviews",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "autoplay_previews": {
+          "label": "Play previews silently while in view",
+          "info": "Never plays for visitors who prefer reduced motion, or when animations are off."
+        },
+        "show_rating": {
+          "label": "Show star rating"
+        },
+        "show_product": {
+          "label": "Show reviewed product"
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Cream"
+          },
+          "options__2": {
+            "label": "Oat"
+          },
+          "options__3": {
+            "label": "Mint"
+          },
+          "options__4": {
+            "label": "Teal"
+          }
+        }
+      },
+      "blocks": {
+        "clip": {
+          "name": "Video review",
+          "settings": {
+            "video": {
+              "label": "Vertical video (9:16)",
+              "info": "Upload the creator's clip. Only use videos you have permission to share."
+            },
+            "poster": {
+              "label": "Cover image (when no video)"
+            },
+            "handle": {
+              "label": "Creator handle"
+            },
+            "quote": {
+              "label": "Short quote"
+            },
+            "rating": {
+              "label": "Stars",
+              "info": "0 hides the stars."
+            },
+            "product": {
+              "label": "Product in the video"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Video reviews"
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "video": {
+          "label": "Shopify-hosted video"
+        },
+        "video_url": {
+          "label": "Or YouTube / Vimeo link"
+        },
+        "cover": {
+          "label": "Cover image"
+        },
+        "alt": {
+          "label": "Video description",
+          "info": "Read by screen readers."
+        },
+        "ambient": {
+          "label": "Play hosted video as a silent background loop",
+          "info": "No sound or controls; respects reduced motion."
+        },
+        "ratio": {
+          "label": "Shape",
+          "options__1": {
+            "label": "16:9"
+          },
+          "options__2": {
+            "label": "21:9"
+          },
+          "options__3": {
+            "label": "Square"
+          }
+        },
+        "full_width": {
+          "label": "Full width"
+        },
+        "caption": {
+          "label": "Handwritten caption"
+        },
+        "tone": {
+          "label": "Background",
+          "options__1": {
+            "label": "Cream"
+          },
+          "options__2": {
+            "label": "Oat"
+          },
+          "options__3": {
+            "label": "Teal"
+          }
+        }
+      },
+      "presets": {
+        "name": "Video"
+      }
     }
   },
   "settings_schema": {

@@ -1,0 +1,217 @@
+{%- comment -%}
+  Shoppable image: a lifestyle photo with product hotspots (tap a dot for a mini product card) plus a product list
+  beside it. Dots are native <details> in one exclusive group — no JavaScript needed; only one card opens at a time.
+{%- endcomment -%}
+{{ 'section-extras.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign spots = section.blocks | where: 'type', 'hotspot'
+-%}
+<section class="section tone-{{ s.tone }}" aria-labelledby="Shop-{{ section.id }}">
+  <div class="page-width">
+    <div class="shoppable{% if s.layout == 'image-right' %} shoppable--flip{% endif %}">
+      <div class="shoppable__stage media" data-reveal>
+        {%- render 'media', image: s.image, sizes: '(min-width: 990px) 720px, 100vw', widths: '500, 750, 1000, 1400', placeholder: 'lifestyle', label: 'Lifestyle image' -%}
+        {%- for block in spots -%}
+          {%- liquid
+            assign b = block.settings
+            assign p = b.product
+            assign side = 'right'
+            if b.x > 60
+              assign side = 'left'
+            endif
+            assign vert = 'below'
+            if b.y > 60
+              assign vert = 'above'
+            endif
+          -%}
+          <details class="hotspot hotspot--{{ side }} hotspot--{{ vert }}" name="Spots-{{ section.id }}" style="--x: {{ b.x }}%; --y: {{ b.y }}%;" {{ block.shopify_attributes }}>
+            <summary class="hotspot__dot">
+              <span class="hotspot__num" aria-hidden="true">{{ forloop.index }}</span>
+              <span class="visually-hidden">{% if p != blank %}{{ p.title | escape }}{% else %}{{ 'sections.shoppable.spot' | t: index: forloop.index }}{% endif %}</span>
+            </summary>
+            <div class="hotspot__card">
+              {%- if p != blank -%}
+                <span class="hotspot__img media">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '64px', alt: '', loading: 'lazy' }}{%- endif -%}</span>
+                <span class="hotspot__info">
+                  <a class="hotspot__title" href="{{ p.url }}">{{ p.title | escape }}</a>
+                  {%- render 'price', product: p -%}
+                </span>
+              {%- else -%}
+                <span class="hotspot__info"><span class="hotspot__title">{{ 'sections.shoppable.pick' | t }}</span></span>
+              {%- endif -%}
+            </div>
+          </details>
+        {%- endfor -%}
+      </div>
+      <div class="shoppable__copy" data-reveal>
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="h2" id="Shop-{{ section.id }}">{{ s.heading | escape }}</h2>
+        {%- if s.text != blank -%}<div class="lead rte">{{ s.text }}</div>{%- endif -%}
+        {%- if s.show_list and spots.size > 0 -%}
+          <ol class="shoppable__list" role="list">
+            {%- for block in spots -%}
+              {%- assign p = block.settings.product -%}
+              {%- if p != blank -%}
+                <li class="shoppable__row">
+                  <span class="hotspot__num" aria-hidden="true">{{ forloop.index }}</span>
+                  <a class="shoppable__name" href="{{ p.url }}">{{ p.title | escape }}</a>
+                  <span class="shoppable__price">{{ p.price | money }}</span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
+        {%- if s.button_label != blank -%}<a class="button button--primary" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.shoppable_image.name",
+  "tag": "div",
+  "class": "section-shoppable-image",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.shoppable_image.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.shoppable_image.settings.eyebrow.label",
+      "default": "Shop the scene"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.shoppable_image.settings.heading.label",
+      "default": "Sunday walk essentials."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.shoppable_image.settings.text.label",
+      "default": "<p>Tap the dots to see everything in the picture.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_list",
+      "label": "t:sections.shoppable_image.settings.show_list.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.shoppable_image.settings.button_label.label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.shoppable_image.settings.button_link.label"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.shoppable_image.settings.layout.label",
+      "options": [
+        {
+          "value": "image-left",
+          "label": "t:sections.shoppable_image.settings.layout.options__1.label"
+        },
+        {
+          "value": "image-right",
+          "label": "t:sections.shoppable_image.settings.layout.options__2.label"
+        }
+      ],
+      "default": "image-left"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.shoppable_image.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.shoppable_image.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.shoppable_image.settings.tone.options__2.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.shoppable_image.settings.tone.options__3.label"
+        }
+      ],
+      "default": "oat"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "t:sections.shoppable_image.blocks.hotspot.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.shoppable_image.blocks.hotspot.settings.product.label"
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "t:sections.shoppable_image.blocks.hotspot.settings.x.label",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "t:sections.shoppable_image.blocks.hotspot.settings.y.label",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 40
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.shoppable_image.presets.name",
+      "blocks": [
+        {
+          "type": "hotspot",
+          "settings": {
+            "x": 28,
+            "y": 38
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "x": 62,
+            "y": 56
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "x": 44,
+            "y": 78
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,174 @@
+{%- comment -%} Promo tiles: 2–3 coloured offer cards (image, eyebrow, title, button) side by side; stacked on mobile. {%- endcomment -%}
+{{ 'section-extras.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section tone-{{ s.tone }}"{% if s.heading != blank %} aria-labelledby="Promos-{{ section.id }}"{% endif %}>
+  <div class="page-width">
+    {%- if s.heading != blank -%}
+      <div class="section-heading" data-reveal>
+        <div class="section-heading__main">
+          {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="h2" id="Promos-{{ section.id }}">{{ s.heading | escape }}</h2>
+        </div>
+      </div>
+    {%- endif -%}
+    <ul class="promos" role="list" style="--cols: {{ section.blocks.size | at_most: 3 }};" data-reveal-group>
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="promo panel tone-{{ b.tone }} lift" data-reveal {{ block.shopify_attributes }}>
+          <div class="promo__copy">
+            {%- if b.eyebrow != blank -%}<p class="eyebrow">{{ b.eyebrow | escape }}</p>{%- endif -%}
+            <h3 class="h3 promo__title">
+              {%- if b.link != blank -%}<a class="promo__link" href="{{ b.link }}">{{ b.title | escape }}</a>{%- else -%}{{ b.title | escape }}{%- endif -%}
+            </h3>
+            {%- if b.text != blank -%}<p class="promo__text">{{ b.text | escape }}</p>{%- endif -%}
+            {%- if b.button_label != blank -%}<span class="button {% if b.tone == 'teal' %}button--cream{% else %}button--primary{% endif %} button--sm promo__button" aria-hidden="true">{{ b.button_label | escape }}</span>{%- endif -%}
+          </div>
+          <div class="promo__media media{% if b.float %} anim-float{% endif %}">
+            {%- render 'media', image: b.image, sizes: '(min-width: 990px) 220px, 40vw', widths: '200, 300, 400, 600', placeholder: 'product', label: 'Promo image' -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.promo_tiles.name",
+  "tag": "div",
+  "class": "section-promo-tiles",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.promo_tiles.settings.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.promo_tiles.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.promo_tiles.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.promo_tiles.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.promo_tiles.settings.tone.options__2.label"
+        }
+      ],
+      "default": "cream"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "t:sections.promo_tiles.blocks.tile.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.promo_tiles.blocks.tile.settings.image.label",
+          "info": "t:sections.promo_tiles.blocks.tile.settings.image.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "float",
+          "label": "t:sections.promo_tiles.blocks.tile.settings.float.label",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "t:sections.promo_tiles.blocks.tile.settings.eyebrow.label",
+          "default": "New in"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.promo_tiles.blocks.tile.settings.title.label",
+          "default": "Tile title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.promo_tiles.blocks.tile.settings.text.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.promo_tiles.blocks.tile.settings.button_label.label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.promo_tiles.blocks.tile.settings.link.label",
+          "info": "t:sections.promo_tiles.blocks.tile.settings.link.info"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "t:sections.promo_tiles.blocks.tile.settings.tone.label",
+          "options": [
+            {
+              "value": "mint",
+              "label": "t:sections.promo_tiles.blocks.tile.settings.tone.options__1.label"
+            },
+            {
+              "value": "apricot",
+              "label": "t:sections.promo_tiles.blocks.tile.settings.tone.options__2.label"
+            },
+            {
+              "value": "teal",
+              "label": "t:sections.promo_tiles.blocks.tile.settings.tone.options__3.label"
+            },
+            {
+              "value": "oat",
+              "label": "t:sections.promo_tiles.blocks.tile.settings.tone.options__4.label"
+            }
+          ],
+          "default": "mint"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.promo_tiles.presets.name",
+      "blocks": [
+        {
+          "type": "tile",
+          "settings": {
+            "eyebrow": "For pups",
+            "title": "Puppy starter kits",
+            "tone": "mint"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "eyebrow": "Bundle & save",
+            "title": "Treat trios",
+            "tone": "apricot"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "eyebrow": "Give a wag",
+            "title": "Gift cards",
+            "tone": "teal"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

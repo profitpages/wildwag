@@ -145,6 +145,33 @@
     },
     "recently_viewed": {
       "clear": "Clear"
+    },
+    "video_reviews": {
+      "customer": "customer",
+      "play": "Play video review from {{ name }}",
+      "shop": "Shop {{ title }}"
+    },
+    "video": {
+      "play": "Play video: {{ title }}"
+    },
+    "shoppable": {
+      "spot": "Product {{ index }}",
+      "pick": "Choose a product for this spot"
+    },
+    "countdown": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Mins",
+      "seconds": "Secs"
+    },
+    "steps": {
+      "step": "Step {{ index }}"
+    },
+    "featured_product": {
+      "empty": "Choose a product in the theme editor to feature it here."
+    },
+    "logo_list": {
+      "placeholder": "Logo"
     }
   },
   "customer": {

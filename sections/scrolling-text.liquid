@@ -1,0 +1,168 @@
+{%- comment -%} Scrolling text: an oversized Fraunces marquee band with icon separators. Static, centred and wrapped with reduced motion / animations off. {%- endcomment -%}
+{{ 'section-extras.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+{%- capture phrases -%}
+  {%- for block in section.blocks -%}
+    <li class="ticker__item" {{ block.shopify_attributes }}>
+      {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>{%- else -%}{{ block.settings.text | escape }}{%- endif -%}
+    </li>
+    {%- if s.icon != 'none' -%}<li class="ticker__sep" aria-hidden="true">{% render 'icon', name: s.icon, size: 34 %}</li>{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="ticker tone-{{ s.tone }} ticker--{{ s.size }}{% if s.direction == 'right' %} ticker--reverse{% endif %}" style="--marquee-duration: {{ s.speed }}s;" aria-label="{{ section.blocks.first.settings.text | escape }}">
+  <div class="ticker__track">
+    <ul class="ticker__group" role="list">{{ phrases }}</ul>
+    <ul class="ticker__group" role="list" aria-hidden="true" inert>{{ phrases }}</ul>
+    <ul class="ticker__group" role="list" aria-hidden="true" inert>{{ phrases }}</ul>
+    <ul class="ticker__group" role="list" aria-hidden="true" inert>{{ phrases }}</ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.scrolling_text.name",
+  "tag": "div",
+  "class": "section-scrolling-text",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "size",
+      "label": "t:sections.scrolling_text.settings.size.label",
+      "options": [
+        {
+          "value": "md",
+          "label": "t:sections.scrolling_text.settings.size.options__1.label"
+        },
+        {
+          "value": "lg",
+          "label": "t:sections.scrolling_text.settings.size.options__2.label"
+        }
+      ],
+      "default": "lg"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:sections.scrolling_text.settings.icon.label",
+      "options": [
+        {
+          "value": "paw",
+          "label": "t:sections.scrolling_text.settings.icon.options__1.label"
+        },
+        {
+          "value": "sparkle",
+          "label": "t:sections.scrolling_text.settings.icon.options__2.label"
+        },
+        {
+          "value": "heart",
+          "label": "t:sections.scrolling_text.settings.icon.options__3.label"
+        },
+        {
+          "value": "bone",
+          "label": "t:sections.scrolling_text.settings.icon.options__4.label"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.scrolling_text.settings.icon.options__5.label"
+        }
+      ],
+      "default": "paw"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.scrolling_text.settings.speed.label",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "s",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "t:sections.scrolling_text.settings.direction.label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.scrolling_text.settings.direction.options__1.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.scrolling_text.settings.direction.options__2.label"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.scrolling_text.settings.tone.label",
+      "options": [
+        {
+          "value": "apricot",
+          "label": "t:sections.scrolling_text.settings.tone.options__1.label"
+        },
+        {
+          "value": "teal",
+          "label": "t:sections.scrolling_text.settings.tone.options__2.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.scrolling_text.settings.tone.options__3.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.scrolling_text.settings.tone.options__4.label"
+        }
+      ],
+      "default": "apricot"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "phrase",
+      "name": "t:sections.scrolling_text.blocks.phrase.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.scrolling_text.blocks.phrase.settings.text.label",
+          "default": "Everyday adventures"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.scrolling_text.blocks.phrase.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.scrolling_text.presets.name",
+      "blocks": [
+        {
+          "type": "phrase",
+          "settings": {
+            "text": "Everyday adventures"
+          }
+        },
+        {
+          "type": "phrase",
+          "settings": {
+            "text": "Happier tails"
+          }
+        },
+        {
+          "type": "phrase",
+          "settings": {
+            "text": "Made with vets"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

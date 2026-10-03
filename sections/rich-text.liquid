@@ -1,0 +1,236 @@
+{%- comment -%} Rich text: a calm text moment — blocks for eyebrow, heading, text, handwritten note and buttons. {%- endcomment -%}
+{{ 'section-extras.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section tone-{{ s.tone }}">
+  <div class="page-width">
+    <div class="rt rt--{{ s.align }} rt--{{ s.width }}{% if s.panel %} panel rt--panel tone-{{ s.panel_tone }}{% endif %}" data-reveal>
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- case block.type -%}
+          {%- when 'eyebrow' -%}<p class="eyebrow" {{ block.shopify_attributes }}>{{ b.text | escape }}</p>
+          {%- when 'heading' -%}
+            {%- if b.size == 'h1' -%}<h2 class="h1 rt__heading" {{ block.shopify_attributes }}>{{ b.heading | escape }}</h2>{%- else -%}<h2 class="h2 rt__heading" {{ block.shopify_attributes }}>{{ b.heading | escape }}</h2>{%- endif -%}
+          {%- when 'text' -%}<div class="lead rte rt__text" {{ block.shopify_attributes }}>{{ b.text }}</div>
+          {%- when 'accent' -%}<p class="accent-script" {{ block.shopify_attributes }}>{{ b.text | escape }}</p>
+          {%- when 'buttons' -%}
+            <div class="button-row rt__buttons" {{ block.shopify_attributes }}>
+              {%- if b.label_1 != blank -%}<a class="button button--primary" href="{{ b.link_1 | default: '#' }}">{{ b.label_1 | escape }}</a>{%- endif -%}
+              {%- if b.label_2 != blank -%}<a class="button button--ghost" href="{{ b.link_2 | default: '#' }}">{{ b.label_2 | escape }}</a>{%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rich_text.name",
+  "tag": "div",
+  "class": "section-rich-text",
+  "settings": [
+    {
+      "type": "select",
+      "id": "align",
+      "label": "t:sections.rich_text.settings.align.label",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:sections.rich_text.settings.align.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.rich_text.settings.align.options__2.label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "t:sections.rich_text.settings.width.label",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "t:sections.rich_text.settings.width.options__1.label"
+        },
+        {
+          "value": "wide",
+          "label": "t:sections.rich_text.settings.width.options__2.label"
+        }
+      ],
+      "default": "narrow"
+    },
+    {
+      "type": "checkbox",
+      "id": "panel",
+      "label": "t:sections.rich_text.settings.panel.label",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "panel_tone",
+      "label": "t:sections.rich_text.settings.panel_tone.label",
+      "options": [
+        {
+          "value": "mint",
+          "label": "t:sections.rich_text.settings.panel_tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.rich_text.settings.panel_tone.options__2.label"
+        },
+        {
+          "value": "apricot",
+          "label": "t:sections.rich_text.settings.panel_tone.options__3.label"
+        },
+        {
+          "value": "teal",
+          "label": "t:sections.rich_text.settings.panel_tone.options__4.label"
+        }
+      ],
+      "default": "mint"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.rich_text.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.rich_text.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.rich_text.settings.tone.options__2.label"
+        },
+        {
+          "value": "mint",
+          "label": "t:sections.rich_text.settings.tone.options__3.label"
+        },
+        {
+          "value": "teal",
+          "label": "t:sections.rich_text.settings.tone.options__4.label"
+        }
+      ],
+      "default": "cream"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "eyebrow",
+      "name": "t:sections.rich_text.blocks.eyebrow.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.rich_text.blocks.eyebrow.settings.text.label",
+          "default": "From our pack to yours"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "t:sections.rich_text.blocks.heading.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.rich_text.blocks.heading.settings.heading.label",
+          "default": "Everyday adventures, happier tails."
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "t:sections.rich_text.blocks.heading.settings.size.label",
+          "options": [
+            {
+              "value": "h2",
+              "label": "t:sections.rich_text.blocks.heading.settings.size.options__1.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.rich_text.blocks.heading.settings.size.options__2.label"
+            }
+          ],
+          "default": "h2"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.rich_text.blocks.text.name",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.rich_text.blocks.text.settings.text.label",
+          "default": "<p>Tell your story, share a promise, or introduce a collection.</p>"
+        }
+      ]
+    },
+    {
+      "type": "accent",
+      "name": "t:sections.rich_text.blocks.accent.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.rich_text.blocks.accent.settings.text.label",
+          "default": "made for tiny moments & big love"
+        }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "t:sections.rich_text.blocks.buttons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "t:sections.rich_text.blocks.buttons.settings.label_1.label",
+          "default": "Shop bestsellers"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "t:sections.rich_text.blocks.buttons.settings.link_1.label"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "t:sections.rich_text.blocks.buttons.settings.label_2.label"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "t:sections.rich_text.blocks.buttons.settings.link_2.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rich_text.presets.name",
+      "blocks": [
+        {
+          "type": "eyebrow"
+        },
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "buttons"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

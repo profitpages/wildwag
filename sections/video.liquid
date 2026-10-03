@@ -1,0 +1,158 @@
+{%- comment -%}
+  Video: Shopify-hosted, YouTube or Vimeo behind a cover image. The player only loads when the visitor presses play
+  (no third-party scripts on page load). Optional muted ambient loop for hosted video.
+{%- endcomment -%}
+{{ 'section-extras.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'video-player.js' | asset_url }}" type="module"></script>
+{%- liquid
+  assign s = section.settings
+  assign ext = s.video_url
+  assign play_title = s.heading | default: s.alt
+-%}
+<section class="section tone-{{ s.tone }}"{% if s.heading != blank %} aria-labelledby="Video-{{ section.id }}"{% endif %}>
+  <div class="{% if s.full_width %}video--full{% else %}page-width{% endif %}">
+    {%- if s.heading != blank -%}
+      <div class="section-heading section-heading--center page-width" data-reveal>
+        <div class="section-heading__main">
+          {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="h2" id="Video-{{ section.id }}">{{ s.heading | escape }}</h2>
+        </div>
+      </div>
+    {%- endif -%}
+    <video-player class="vp vp--{{ s.ratio }}{% unless s.full_width %} vp--rounded{% endunless %}" data-reveal>
+      {%- if s.ambient and s.video != blank -%}
+        {{ s.video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1600x', class: 'vp__ambient' }}
+      {%- else -%}
+        <div class="vp__cover media">
+          {%- assign cover = s.cover | default: s.video.preview_image -%}
+          {%- render 'media', image: cover, sizes: '(min-width: 1200px) 1200px, 100vw', widths: '600, 900, 1200, 1600, 2000', placeholder: 'lifestyle', label: 'Video cover' -%}
+        </div>
+        <button class="vp__play" type="button" data-vp-play aria-label="{{ 'sections.video.play' | t: title: play_title }}">
+          <span class="vp__play-icon">{% render 'icon', name: 'play', size: 30 %}</span>
+        </button>
+        <template data-vp-template>
+          {%- if s.video != blank -%}
+            {{ s.video | video_tag: autoplay: true, controls: true, playsinline: true, preload: 'auto', image_size: '1600x' }}
+          {%- elsif ext != blank -%}
+            {%- if ext.type == 'youtube' -%}
+              <iframe src="https://www.youtube-nocookie.com/embed/{{ ext.id }}?autoplay=1&rel=0&playsinline=1" title="{{ s.alt | default: s.heading | escape }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            {%- else -%}
+              <iframe src="https://player.vimeo.com/video/{{ ext.id }}?autoplay=1&dnt=1" title="{{ s.alt | default: s.heading | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            {%- endif -%}
+          {%- endif -%}
+        </template>
+      {%- endif -%}
+    </video-player>
+    {%- if s.caption != blank -%}<p class="vp__caption accent-script page-width">{{ s.caption | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.video.name",
+  "tag": "div",
+  "class": "section-video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.video.settings.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.video.settings.heading.label",
+      "default": "A day in the life of a very good dog."
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.video.settings.video.label"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "t:sections.video.settings.video_url.label",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "cover",
+      "label": "t:sections.video.settings.cover.label"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "t:sections.video.settings.alt.label",
+      "default": "Brand video",
+      "info": "t:sections.video.settings.alt.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "ambient",
+      "label": "t:sections.video.settings.ambient.label",
+      "default": false,
+      "info": "t:sections.video.settings.ambient.info"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "t:sections.video.settings.ratio.label",
+      "options": [
+        {
+          "value": "wide",
+          "label": "t:sections.video.settings.ratio.options__1.label"
+        },
+        {
+          "value": "cinema",
+          "label": "t:sections.video.settings.ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.video.settings.ratio.options__3.label"
+        }
+      ],
+      "default": "wide"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:sections.video.settings.full_width.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:sections.video.settings.caption.label"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:sections.video.settings.tone.label",
+      "options": [
+        {
+          "value": "cream",
+          "label": "t:sections.video.settings.tone.options__1.label"
+        },
+        {
+          "value": "oat",
+          "label": "t:sections.video.settings.tone.options__2.label"
+        },
+        {
+          "value": "teal",
+          "label": "t:sections.video.settings.tone.options__3.label"
+        }
+      ],
+      "default": "cream"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.video.presets.name"
+    }
+  ]
+}
+{% endschema %}
