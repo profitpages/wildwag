@@ -15,7 +15,7 @@
     <ul class="ugc" role="list" data-reveal-group>
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
-        <li class="ugc__tile{% cycle '', ' ugc__tile--alt' %}" data-reveal style="--i: {{ forloop.index0 }};" {{ block.shopify_attributes }}>
+        <li class="ugc__tile{% cycle '', ' ugc__tile--alt' %}" data-reveal {{ block.shopify_attributes }}>
           {%- if b.link != blank -%}<a class="ugc__link" href="{{ b.link }}"{% if s.new_tab %} target="_blank" rel="noopener"{% endif %}>{%- endif -%}
           <span class="ugc__media media">
             {%- render 'media', image: b.image, sizes: '(min-width: 990px) 190px, 33vw', widths: '180, 280, 380, 480', alt: b.alt, placeholder: 'pet' -%}

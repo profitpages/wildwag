@@ -231,8 +231,8 @@ input:focus-visible + .pill { outline: 3px solid var(--color-apricot); outline-o
 .rail > * { scroll-snap-align: start; }
 
 /* ---------- Motion ---------- */
-@keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(1deg); } }
-@keyframes drift { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(8px, -12px) rotate(8deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(6px, -10px) rotate(3deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.18); } 100% { transform: scale(1); } }
 @keyframes badge-pop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.45); } }
@@ -240,11 +240,12 @@ input:focus-visible + .pill { outline: 3px solid var(--color-apricot); outline-o
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes shimmer { to { background-position: -200% 0; } }
-@keyframes slow-turn { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
-.motion-on .anim-float { animation: float 4.5s ease-in-out infinite; }
-.motion-on .anim-drift { animation: drift 5s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-8px); } }
+.motion-on .anim-float { animation: float 5s ease-in-out infinite; }
+.motion-on .anim-drift { animation: drift 6s ease-in-out infinite; }
+.motion-on .anim-turn { animation: sway 7s ease-in-out infinite; }
 .motion-on .anim-rise { animation: rise .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * .1s); }
-.has-reveal [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(var(--i, 0) * .08s); }
+.has-reveal [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); transition-delay: calc(var(--i, 0) * .07s); }
 .has-reveal [data-reveal].is-in { opacity: 1; transform: none; }
 .shopify-design-mode [data-reveal], .no-js [data-reveal] { opacity: 1 !important; transform: none !important; }
 .skeleton { border-radius: var(--radius-card); background: linear-gradient(90deg, var(--color-oat), color-mix(in srgb, var(--color-oat) 40%, var(--color-cream)), var(--color-oat)); background-size: 200% 100%; animation: shimmer 1.3s infinite; }

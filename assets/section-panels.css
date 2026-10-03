@@ -11,7 +11,6 @@
 .split__frame--cutout .placeholder { border-radius: var(--radius-card); background: rgba(var(--rgb-cream), .5); color: currentColor; opacity: .7; }
 .split__frame--rounded { border-radius: var(--radius-card); box-shadow: 18px 18px 0 rgba(var(--rgb-teal), .14); }
 .split__frame--tilt { rotate: -7deg; }
-.motion-on .anim-turn { animation: slow-turn 9s linear infinite; }
 .split__pedestal { position: absolute; bottom: 4%; width: min(70%, 240px); height: 58px; border-radius: 50%; background: var(--color-oat); box-shadow: 0 12px 0 rgba(0, 0, 0, .1); }
 .split__pedestal + * { margin: 0; }
 .split__art:has(.split__pedestal) .split__frame { width: min(66%, 260px); margin-bottom: 40px; }

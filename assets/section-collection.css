@@ -11,7 +11,7 @@
 /* Banner */
 .collection-hero { position: relative; display: grid; gap: 12px; align-items: center; overflow: hidden; padding: 28px 22px; border-radius: var(--radius-card); background: linear-gradient(115deg, var(--color-oat), var(--color-cream)); }
 .collection-hero__copy { position: relative; z-index: 1; display: grid; justify-items: start; gap: 14px; max-width: 600px; }
-.collection-hero__callout { margin: 0; transform: rotate(-4deg); transform-origin: left; }
+.collection-hero__callout { margin: 0; rotate: -4deg; transform-origin: left; }
 .collection-hero__title { margin: 0; font-size: clamp(2.625rem, 1.9rem + 3vw, 4.75rem); line-height: .98; letter-spacing: -.055em; }
 .collection-hero__text { max-width: 470px; color: #315a53; }
 .collection-hero__art { order: -1; display: grid; place-items: center; }

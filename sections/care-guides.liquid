@@ -27,7 +27,7 @@
       {%- if b != blank and b.articles_count > 0 -%}
         {%- for article in b.articles limit: s.count -%}
           {%- assign tone = tones[forloop.index0] | default: 'mint' -%}
-          <li class="guide lift" data-reveal style="--i: {{ forloop.index0 }};">
+          <li class="guide lift" data-reveal>
             <div class="guide__media media tone-{{ tone }}">
               {%- render 'media', image: article.image, sizes: '(min-width: 990px) 380px, 80vw', widths: '360, 540, 720, 900', placeholder: 'blog' -%}
             </div>
@@ -43,7 +43,7 @@
         {%- endfor -%}
       {%- else -%}
         {%- for t in sample_titles -%}
-          <li class="guide" data-reveal style="--i: {{ forloop.index0 }};">
+          <li class="guide" data-reveal>
             <div class="guide__media media tone-{{ tones[forloop.index0] }}">{%- render 'media', placeholder: 'blog', label: 'Article image' -%}</div>
             <div class="guide__copy">
               <p class="guide__tag">{{ sample_tags[forloop.index0] }}</p>
