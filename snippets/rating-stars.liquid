@@ -13,6 +13,11 @@
     assign r_max = rated.metafields.reviews.rating.value.scale_max | default: 5
     assign r_count = rated.metafields.reviews.rating_count.value
   endif
+  # Rating metafields come back as text ("4.7"); make them numbers before comparing.
+  if r_value != blank
+    assign r_value = r_value | times: 1.0
+    assign r_max = r_max | times: 1.0
+  endif
 -%}
 {%- if r_value != blank and r_value > 0 -%}
   {%- assign pct = r_value | times: 100.0 | divided_by: r_max | round: 1 -%}

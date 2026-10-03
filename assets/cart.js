@@ -216,3 +216,35 @@ class CartUpsell extends HTMLElement {
 if (!customElements.get('cart-upsell')) customElements.define('cart-upsell', CartUpsell);
 
 W.cart = { open: openDrawer, render: renderSections, change: changeLine, sectionIds };
+
+/* ---------- Profit Pages add-ons (assets/pp-addons.js) ---------- */
+// The add-ons' script changes the cart itself; Wildwag re-renders its drawer and badge, then opens it.
+document.addEventListener('pp:cart-updated', async () => {
+  const res = await fetch(`${window.location.pathname}?sections=${sectionIds().join(',')}`).catch(() => null);
+  if (res?.ok) renderSections(await res.json());
+});
+document.addEventListener('pp:added', () => { popBadge(); openDrawer(); });
+document.addEventListener('pp:error', (e) => toast(e.detail?.message || W.strings.error));
+// Picking a quantity tier sets the quantity stepper, so the two never disagree.
+document.addEventListener('change', (e) => {
+  const t = e.target.closest('[data-pp-qb-tier]');
+  if (!t) return;
+  const form = document.getElementById(t.closest('[data-pp-qb]')?.dataset.form || '');
+  const q = form?.querySelector('[name="quantity"]');
+  if (q) q.value = t.value;
+});
+// Tier and bundle prices follow the chosen variant: re-render them from the section.
+document.addEventListener('variant:change', async (e) => {
+  const scope = e.target.closest('[data-product-scope]');
+  const id = e.detail?.variant?.id;
+  if (!scope || !id || !scope.querySelector('[data-pp-qb], [data-pp-bundle]')) return;
+  const tier = scope.querySelector('[data-pp-qb-tier]:checked')?.value;
+  const res = await fetch(`${window.location.pathname}?variant=${id}&section_id=${scope.dataset.section}`).catch(() => null);
+  if (!res?.ok) return;
+  const doc = parse(await res.text());
+  ['[data-pp-qb]', '[data-pp-bundle]'].forEach((sel) => {
+    const a = doc.querySelector(sel); const b = scope.querySelector(sel);
+    if (a && b) b.innerHTML = a.innerHTML;
+  });
+  if (tier) { const t = scope.querySelector(`[data-pp-qb-tier][value="${tier}"]`); if (t) t.checked = true; }
+});

@@ -3,24 +3,156 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "rating": { "type": "rating", "settings": { "reviews_anchor": "reviews" } },
-        "title": { "type": "title", "settings": {} },
-        "subtitle": { "type": "text", "settings": { "style": "subtitle" } },
-        "callout": { "type": "text", "settings": { "style": "callout" } },
-        "stock": { "type": "inventory", "settings": {} },
-        "price": { "type": "price", "settings": { "show_tax_note": false } },
-        "variants": { "type": "variant_picker", "settings": {} },
-        "subscription": { "type": "subscription", "settings": { "note": "Skip or cancel anytime", "default_subscribe": false } },
-        "buy": { "type": "buy_buttons", "settings": { "show_quantity": true, "price_in_button": true, "show_dynamic_checkout": true, "added_message": "Added! Your adventure stash is growing." } },
-        "delivery": { "type": "delivery", "settings": { "text": "Order today, dispatches within 1–2 days", "min_days": 0, "max_days": 0, "skip_weekends": true } },
-        "shipping": { "type": "shipping_bar", "settings": {} },
-        "trust": { "type": "trust", "settings": { "icon_1": "stethoscope", "label_1": "Vet-approved", "icon_2": "leaf", "label_2": "Natural ingredients", "icon_3": "shield-check", "label_3": "30-day guarantee", "icon_4": "rotate", "label_4": "Free returns" } },
-        "description": { "type": "accordion", "settings": { "heading": "Description", "icon": "none", "source": "description", "open": true } },
-        "ingredients": { "type": "accordion", "settings": { "heading": "Ingredients", "icon": "none", "source": "metafield", "metafield": "custom.ingredients", "open": false } },
-        "feeding": { "type": "accordion", "settings": { "heading": "Feeding guide", "icon": "none", "source": "metafield", "metafield": "custom.feeding_guide", "open": false } },
-        "returns": { "type": "accordion", "settings": { "heading": "Shipping & returns", "icon": "none", "source": "text", "content": "<p>Free returns and a 30-day happiness guarantee, because new favourites should feel risk-free.</p>", "open": false } }
+        "rating": {
+          "type": "rating",
+          "settings": {
+            "reviews_anchor": "reviews"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "subtitle": {
+          "type": "text",
+          "settings": {
+            "style": "subtitle"
+          }
+        },
+        "callout": {
+          "type": "text",
+          "settings": {
+            "style": "callout"
+          }
+        },
+        "stock": {
+          "type": "inventory",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax_note": false
+          }
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "subscription": {
+          "type": "subscription",
+          "settings": {
+            "note": "Skip or cancel anytime",
+            "default_subscribe": false
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "price_in_button": true,
+            "show_dynamic_checkout": true,
+            "added_message": "Added! Your adventure stash is growing."
+          }
+        },
+        "delivery": {
+          "type": "delivery",
+          "settings": {
+            "text": "Order today, dispatches within 1–2 days",
+            "min_days": 0,
+            "max_days": 0,
+            "skip_weekends": true
+          }
+        },
+        "shipping": {
+          "type": "shipping_bar",
+          "settings": {}
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "icon_1": "stethoscope",
+            "label_1": "Vet-approved",
+            "icon_2": "leaf",
+            "label_2": "Natural ingredients",
+            "icon_3": "shield-check",
+            "label_3": "30-day guarantee",
+            "icon_4": "rotate",
+            "label_4": "Free returns"
+          }
+        },
+        "description": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Description",
+            "icon": "none",
+            "source": "description",
+            "open": true
+          }
+        },
+        "ingredients": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Ingredients",
+            "icon": "none",
+            "source": "metafield",
+            "metafield": "custom.ingredients",
+            "open": false
+          }
+        },
+        "feeding": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Feeding guide",
+            "icon": "none",
+            "source": "metafield",
+            "metafield": "custom.feeding_guide",
+            "open": false
+          }
+        },
+        "returns": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Shipping & returns",
+            "icon": "none",
+            "source": "text",
+            "content": "<p>Free returns and a 30-day happiness guarantee, because new favourites should feel risk-free.</p>",
+            "open": false
+          }
+        },
+        "quantity_breaks": {
+          "type": "quantity_breaks",
+          "settings": {
+            "heading": "Stock up the treat jar"
+          }
+        },
+        "bundle": {
+          "type": "bundle",
+          "settings": {
+            "heading": "Better together"
+          }
+        }
       },
-      "block_order": ["rating", "title", "subtitle", "callout", "stock", "price", "variants", "subscription", "buy", "delivery", "shipping", "trust", "description", "ingredients", "feeding", "returns"],
+      "block_order": [
+        "rating",
+        "title",
+        "subtitle",
+        "callout",
+        "stock",
+        "price",
+        "variants",
+        "subscription",
+        "quantity_breaks",
+        "buy",
+        "bundle",
+        "delivery",
+        "shipping",
+        "trust",
+        "description",
+        "ingredients",
+        "feeding",
+        "returns"
+      ],
       "settings": {
         "show_breadcrumbs": true,
         "enable_zoom": true,
@@ -35,22 +167,83 @@
     "trust": {
       "type": "trust-strip",
       "blocks": {
-        "t1": { "type": "item", "settings": { "icon": "badge-check", "title": "Thoughtfully vetted", "text": "Made for everyday wellbeing" } },
-        "t2": { "type": "item", "settings": { "icon": "leaf", "title": "Kind ingredients", "text": "Thoughtful, simple picks" } },
-        "t3": { "type": "item", "settings": { "icon": "truck", "title": "Fast dispatch", "text": "Adventure essentials, pronto" } },
-        "t4": { "type": "item", "settings": { "icon": "heart", "title": "Happy tail promise", "text": "Easy 30-day happiness promise" } }
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "badge-check",
+            "title": "Thoughtfully vetted",
+            "text": "Made for everyday wellbeing"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "title": "Kind ingredients",
+            "text": "Thoughtful, simple picks"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast dispatch",
+            "text": "Adventure essentials, pronto"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "icon": "heart",
+            "title": "Happy tail promise",
+            "text": "Easy 30-day happiness promise"
+          }
+        }
       },
-      "block_order": ["t1", "t2", "t3", "t4"],
-      "settings": { "style": "ribbon", "tone": "mint" }
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "style": "ribbon",
+        "tone": "mint"
+      }
     },
     "feature": {
       "type": "feature-panel",
       "blocks": {
-        "b1": { "type": "benefit", "settings": { "icon": "fish", "title": "Protein-rich salmon", "text": "For plenty of get-up-and-go." } },
-        "b2": { "type": "benefit", "settings": { "icon": "wheat-off", "title": "Grain-free goodness", "text": "Simple, purposeful ingredients." } },
-        "b3": { "type": "benefit", "settings": { "icon": "target", "title": "Training-sized", "text": "Reward fast. Keep play moving." } }
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "fish",
+            "title": "Protein-rich salmon",
+            "text": "For plenty of get-up-and-go."
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "wheat-off",
+            "title": "Grain-free goodness",
+            "text": "Simple, purposeful ingredients."
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "target",
+            "title": "Training-sized",
+            "text": "Reward fast. Keep play moving."
+          }
+        }
       },
-      "block_order": ["b1", "b2", "b3"],
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
       "settings": {
         "eyebrow": "Why dogs love it",
         "heading": "Small bites.\nBig tail wags.",
@@ -64,39 +257,143 @@
     "compare": {
       "type": "comparison-table",
       "blocks": {
-        "r1": { "type": "row", "settings": { "feature": "Real salmon first", "us": "Always", "them": "Often unclear" } },
-        "r2": { "type": "row", "settings": { "feature": "Perfect training size", "us": "Tiny and tidy", "them": "Too big or crumbly" } },
-        "r3": { "type": "row", "settings": { "feature": "Artificial fillers", "us": "Never", "them": "Commonly used" } },
-        "r4": { "type": "row", "settings": { "feature": "Happiness guarantee", "us": "30 days", "them": "Not usually" } }
+        "r1": {
+          "type": "row",
+          "settings": {
+            "feature": "Real salmon first",
+            "us": "Always",
+            "them": "Often unclear"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "feature": "Perfect training size",
+            "us": "Tiny and tidy",
+            "them": "Too big or crumbly"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "feature": "Artificial fillers",
+            "us": "Never",
+            "them": "Commonly used"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "feature": "Happiness guarantee",
+            "us": "30 days",
+            "them": "Not usually"
+          }
+        }
       },
-      "block_order": ["r1", "r2", "r3", "r4"],
-      "settings": { "eyebrow": "The WILDWAG difference", "heading": "Less fuss. More fetch.", "us_label": "WILDWAG", "them_label": "Typical treats", "tone": "cream" }
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "eyebrow": "The WILDWAG difference",
+        "heading": "Less fuss. More fetch.",
+        "us_label": "WILDWAG",
+        "them_label": "Typical treats",
+        "tone": "cream"
+      }
     },
     "reviews": {
       "type": "product-reviews",
-      "settings": { "eyebrow": "Tail-wagging proof", "heading": "Loved by the snack committee.", "anchor": "reviews", "tone": "cream" }
+      "settings": {
+        "eyebrow": "Tail-wagging proof",
+        "heading": "Loved by the snack committee.",
+        "anchor": "reviews",
+        "tone": "cream"
+      }
     },
     "ugc": {
       "type": "ugc-grid",
       "blocks": {
-        "u1": { "type": "tile", "settings": {} },
-        "u2": { "type": "tile", "settings": {} },
-        "u3": { "type": "tile", "settings": {} },
-        "u4": { "type": "tile", "settings": {} }
+        "u1": {
+          "type": "tile",
+          "settings": {}
+        },
+        "u2": {
+          "type": "tile",
+          "settings": {}
+        },
+        "u3": {
+          "type": "tile",
+          "settings": {}
+        },
+        "u4": {
+          "type": "tile",
+          "settings": {}
+        }
       },
-      "block_order": ["u1", "u2", "u3", "u4"],
-      "settings": { "eyebrow": "Community tails", "heading": "Spotted out in the wild.", "button_label": "Join the pack", "columns": "4", "new_tab": true, "tone": "cream" }
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4"
+      ],
+      "settings": {
+        "eyebrow": "Community tails",
+        "heading": "Spotted out in the wild.",
+        "button_label": "Join the pack",
+        "columns": "4",
+        "new_tab": true,
+        "tone": "cream"
+      }
     },
     "faq": {
       "type": "faq",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "Are these suitable for puppies?", "answer": "<p>Yes — their little size makes them ideal for puppy training. Always supervise treats and adjust meals accordingly.</p>" } },
-        "q2": { "type": "question", "settings": { "question": "How many treats are in a bag?", "answer": "<p>Each 150g pouch contains approximately 120 training-sized rewards.</p>" } },
-        "q3": { "type": "question", "settings": { "question": "Can I use them every day?", "answer": "<p>Absolutely. Keep treats to no more than 10% of your dog’s daily energy intake.</p>" } },
-        "q4": { "type": "question", "settings": { "question": "Are they made with artificial flavours?", "answer": "<p>No artificial flavours, colours, or unnecessary fillers — just purposeful ingredients.</p>" } },
-        "q5": { "type": "question", "settings": { "question": "What if my dog is not impressed?", "answer": "<p>Our 30-day happiness guarantee means we will make it right.</p>" } }
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Are these suitable for puppies?",
+            "answer": "<p>Yes — their little size makes them ideal for puppy training. Always supervise treats and adjust meals accordingly.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How many treats are in a bag?",
+            "answer": "<p>Each 150g pouch contains approximately 120 training-sized rewards.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use them every day?",
+            "answer": "<p>Absolutely. Keep treats to no more than 10% of your dog’s daily energy intake.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Are they made with artificial flavours?",
+            "answer": "<p>No artificial flavours, colours, or unnecessary fillers — just purposeful ingredients.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What if my dog is not impressed?",
+            "answer": "<p>Our 30-day happiness guarantee means we will make it right.</p>"
+          }
+        }
       },
-      "block_order": ["q1", "q2", "q3", "q4", "q5"],
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
       "settings": {
         "eyebrow": "Good to know",
         "heading": "Frequently fetched questions.",
@@ -108,11 +405,22 @@
     },
     "pairs": {
       "type": "product-recommendations",
-      "settings": { "eyebrow": "Make it a walk in the park", "heading": "Pairs well with play.", "intent": "related", "limit": 4, "tone": "cream" }
+      "settings": {
+        "eyebrow": "Make it a walk in the park",
+        "heading": "Pairs well with play.",
+        "intent": "related",
+        "limit": 4,
+        "tone": "cream"
+      }
     },
     "recent": {
       "type": "recently-viewed",
-      "settings": { "heading": "Recently viewed.", "limit": 4, "show_clear": true, "tone": "cream" }
+      "settings": {
+        "heading": "Recently viewed.",
+        "limit": 4,
+        "show_clear": true,
+        "tone": "cream"
+      }
     },
     "newsletter": {
       "type": "newsletter",
@@ -127,5 +435,16 @@
       }
     }
   },
-  "order": ["main", "trust", "feature", "compare", "reviews", "ugc", "faq", "pairs", "recent", "newsletter"]
+  "order": [
+    "main",
+    "trust",
+    "feature",
+    "compare",
+    "reviews",
+    "ugc",
+    "faq",
+    "pairs",
+    "recent",
+    "newsletter"
+  ]
 }

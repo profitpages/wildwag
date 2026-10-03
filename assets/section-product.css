@@ -51,7 +51,7 @@ product-gallery { display: grid; gap: 14px; min-width: 0; }
 .zoom__list img { width: 100%; max-width: 1400px; margin: 0 auto; border-radius: var(--radius-card); }
 
 /* Buy box */
-.buy-box { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.buy-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; }
 @media (min-width: 990px) { .buy-box--sticky { position: sticky; top: calc(var(--header-h, 76px) + 22px); } }
 .motion-on .buy-box > * { animation: rise .55s var(--ease-out) both; }
 .motion-on .buy-box > :nth-child(2) { animation-delay: .07s; }
@@ -99,6 +99,8 @@ selling-plan-picker { display: grid; gap: 10px; }
 .buy-box__row { display: flex; gap: 12px; align-items: center; }
 .buy-box__add { flex: 1; min-height: 60px; border-radius: 18px; font-size: calc(1rem * var(--body-scale)); }
 .buy-box__add-price { font-weight: 700; }
+/* Very narrow phones: the price in the button would push the row past the screen; it is shown just above. */
+@media (max-width: 359px) { .buy-box__add-price { display: none; } .buy-box__add { min-width: 0; padding-inline: 16px; } }
 .buy-box__dynamic .shopify-payment-button__button { min-height: 48px; border-radius: 16px; overflow: hidden; }
 .buy-box__dynamic .shopify-payment-button__button--unbranded { background: transparent; border: 1.5px solid var(--color-teal); color: var(--color-teal); font-weight: 700; }
 .buy-box__dynamic .shopify-payment-button__button--unbranded:hover:not([disabled]) { background: var(--color-teal); color: var(--color-cream); }

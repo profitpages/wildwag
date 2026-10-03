@@ -23,6 +23,7 @@
     {%- render 'meta-tags' -%}
     {%- render 'css-variables' -%}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'section-addons.css' | asset_url | stylesheet_tag }}
 
     <script>
       document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
@@ -56,6 +57,7 @@
     </script>
     <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
     <script src="{{ 'cart.js' | asset_url }}" type="module"></script>
+    <script src="{{ 'pp-addons.js' | asset_url }}" defer="defer"></script>
     {%- if settings.animations_enabled -%}<script src="{{ 'animations.js' | asset_url }}" type="module"></script>{%- endif -%}
 
     {{ content_for_header }}

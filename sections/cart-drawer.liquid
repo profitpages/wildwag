@@ -12,14 +12,20 @@
 
     {%- if cart.item_count > 0 -%}
       <div class="cart-drawer__body">
-        {%- render 'free-shipping-bar' -%}
+        {%- capture pp_top -%}{%- render 'pp-cart-upsells', part: 'top' -%}{%- endcapture -%}
+        {%- if pp_top != blank -%}{{ pp_top }}{%- else -%}{%- render 'free-shipping-bar' -%}{%- endif -%}
         <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" novalidate>
           <ul class="cart-lines" role="list">
             {%- for item in cart.items -%}{%- render 'cart-line', item: item, index: forloop.index -%}{%- endfor -%}
           </ul>
         </form>
 
-        {%- if settings.cart_upsell -%}
+        {%- capture pp_bottom -%}{%- render 'pp-cart-upsells', part: 'bottom' -%}{%- endcapture -%}
+        {{ pp_bottom }}
+        {%- comment -%} The merchant's own upsell picks replace the theme's upsell rail. {%- endcomment -%}
+        {%- assign show_upsell = settings.cart_upsell -%}
+        {%- if pp_bottom contains 'pp-upsells' -%}{%- assign show_upsell = false -%}{%- endif -%}
+        {%- if show_upsell -%}
           {%- if settings.cart_upsell_products.size > 0 -%}
             {%- render 'cart-upsell', products: settings.cart_upsell_products -%}
           {%- else -%}

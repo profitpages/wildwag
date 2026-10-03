@@ -394,5 +394,27 @@
     "shop": "Start shopping",
     "print": "Print",
     "wallet": "Add to Apple Wallet"
+  },
+  "addons": {
+    "qb_heading": "Stock up the treat jar",
+    "qb_each": "{{ price }} each",
+    "bundle_kicker": "Better together",
+    "bundle_this": "This item",
+    "bundle_save": "Save {{ amount }}",
+    "bundle_total": "Bundle total",
+    "bundle_add": "Add the bundle to cart",
+    "choose_options_for": "Choose options for {{ title }}",
+    "add_title": "Add {{ title }}",
+    "reviews_more": "More reviews",
+    "reward_ship_html": "You're <strong>{{ amount }}</strong> away from free shipping.",
+    "reward_percent_html": "You're <strong>{{ amount }}</strong> away from {{ percent }}% off.",
+    "reward_gift_html": "You're <strong>{{ amount }}</strong> away from a free gift.",
+    "reward_all": "You've unlocked every reward.",
+    "reward_ship_short": "Free shipping",
+    "reward_percent_short": "{{ percent }}% off",
+    "reward_gift_short": "Free gift",
+    "timer_default": "Your cart is saved for {{ time }}",
+    "upsells_heading": "Tails also wag for",
+    "payment_methods": "Payment methods we accept"
   }
 }

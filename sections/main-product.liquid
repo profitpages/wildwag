@@ -218,6 +218,16 @@
               </selling-plan-picker>
             {%- endif -%}
 
+          {%- when 'quantity_breaks' -%}
+            <div class="buy-box__qb" {{ block.shopify_attributes }}>
+              {%- render 'pp-quantity-breaks', product: product, variant: variant, form_id: form_id, heading: b.heading, uid: section.id -%}
+            </div>
+
+          {%- when 'bundle' -%}
+            <div class="buy-box__bundle" {{ block.shopify_attributes }}>
+              {%- render 'pp-bundle', product: product, variant: variant, heading: b.heading -%}
+            </div>
+
           {%- when 'buy_buttons' -%}
             <div class="buy-box__buy" {{ block.shopify_attributes }}>
               {%- form 'product', product, id: form_id, class: 'buy-box__form', data-product-form: '', novalidate: 'novalidate' -%}
@@ -475,6 +485,40 @@
       "name": "t:sections.main_product.blocks.variant_picker.name",
       "limit": 1,
       "settings": []
+    },
+    {
+      "type": "quantity_breaks",
+      "name": "Quantity breaks",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Stock up the treat jar"
+        },
+        {
+          "type": "paragraph",
+          "content": "Shows the tiers you set up in Profit Pages → Bundle Offers → Quantity breaks. Hidden on products without a rule."
+        }
+      ]
+    },
+    {
+      "type": "bundle",
+      "name": "Bought together",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Better together"
+        },
+        {
+          "type": "paragraph",
+          "content": "Shows the bundle you set up in Profit Pages → Bundle Offers → Bought together. Hidden on products without one."
+        }
+      ]
     },
     {
       "type": "subscription",
