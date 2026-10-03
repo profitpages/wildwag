@@ -1,0 +1,26 @@
+{%- comment -%}
+  Star rating from a value (0–5). Reads the standard reviews metafields when given a product as `rated`
+  (not `product`, which would collide with the global product object on product pages).
+  Usage: {% render 'rating-stars', rated: product, show_count: true %}  or  {% render 'rating-stars', value: 4.8 %}
+  Renders nothing when a product has no rating yet (no invented scores).
+{%- endcomment -%}
+{%- liquid
+  assign r_value = value
+  assign r_max = 5
+  assign r_count = blank
+  if rated
+    assign r_value = rated.metafields.reviews.rating.value.rating
+    assign r_max = rated.metafields.reviews.rating.value.scale_max | default: 5
+    assign r_count = rated.metafields.reviews.rating_count.value
+  endif
+-%}
+{%- if r_value != blank and r_value > 0 -%}
+  {%- assign pct = r_value | times: 100.0 | divided_by: r_max | round: 1 -%}
+  {%- assign r_display = r_value | round: 1 -%}
+  <span class="rating{% if class %} {{ class }}{% endif %}">
+    <span class="rating__stars" aria-hidden="true"><span class="rating__fill" style="--pct: {{ pct }}%;"></span></span>
+    <span class="visually-hidden">{{ 'accessibility.rating' | t: rating: r_display, max: r_max }}</span>
+    <span aria-hidden="true">{{ r_display }}</span>
+    {%- if show_count and r_count > 0 -%}<span class="rating__count">({{ 'products.product.reviews_count' | t: count: r_count }})</span>{%- endif -%}
+  </span>
+{%- endif -%}

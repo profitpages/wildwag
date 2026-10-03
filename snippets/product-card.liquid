@@ -1,0 +1,70 @@
+{%- comment -%}
+  Product card — cream card, mint media stage, hover image swap, badges, vendor, metafield rating,
+  price with compare-at + Save %, and a coral 48px quick-add.
+  Usage: {% render 'product-card', card_product: product, index: forloop.index, sizes: '...', heading_tag: 'h3', lazy: true %}
+  `card_product` (not `product`) so the global product on product pages never leaks in.
+  Without a product (onboarding) it renders a placeholder card with `placeholder_title`.
+{%- endcomment -%}
+{%- liquid
+  assign ratio = settings.card_ratio
+  assign card_sizes = sizes | default: '(min-width: 990px) 280px, (min-width: 750px) 33vw, 76vw'
+  assign h = heading_tag | default: 'h3'
+  assign idx = index | default: 1 | minus: 1
+-%}
+{%- if card_product -%}
+  {%- assign product = card_product -%}
+  {%- liquid
+    assign first_image = product.featured_media.preview_image
+    assign second_image = blank
+    if settings.card_show_secondary and product.media.size > 1
+      assign second_image = product.media[1].preview_image
+    endif
+    assign variant = product.selected_or_first_available_variant
+    assign card_id = 'Card-' | append: section.id | append: '-' | append: product.id
+  -%}
+  <article class="card lift card--{{ ratio }}{% if second_image != blank %} card--swap{% endif %}" data-reveal style="--i: {{ idx }};">
+    <div class="card__media media">
+      {%- if first_image -%}
+        {{ first_image | image_url: width: 900 | image_tag: widths: '240, 360, 480, 640, 900', sizes: card_sizes, alt: first_image.alt, loading: 'lazy', class: 'card__img' }}
+        {%- if second_image != blank -%}
+          {{ second_image | image_url: width: 900 | image_tag: widths: '240, 360, 480, 640, 900', sizes: card_sizes, alt: '', loading: 'lazy', class: 'card__img card__img--alt' }}
+        {%- endif -%}
+      {%- else -%}
+        {%- render 'media', placeholder: 'product' -%}
+      {%- endif -%}
+      {%- if settings.card_show_badges -%}{%- render 'badge', product: product, variant: variant -%}{%- endif -%}
+    </div>
+    <div class="card__body">
+      {%- if settings.card_show_vendor -%}<p class="card__vendor">{{ product.vendor | escape }}</p>{%- endif -%}
+      <{{ h }} class="card__title" id="{{ card_id }}"><a class="card__link" href="{{ product.url }}">{{ product.title | escape }}</a></{{ h }}>
+      {%- if settings.card_show_rating -%}{%- render 'rating-stars', rated: product, class: 'card__rating' -%}{%- endif -%}
+      <div class="card__bottom">
+        {%- render 'price', product: product, show_save: true -%}
+        {%- if settings.card_show_quick_add -%}
+          {%- if product.available == false -%}
+            <button class="button button--primary button--sm card__add" type="button" disabled>{{ 'products.product.sold_out' | t }}</button>
+          {%- elsif product.has_only_default_variant and product.requires_selling_plan == false -%}
+            {%- form 'product', product, class: 'card__form', data-product-form: '' -%}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+              <button class="button button--primary button--sm card__add" type="submit" name="add" aria-describedby="{{ card_id }}">
+                <span data-add-label>{{ 'products.product.quick_add' | t }}</span>
+              </button>
+            {%- endform -%}
+          {%- else -%}
+            <button class="button button--primary button--sm card__add" type="button" data-quick-add="{{ product.url }}" aria-haspopup="dialog" aria-describedby="{{ card_id }}">
+              {{ 'products.product.quick_add' | t }}
+            </button>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </article>
+{%- else -%}
+  <article class="card card--{{ ratio }} card--placeholder" data-reveal style="--i: {{ idx }};">
+    <div class="card__media media">{%- render 'media', placeholder: 'product' -%}</div>
+    <div class="card__body">
+      <{{ h }} class="card__title">{% if placeholder_title != blank %}{{ placeholder_title | escape }}{% else %}{{ 'products.product.placeholder_title' | t }}{% endif %}</{{ h }}>
+      <div class="card__bottom"><div class="price"><span class="price__current">{{ 1800 | money }}</span></div></div>
+    </div>
+  </article>
+{%- endif -%}

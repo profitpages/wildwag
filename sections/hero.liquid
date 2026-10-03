@@ -1,0 +1,92 @@
+{%- comment -%}
+  Hero (Canva 03_Hero): eyebrow, H1, copy, coral + ghost CTAs, inline trust points; right-hand art slot
+  (image or looping video, arch / rounded frame). The art loads eagerly with high priority — it's the LCP element.
+{%- endcomment -%}
+{{ 'section-hero.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign trust = s.trust_points | newline_to_br | split: '<br />'
+-%}
+<section class="hero section tone-{{ s.tone }}{% if s.full_height %} hero--tall{% endif %}" aria-labelledby="HeroTitle-{{ section.id }}">
+  <div class="page-width hero__grid hero__grid--{{ s.layout }}">
+    <div class="hero__copy">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow anim-rise" style="--i: 0;">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="h1 hero__title anim-rise" style="--i: 1;" id="HeroTitle-{{ section.id }}">{{ s.heading | escape }}</h1>
+      {%- if s.text != blank -%}<div class="lead hero__text anim-rise" style="--i: 2;">{{ s.text }}</div>{%- endif -%}
+      {%- if s.button_label != blank or s.button_label_2 != blank -%}
+        <div class="button-row hero__actions anim-rise" style="--i: 3;">
+          {%- if s.button_label != blank -%}<a class="button button--primary button--lg" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>{%- endif -%}
+          {%- if s.button_label_2 != blank -%}<a class="button button--ghost button--lg" href="{{ s.button_link_2 | default: '#' }}">{{ s.button_label_2 | escape }}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if s.trust_points != blank -%}
+        <ul class="hero__trust anim-rise" style="--i: 4;" role="list">
+          {%- for point in trust -%}{%- assign p = point | strip -%}{%- if p != blank -%}<li>{{ p | escape }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="hero__art hero__art--{{ s.media_shape }}{% if s.float %} anim-float{% endif %}">
+      <div class="hero__frame media">
+        {%- if s.video != blank -%}
+          {%- render 'media', video: s.video, class: 'hero__media' -%}
+        {%- elsif s.image_mobile != blank and s.image != blank -%}
+          {%- comment -%} Art direction: one <picture>, so only the matching file downloads {%- endcomment -%}
+          <picture>
+            <source media="(max-width: 749px)" srcset="{{ s.image_mobile | image_url: width: 500 }} 500w, {{ s.image_mobile | image_url: width: 750 }} 750w, {{ s.image_mobile | image_url: width: 1000 }} 1000w" sizes="100vw" width="{{ s.image_mobile.width }}" height="{{ s.image_mobile.height }}">
+            {{ s.image | image_url: width: 1800 | image_tag: widths: '600, 800, 1000, 1200, 1500, 1800', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'hero__media' }}
+          </picture>
+        {%- else -%}
+          {%- render 'media', image: s.image, sizes: '(min-width: 990px) 50vw, 100vw', priority: true, class: 'hero__media', placeholder: 'hero', label: 'Hero image' -%}
+        {%- endif -%}
+      </div>
+      {%- if s.callout != blank -%}<p class="hero__callout accent-script">{{ s.callout | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+  {%- if s.scroll_cue != blank -%}<a class="hero__cue desktop-only" href="#MainContent-after-{{ section.id }}">{{ s.scroll_cue | escape }}</a>{%- endif -%}
+  <span id="MainContent-after-{{ section.id }}" class="hero__anchor"></span>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "div",
+  "class": "section-hero",
+  "settings": [
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "For every kind of wag" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Treats, toys & care they’ll wag for." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Thoughtful everyday essentials for the pets who turn ordinary days into little adventures.</p>" },
+    { "type": "text", "id": "button_label", "label": "Primary button label", "default": "Shop for your pet" },
+    { "type": "url", "id": "button_link", "label": "Primary button link" },
+    { "type": "text", "id": "button_label_2", "label": "Secondary button label", "default": "Take the 1-min pet quiz" },
+    { "type": "url", "id": "button_link_2", "label": "Secondary button link" },
+    { "type": "textarea", "id": "trust_points", "label": "Trust points", "default": "4.9★ rating\n20k+ happy pets\nvet-approved", "info": "One per line. Use your real numbers — these are claims shoppers rely on." },
+    { "type": "text", "id": "scroll_cue", "label": "Scroll cue (desktop)", "default": "Scroll for happy tails ↓" },
+    { "type": "header", "content": "Art" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Transparent PNG or a photo, at least 1400px wide." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)" },
+    { "type": "video", "id": "video", "label": "Looping video (optional)", "info": "Replaces the image. Muted, autoplays, loops." },
+    {
+      "type": "select", "id": "media_shape", "label": "Frame",
+      "options": [{ "value": "arch", "label": "Arch" }, { "value": "rounded", "label": "Rounded" }, { "value": "none", "label": "None (transparent art)" }],
+      "default": "arch"
+    },
+    { "type": "checkbox", "id": "float", "label": "Gentle float animation", "default": false },
+    { "type": "text", "id": "callout", "label": "Handwritten callout", "info": "Optional note in the accent script, e.g. “good choices for good dogs”." },
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select", "id": "layout", "label": "Desktop layout",
+      "options": [{ "value": "text-left", "label": "Text left, art right" }, { "value": "text-right", "label": "Art left, text right" }],
+      "default": "text-left"
+    },
+    { "type": "checkbox", "id": "full_height", "label": "Fill the screen height on desktop", "default": true },
+    {
+      "type": "select", "id": "tone", "label": "Background",
+      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }, { "value": "mint", "label": "Mint" }],
+      "default": "cream"
+    }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

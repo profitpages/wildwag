@@ -1,0 +1,31 @@
+/* Hero (Canva 03_Hero) */
+.hero { padding-block: 40px 56px; overflow: clip; }
+.hero__grid { display: grid; gap: 32px; align-items: center; }
+.hero__copy { display: grid; justify-items: start; gap: 18px; }
+.hero__title { max-width: 11.5em; margin: 0; }
+.hero__text { margin: 0; }
+.hero__actions { margin-block: 14px 6px; }
+.hero__trust { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); font-weight: 700; color: var(--heading); }
+.hero__trust li::before { content: '✦'; margin-right: 6px; color: var(--color-apricot); }
+.hero__art { position: relative; width: 100%; max-width: 560px; justify-self: center; }
+.hero__frame { aspect-ratio: 1 / 1; background: transparent; }
+.hero__art--arch .hero__frame { aspect-ratio: 43 / 50; border-radius: 999px 999px var(--radius-panel) var(--radius-panel); background: var(--color-mint); box-shadow: var(--shadow); }
+.hero__art--rounded .hero__frame { border-radius: var(--radius-panel); background: var(--color-mint); box-shadow: var(--shadow); }
+.hero__art--none .hero__frame > img { object-fit: contain; }
+.hero__art--none .placeholder { border-radius: var(--radius-panel); }
+.hero__callout { position: absolute; left: -8px; bottom: 6%; margin: 0; padding: 10px 18px; border-radius: 999px; background: var(--color-cream); box-shadow: var(--shadow-soft); transform: rotate(-5deg); }
+.hero__cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: var(--fs-small); font-weight: 700; color: var(--heading); text-decoration: none; }
+.motion-on .hero__cue { animation: breathe 2.5s ease-in-out infinite; }
+.hero__anchor { position: absolute; bottom: 0; scroll-margin-top: var(--header-h, 80px); }
+@media (max-width: 749px) {
+  .hero { padding-block: 32px 48px; }
+  .hero__actions { display: grid; width: 100%; }
+  .hero__art { max-width: 420px; }
+  .hero__trust { font-size: var(--fs-xs); gap: 6px 14px; }
+}
+@media (min-width: 990px) {
+  .hero__grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .hero__grid--text-right .hero__copy { order: 2; }
+  .hero--tall { min-height: calc(100svh - var(--header-h, 120px)); display: grid; align-items: center; padding-block: 56px; }
+  .hero__art { justify-self: end; }
+}

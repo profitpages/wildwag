@@ -1,0 +1,15 @@
+/* Community grid (Canva 12_InstagramUGC) */
+.ugc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ugc__tile { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 22px; background: var(--color-oat); transition: transform .25s var(--ease); }
+.ugc__tile--alt { background: var(--color-apricot); }
+.ugc__media { position: absolute; inset: 0; background: transparent; }
+.ugc__media .placeholder { background: transparent; }
+.ugc__link { position: absolute; inset: 0; display: block; border-radius: inherit; }
+.ugc__link:focus-visible { outline: 3px solid var(--color-teal); outline-offset: -3px; }
+.ugc__heart { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-cream); color: var(--color-coral); opacity: 0; transition: opacity .2s, transform .25s var(--ease); transform: scale(.7); pointer-events: none; }
+@media (hover: hover) {
+  .ugc__tile:hover { transform: rotate(-2deg) scale(1.04); }
+  .ugc__tile:hover .ugc__heart { opacity: 1; transform: none; }
+}
+.ugc__tile:focus-within .ugc__heart { opacity: 1; transform: none; }
+@media (min-width: 990px) { .ugc { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

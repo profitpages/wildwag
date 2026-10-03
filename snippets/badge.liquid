@@ -1,0 +1,41 @@
+{%- comment -%}
+  Product badges, highest priority first: Sold out › Sale › Low stock › Bestseller › New.
+  Bestseller / New come from product tags "bestseller" and "new" (case-insensitive). Low stock shows when a tracked
+  variant's inventory is at or below Theme settings › Product cards › Low-stock threshold;
+  the custom.low_stock boolean metafield overrides that either way.
+  Usage: {% render 'badge', product: product, variant: variant, limit: 2 %}
+{%- endcomment -%}
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+  assign tags = product.tags | join: ',' | downcase | split: ','
+  assign limit = limit | default: 2
+  assign shown = 0
+  assign low = false
+  if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' and v.inventory_quantity > 0 and v.inventory_quantity <= settings.low_stock_threshold
+    assign low = true
+  endif
+  assign low_mf = product.metafields.custom.low_stock.value
+  if low_mf == true
+    assign low = true
+  elsif low_mf == false
+    assign low = false
+  endif
+-%}
+<span class="badges">
+  {%- unless product.available -%}
+    <span class="badge badge--sold-out">{{ 'products.badges.sold_out' | t }}</span>{%- assign shown = shown | plus: 1 -%}
+  {%- else -%}
+    {%- if product.compare_at_price > product.price and shown < limit -%}
+      <span class="badge badge--sale">{{ 'products.badges.sale' | t }}</span>{%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+    {%- if low and shown < limit -%}
+      <span class="badge badge--low">{{ 'products.badges.low_stock' | t }}</span>{%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+    {%- if tags contains 'bestseller' and shown < limit -%}
+      <span class="badge">{{ 'products.badges.bestseller' | t }}</span>{%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+    {%- if tags contains 'new' and shown < limit -%}
+      <span class="badge badge--new">{{ 'products.badges.new' | t }}</span>
+    {%- endif -%}
+  {%- endunless -%}
+</span>

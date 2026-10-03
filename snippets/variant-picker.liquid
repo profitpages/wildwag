@@ -1,0 +1,34 @@
+{%- comment -%}
+  Variant picker: one fieldset per option, pills (or colour/image swatches when the option has Shopify swatches).
+  Drives the hidden variant id inside the product form `form_id`. Behaviour: assets/variant-picker.js.
+  Usage: {% render 'variant-picker', product: product, form_id: 'ProductForm-x', uid: section.id, update_url: false %}
+{%- endcomment -%}
+{%- unless product.has_only_default_variant -%}
+  <variant-picker class="variant-picker" data-form="{{ form_id }}"{% if update_url %} data-update-url{% endif %}>
+    {%- for option in product.options_with_values -%}
+      {%- assign opt_index = forloop.index0 -%}
+      <fieldset class="option" data-option-index="{{ opt_index }}">
+        <legend class="option__legend">{{ option.name | escape }}: <span data-selected-value>{{ option.selected_value | escape }}</span></legend>
+        <div class="option__values">
+          {%- for value in option.values -%}
+            {%- assign input_id = uid | append: '-' | append: opt_index | append: '-' | append: forloop.index0 -%}
+            <input class="option__input{% unless value.available %} is-unavailable{% endunless %}" type="radio" id="{{ input_id }}" name="{{ uid }}-{{ option.position }}" value="{{ value | escape }}"{% if value.selected %} checked{% endif %}>
+            {%- if value.swatch -%}
+              {%- liquid
+                if value.swatch.image
+                  assign swatch_bg = value.swatch.image | image_url: width: 88 | prepend: 'url(' | append: ')'
+                else
+                  assign swatch_bg = value.swatch.color
+                endif
+              -%}
+              <label class="swatch-pill" for="{{ input_id }}" title="{{ value | escape }}"><span style="--swatch: {{ swatch_bg }};"></span><span class="visually-hidden">{{ value | escape }}</span></label>
+            {%- else -%}
+              <label class="pill" for="{{ input_id }}">{{ value | escape }}</label>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+    <script type="application/json" data-variants>{{ product.variants | json }}</script>
+  </variant-picker>
+{%- endunless -%}

@@ -1,0 +1,60 @@
+{%- comment -%} Trust strip (Canva 04_TrustStrip): mint band of icon + title + line items. {%- endcomment -%}
+{{ 'section-trust.css' | asset_url | stylesheet_tag }}
+<section class="trust tone-{{ section.settings.tone }}">
+  <ul class="page-width trust__grid" role="list" style="--cols: {{ section.blocks.size | at_most: 4 }};" data-reveal-group>
+    {%- for block in section.blocks -%}
+      <li class="trust__item" data-reveal {{ block.shopify_attributes }}>
+        <span class="trust__icon" aria-hidden="true">{% render 'icon', name: block.settings.icon, size: 22 %}</span>
+        <span class="trust__copy">
+          <strong class="trust__title">{{ block.settings.title | escape }}</strong>
+          {%- if block.settings.text != blank -%}<span class="trust__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+        </span>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Trust strip",
+  "tag": "div",
+  "class": "section-trust",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select", "id": "tone", "label": "Background",
+      "options": [{ "value": "mint", "label": "Mint" }, { "value": "oat", "label": "Oat" }, { "value": "cream", "label": "Cream" }],
+      "default": "mint"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item", "name": "Trust point",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "shield-check", "label": "Shield" }, { "value": "leaf", "label": "Leaf" }, { "value": "rotate", "label": "Returns" },
+            { "value": "truck", "label": "Delivery" }, { "value": "heart", "label": "Heart" }, { "value": "stethoscope", "label": "Vet" },
+            { "value": "badge-check", "label": "Badge" }, { "value": "gift", "label": "Gift" }, { "value": "paw", "label": "Paw" }, { "value": "sprout", "label": "Sprout" }
+          ],
+          "default": "shield-check"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Vet-approved" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Made for everyday wellbeing" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust strip",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "shield-check", "title": "Vet-approved", "text": "Made for everyday wellbeing" } },
+        { "type": "item", "settings": { "icon": "leaf", "title": "Natural ingredients", "text": "Thoughtful, simple picks" } },
+        { "type": "item", "settings": { "icon": "rotate", "title": "Free returns", "text": "Easy 30-day happiness promise" } },
+        { "type": "item", "settings": { "icon": "truck", "title": "Fast delivery", "text": "Adventure essentials, pronto" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

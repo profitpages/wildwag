@@ -44,7 +44,12 @@
           added: {{ 'products.product.added' | t | json }},
           soldOut: {{ 'products.product.sold_out' | t | json }},
           unavailable: {{ 'products.product.unavailable' | t | json }},
-          error: {{ 'general.errors.generic' | t | json }}
+          error: {{ 'general.errors.generic' | t | json }},
+          close: {{ 'general.close' | t | json }},
+          quickAdd: {{ 'products.product.quick_add' | t | json }},
+          salePrice: {{ 'products.product.sale_price' | t | json }},
+          regularPrice: {{ 'products.product.regular_price' | t | json }},
+          savePercent: {{ 'products.product.save_percent' | t: percent: '[percent]' | json }}
         }
       };
     </script>

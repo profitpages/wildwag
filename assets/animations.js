@@ -15,8 +15,17 @@ const reveal = (root = document) => {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      en.target.classList.add('is-in');
-      io.unobserve(en.target);
+      const el = en.target;
+      el.classList.add('is-in');
+      io.unobserve(el);
+      // Hand the element back to its own transforms (hover lift etc.) once the reveal has played
+      const done = (ev) => {
+        if (ev.target !== el) return;
+        el.removeEventListener('transitionend', done);
+        el.removeAttribute('data-reveal');
+        el.classList.remove('is-in');
+      };
+      el.addEventListener('transitionend', done);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   els.forEach((el) => io.observe(el));

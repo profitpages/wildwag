@@ -1,0 +1,84 @@
+{%- comment -%}
+  Shop by pet (Canva 05_ShopByPet): heading row + coloured category tiles (image slot, name, arrow chip).
+  Each tile links to its collection; the image falls back to the collection image, then a soft placeholder.
+{%- endcomment -%}
+{{ 'section-shop-by-pet.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section tone-{{ s.tone }}" aria-labelledby="ShopByPet-{{ section.id }}">
+  <div class="page-width">
+    <div class="section-heading" data-reveal>
+      <div class="section-heading__main">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="h2" id="ShopByPet-{{ section.id }}">{{ s.heading | escape }}</h2>
+      </div>
+      {%- if s.text != blank -%}<div class="section-heading__side lead">{{ s.text }}</div>{%- endif -%}
+    </div>
+    <ul class="pets{% if s.mobile_rail %} pets--rail{% endif %}" role="list" style="--cols: {{ section.blocks.size | at_most: 4 }};" data-reveal-group>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign c = b.collection
+          assign title = b.title | default: c.title
+          assign img = b.image | default: c.featured_image
+          assign url = b.link | default: c.url | default: routes.all_products_collection_url
+        -%}
+        <li class="pet lift tone-{{ b.tone }}" data-reveal {{ block.shopify_attributes }}>
+          <div class="pet__media media">
+            {%- render 'media', image: img, sizes: '(min-width: 990px) 280px, 46vw', widths: '240, 360, 480, 640', class: 'pet__img', placeholder: 'pet', label: 'Category image' -%}
+          </div>
+          <div class="pet__foot">
+            <h3 class="pet__name"><a class="pet__link" href="{{ url }}">{% if title != blank %}{{ title | escape }}{% else %}{{ 'sections.shop_by_pet.fallback_title' | t }}{% endif %}</a></h3>
+            <span class="pet__chip" aria-hidden="true">{% render 'icon', name: 'arrow-up-right', size: 20 %}</span>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by pet",
+  "tag": "div",
+  "class": "section-shop-by-pet",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by pet" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "For every wonderfully wild personality." },
+    { "type": "richtext", "id": "text", "label": "Side text", "default": "<p>A little more tail wag in every basket.</p>" },
+    { "type": "checkbox", "id": "mobile_rail", "label": "Swipe row on mobile", "default": false, "info": "Off: a 2-column grid on mobile." },
+    {
+      "type": "select", "id": "tone", "label": "Background",
+      "options": [{ "value": "cream", "label": "Cream" }, { "value": "oat", "label": "Oat" }],
+      "default": "cream"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category", "name": "Pet category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Defaults to the collection title." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Transparent PNG pets look best. Defaults to the collection image." },
+        { "type": "url", "id": "link", "label": "Link override" },
+        {
+          "type": "select", "id": "tone", "label": "Tile colour",
+          "options": [{ "value": "mint", "label": "Mint" }, { "value": "oat", "label": "Oat" }, { "value": "apricot", "label": "Apricot" }, { "value": "teal", "label": "Teal" }],
+          "default": "mint"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by pet",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Dogs", "tone": "mint" } },
+        { "type": "category", "settings": { "title": "Cats", "tone": "oat" } },
+        { "type": "category", "settings": { "title": "Small Pets", "tone": "apricot" } },
+        { "type": "category", "settings": { "title": "Fish & Birds", "tone": "mint" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -264,3 +264,6 @@ input:focus-visible + .pill { outline: 3px solid var(--color-apricot); outline-o
 
 /* Scroll lock while a modal dialog (drawer, search) is open */
 html.is-locked { overflow: hidden; scrollbar-gutter: stable; }
+
+/* In-page anchors clear the sticky header */
+[id] { scroll-margin-top: calc(var(--header-h, 80px) + 16px); }

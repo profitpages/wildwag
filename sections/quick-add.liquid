@@ -1,0 +1,43 @@
+{%- comment -%}
+  Quick-add content, rendered in product context through the Section Rendering API:
+  /products/<handle>?section_id=quick-add  (fetched by assets/quick-add.js into a shared dialog).
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'QuickAddForm-' | append: product.id
+  assign uid = 'qa-' | append: product.id
+  assign media = variant.featured_media | default: product.featured_media
+-%}
+<div class="qa" data-product-scope>
+  <div class="qa__media media">
+    {%- if media -%}
+      {{ media.preview_image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 750px) 420px, 90vw', alt: media.alt, loading: 'eager' }}
+    {%- else -%}
+      {%- render 'media', placeholder: 'product' -%}
+    {%- endif -%}
+  </div>
+  <div class="qa__info">
+    {%- if settings.card_show_badges -%}{%- render 'badge', product: product, variant: variant -%}{%- endif -%}
+    <h2 class="h3 qa__title">{{ product.title | escape }}</h2>
+    {%- render 'rating-stars', rated: product, show_count: true -%}
+    <div class="qa__price" data-price>{%- render 'price', product: product, variant: variant, show_save: true, size: 'lg' -%}</div>
+    {%- render 'variant-picker', product: product, form_id: form_id, uid: uid -%}
+    {%- form 'product', product, id: form_id, class: 'qa__form', data-product-form: '' -%}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      <div class="qa__row">
+        {%- assign qty_id = 'Qty-' | append: uid -%}
+        {%- render 'quantity-stepper', id: qty_id, name: 'quantity', value: 1, min: 1, label: product.title -%}
+        <button class="button button--primary qa__add" type="submit" name="add"{% unless variant.available %} disabled{% endunless %}>
+          <span data-add-label data-default="{{ 'products.product.add_to_cart' | t }}">
+            {%- if variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </span>
+        </button>
+      </div>
+    {%- endform -%}
+    <a class="button button--link qa__more" href="{{ product.url }}">{{ 'products.product.view_details' | t }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Quick add", "settings": [] }
+{% endschema %}

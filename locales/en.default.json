@@ -54,7 +54,8 @@
         "one": "{{ count }} review",
         "other": "{{ count }} reviews"
       },
-      "placeholder_title": "Your product"
+      "placeholder_title": "Your product",
+      "view_details": "View full details"
     },
     "badges": {
       "bestseller": "Bestseller",
@@ -108,6 +109,14 @@
       "country": "Country/region",
       "language": "Language",
       "payment": "Payment methods"
+    },
+    "shop_by_pet": {
+      "fallback_title": "Shop now"
+    },
+    "reviews": {
+      "verified": "Verified buyer",
+      "previous": "Previous review",
+      "next": "Next review"
     }
   },
   "customer": {
