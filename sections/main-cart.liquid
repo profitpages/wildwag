@@ -14,13 +14,15 @@
   {%- if cart.item_count > 0 -%}
     <div class="cart-page__grid">
       <div class="cart-page__main">
-        {%- if s.show_shipping_bar -%}{%- render 'free-shipping-bar' -%}{%- endif -%}
+        {%- capture pp_top -%}{%- render 'pp-cart-upsells', part: 'top' -%}{%- endcapture -%}
+        {%- if pp_top != blank -%}{{ pp_top }}{%- elsif s.show_shipping_bar -%}{%- render 'free-shipping-bar' -%}{%- endif -%}
         <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" novalidate>
           <ul class="cart-lines" role="list">
             {%- for item in cart.items -%}{%- render 'cart-line', item: item, index: forloop.index, size: 'lg', id_prefix: 'Page' -%}{%- endfor -%}
           </ul>
           <noscript><button class="button button--ghost" type="submit" name="update">{{ 'cart.update' | t }}</button></noscript>
         </form>
+        {%- render 'pp-cart-upsells', part: 'bottom' -%}
         {%- if s.show_note -%}
           <div class="cart-page__note">
             <label class="label" for="CartPageNote">{{ 'cart.note' | t }}</label>
