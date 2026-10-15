@@ -7,7 +7,7 @@
   Without a product (onboarding) it renders a placeholder card with `placeholder_title`.
 {%- endcomment -%}
 {%- liquid
-  assign ratio = settings.card_ratio
+  assign ratio = settings.card_ratio | default: 'adapt'
   assign card_sizes = sizes | default: '(min-width: 990px) 280px, (min-width: 750px) 33vw, 76vw'
   assign h = heading_tag | default: 'h3'
 -%}
@@ -22,8 +22,8 @@
     assign variant = product.selected_or_first_available_variant
     assign card_id = 'Card-' | append: section.id | append: '-' | append: product.id
   -%}
-  <article class="card lift card--{{ ratio }}{% if second_image != blank %} card--swap{% endif %}" data-reveal>
-    <div class="card__media media">
+  <article data-image-fit="{{ settings.card_image_fit | default: 'contain' }}" class="card lift card--{{ ratio }}{% if second_image != blank %} card--swap{% endif %}" data-reveal>
+    <div class="card__media media" style="--ratio: {{ first_image.aspect_ratio | default: 1 }}">
       {%- if first_image -%}
         {%- if eager -%}
           {{ first_image | image_url: width: 900 | image_tag: widths: '240, 360, 480, 640, 900', sizes: card_sizes, alt: first_image.alt, loading: 'eager', class: 'card__img' }}
@@ -64,8 +64,8 @@
     </div>
   </article>
 {%- else -%}
-  <article class="card card--{{ ratio }} card--placeholder" data-reveal>
-    <div class="card__media media">{%- render 'media', placeholder: 'product' -%}</div>
+  <article data-image-fit="{{ settings.card_image_fit | default: 'contain' }}" class="card card--{{ ratio }} card--placeholder" data-reveal>
+    <div class="card__media media" style="--ratio: {{ first_image.aspect_ratio | default: 1 }}">{%- render 'media', placeholder: 'product' -%}</div>
     <div class="card__body">
       <{{ h }} class="card__title">{% if placeholder_title != blank %}{{ placeholder_title | escape }}{% else %}{{ 'products.product.placeholder_title' | t }}{% endif %}</{{ h }}>
       <div class="card__bottom"><div class="price"><span class="price__current">{{ 1800 | money }}</span></div></div>

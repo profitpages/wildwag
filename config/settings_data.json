@@ -12,7 +12,8 @@
       "font_source": "bundled",
       "cart_type": "drawer",
       "free_shipping_threshold": 49,
-      "coral_text": "ink"
+      "coral_text": "ink",
+      "cart_reassurance": ""
     }
   }
 }

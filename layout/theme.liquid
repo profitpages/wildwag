@@ -61,7 +61,8 @@
     {%- if settings.animations_enabled -%}<script src="{{ 'animations.js' | asset_url }}" type="module"></script>{%- endif -%}
 
     {{ content_for_header }}
-  </head>
+    {{ 'product-media.css' | asset_url | stylesheet_tag }}
+</head>
 
   <body class="template-{{ template.name | handle }}{% if settings.animations_enabled %} motion-on{% endif %}{% if settings.reveal_on_scroll and settings.animations_enabled %} has-reveal{% endif %}{% if settings.hover_lift %} hover-lift{% endif %}">
     <a class="skip-link visually-hidden-focusable" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>

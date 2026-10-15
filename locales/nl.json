@@ -1,0 +1,423 @@
+{
+  "general": {
+    "meta": {
+      "tagged_with": "Getagd met \"{{ tags }}\"",
+      "page": "Pagina {{ page }}"
+    },
+    "errors": {
+      "generic": "Er is iets misgegaan — probeer het opnieuw."
+    },
+    "home": "Startpagina",
+    "shop_all": "Alles bekijken",
+    "view_all": "Alles bekijken",
+    "close": "Sluiten",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "search": "Zoeken",
+    "account": "Account",
+    "cart": "Winkelwagen",
+    "menu": "Menu",
+    "update": "Bijwerken",
+    "opens_new_window": "Opent in een nieuw venster",
+    "page": "Pagina {{ page }}",
+    "image_placeholder": "Afbeeldingsplaceholder",
+    "product_details": "Productdetails"
+  },
+  "accessibility": {
+    "skip_to_content": "Naar de inhoud",
+    "loading": "Laden",
+    "breadcrumbs": "Broodkruimels",
+    "pagination": "Paginering",
+    "primary_navigation": "Hoofdnavigatie",
+    "mobile_navigation": "Mobiele navigatie",
+    "cart_count": {
+      "one": "{{ count }} artikel in je winkelwagen",
+      "other": "{{ count }} artikelen in je winkelwagen"
+    },
+    "rating": "Beoordeeld met {{ rating }} van {{ max }}",
+    "slide": "Dia {{ index }} van {{ count }}"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Toevoegen aan winkelwagen",
+      "added": "Toegevoegd!",
+      "sold_out": "Uitverkocht",
+      "unavailable": "Niet beschikbaar",
+      "quick_add": "Snel toevoegen",
+      "quick_add_title": "Snel toevoegen: {{ title }}",
+      "choose_options": "Opties kiezen",
+      "save_percent": "Bespaar {{ percent }}%",
+      "regular_price": "Normale prijs",
+      "sale_price": "Uitverkoopprijs",
+      "from_price": "Vanaf {{ price }}",
+      "quantity": "Aantal",
+      "quantity_decrease": "Aantal van {{ product }} verlagen",
+      "quantity_increase": "Aantal van {{ product }} verhogen",
+      "reviews_count": {
+        "one": "{{ count }} review",
+        "other": "{{ count }} reviews"
+      },
+      "placeholder_title": "Je product",
+      "view_details": "Alle details bekijken",
+      "low_stock": "Beperkte voorraad: nog maar {{ count }} op voorraad",
+      "taxes_included": "Inclusief btw.",
+      "taxes_at_checkout": "Btw berekend bij het afrekenen.",
+      "shipping_policy": "Verzendgegevens",
+      "arrives": "Wordt bezorgd tussen {{ start }} en {{ end }}"
+    },
+    "badges": {
+      "bestseller": "Bestseller",
+      "sale": "Uitverkoop",
+      "low_stock": "Beperkte voorraad",
+      "new": "Nieuw",
+      "sold_out": "Uitverkocht"
+    },
+    "gallery": {
+      "label": "Productafbeeldingen",
+      "thumbnails": "Miniaturen van productafbeeldingen",
+      "show": "Afbeelding {{ index }} van {{ count }} weergeven",
+      "zoom": "Afbeelding vergroten",
+      "view_3d": "360°-weergave"
+    },
+    "subscription": {
+      "one_time": "Eenmalige aankoop",
+      "save": "Abonneer en bespaar {{ percent }}%",
+      "frequency": "Bezorg elke"
+    },
+    "reviews": {
+      "based_on": {
+        "one": "Gebaseerd op {{ count }} review",
+        "other": "Gebaseerd op {{ count }} reviews"
+      },
+      "setup_hint": "Voeg het blok van je review-app toe aan deze sectie (Judge.me, Okendo, Loox, Yotpo of Shopify Product Reviews). Klanten zien niets totdat er reviews zijn."
+    }
+  },
+  "newsletter": {
+    "label": "E-mailadres",
+    "placeholder": "Je e-mailadres",
+    "button": "Word lid van de roedel",
+    "success": "Je hoort erbij — je welkomstcadeautje is onderweg!"
+  },
+  "sections": {
+    "style_guide": {
+      "eyebrow": "Stijlbord · overdracht aan ontwikkelaar",
+      "tagline": "dagelijkse avonturen, blijere staarten",
+      "colors": "Kleurtokens",
+      "type": "Typografische schaal",
+      "h1_sample": "Snacks, speeltjes en verzorging waar ze blij van worden.",
+      "h2_sample": "Groot plezier. Kleine rituelen.",
+      "h3_sample": "De blije wandeling in vijf minuten",
+      "body_sample": "Doordachte essentials voor elke dag, voor huisdieren die gewone dagen veranderen in kleine avonturen.",
+      "accent_sample": "honden zijn er dol op",
+      "eyebrow_sample": "Voor elke kwispelstaart",
+      "buttons": "Knoppen",
+      "primary": "Primaire CTA",
+      "disabled": "Uitgeschakeld",
+      "ghost": "Secundair, zonder achtergrond",
+      "teal": "Turquoise actieknop",
+      "cream": "Crème op turquoise",
+      "controls": "Pillen, invoervelden, badges, prijs en beoordeling",
+      "pills": "Maatopties",
+      "surfaces": "Kaarten en accordeons",
+      "card": "Kaart met hoekradius van 24 px",
+      "card_note": "Alleen een subtiele schaduw — geen harde randen.",
+      "accordion": "Accordeon · tik om te openen",
+      "accordion_body": "Native details-element met vloeiende hoogteanimatie waar ondersteund."
+    },
+    "announcement": {
+      "label": "Aankondigingen",
+      "previous": "Vorige aankondiging",
+      "next": "Volgende aankondiging"
+    },
+    "header": {
+      "view_all": "Shop alle {{ title }}"
+    },
+    "footer": {
+      "country": "Land/regio",
+      "language": "Taal",
+      "payment": "Betaalmethoden"
+    },
+    "shop_by_pet": {
+      "fallback_title": "Shop nu"
+    },
+    "reviews": {
+      "verified": "Geverifieerde koper",
+      "previous": "Vorige review",
+      "next": "Volgende review"
+    },
+    "recently_viewed": {
+      "clear": "Wissen"
+    },
+    "video_reviews": {
+      "customer": "klant",
+      "play": "Videoreview van {{ name }} afspelen",
+      "shop": "Shop {{ title }}"
+    },
+    "video": {
+      "play": "Video afspelen: {{ title }}"
+    },
+    "shoppable": {
+      "spot": "Product {{ index }}",
+      "pick": "Kies een product voor deze plek"
+    },
+    "countdown": {
+      "days": "Dagen",
+      "hours": "Uren",
+      "minutes": "Min.",
+      "seconds": "Sec."
+    },
+    "steps": {
+      "step": "Stap {{ index }}"
+    },
+    "featured_product": {
+      "empty": "Kies een product in de thema-editor om het hier uit te lichten."
+    },
+    "logo_list": {
+      "placeholder": "Logo"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Account",
+      "hello": "Hoi {{ name }}!",
+      "logout": "Uitloggen",
+      "back": "Terug naar je account"
+    },
+    "login": {
+      "title": "Inloggen",
+      "submit": "Inloggen",
+      "forgot": "Wachtwoord vergeten?",
+      "new": "Nieuw hier?",
+      "guest_title": "Doorgaan als gast",
+      "guest": "Doorgaan naar de checkout"
+    },
+    "fields": {
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "password_confirm": "Bevestig wachtwoord",
+      "first_name": "Voornaam",
+      "last_name": "Achternaam",
+      "company": "Bedrijf",
+      "address1": "Adres",
+      "address2": "Appartement, suite, enz.",
+      "city": "Plaats",
+      "zip": "Postcode",
+      "country": "Land/regio",
+      "province": "Provincie",
+      "phone": "Telefoon"
+    },
+    "recover": {
+      "title": "Stel je wachtwoord opnieuw in",
+      "text": "We e-mailen je een link om een nieuw wachtwoord in te stellen.",
+      "submit": "Link voor wachtwoordherstel versturen",
+      "success": "Bekijk je inbox — de link voor wachtwoordherstel is onderweg."
+    },
+    "register": {
+      "title": "Een account aanmaken",
+      "submit": "Account aanmaken",
+      "marketing": "Stuur me tips voor huisdierverzorging en als eerste nieuws over nieuwe producten",
+      "have_account": "Heb je al een account?"
+    },
+    "orders": {
+      "title": "Bestelgeschiedenis",
+      "order": "Bestelling",
+      "date": "Datum",
+      "payment": "Betaling",
+      "fulfillment": "Afhandeling",
+      "total": "Totaal",
+      "none": "Nog geen bestellingen — je eerste avontuur wacht op je."
+    },
+    "order": {
+      "title": "Bestelling {{ name }}",
+      "placed_html": "Geplaatst op {{ date }}",
+      "cancelled": "Geannuleerd op {{ date }}",
+      "items": "Artikelen",
+      "product": "Product",
+      "quantity": "Aantal",
+      "fulfilled": "Afgehandeld op {{ date }}",
+      "track": "Zending volgen",
+      "shipping": "Verzending",
+      "billing": "Factuuradres",
+      "shipping_address": "Verzendadres"
+    },
+    "addresses": {
+      "title": "Je adressen",
+      "default": "Standaardadres",
+      "none": "Je hebt nog geen adres opgeslagen.",
+      "view": {
+        "one": "Adres beheren ({{ count }})",
+        "other": "Adressen beheren ({{ count }})"
+      },
+      "add": "Nieuw adres toevoegen",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "save": "Adres opslaan",
+      "make_default": "Instellen als standaardadres",
+      "confirm_delete": "Dit adres verwijderen?"
+    },
+    "activate": {
+      "title": "Je account activeren",
+      "text": "Kies een wachtwoord om je account aan te maken.",
+      "submit": "Account activeren",
+      "decline": "Uitnodiging weigeren"
+    },
+    "reset": {
+      "title": "Kies een nieuw wachtwoord",
+      "text": "Voer een nieuw wachtwoord in voor je account.",
+      "submit": "Wachtwoord opnieuw instellen"
+    }
+  },
+  "cart": {
+    "title": "Je winkelwagen",
+    "note": "Voeg een notitie voor ons toe",
+    "checkout": "Veilig afrekenen",
+    "view_cart": "Winkelwagen bekijken",
+    "continue": "Verder winkelen",
+    "empty": {
+      "title": "Je winkelwagen voelt zich alleen",
+      "text": "Vul hem met snacks, speeltjes en kleine dagelijkse geluksmomentjes.",
+      "cta": "Shop bestsellers",
+      "login_html": "Heb je een account? <a href=\"{{ link }}\">Log in</a> om je opgeslagen winkelwagen te bekijken."
+    },
+    "remove": "Verwijderen",
+    "remove_title": "{{ title }} verwijderen",
+    "upsell": "Past goed bij",
+    "items_subtotal": "Artikelen",
+    "discounts": "Kortingen",
+    "subtotal": "Subtotaal",
+    "taxes_included": "Inclusief belastingen. Verzendkosten worden berekend bij het afrekenen.",
+    "taxes_at_checkout": "Belastingen en verzendkosten worden berekend bij het afrekenen.",
+    "shipping": {
+      "threshold": "Gratis verzending vanaf {{ amount }}",
+      "remaining": "Je hoeft nog maar {{ amount }} te besteden voor gratis verzending",
+      "unlocked": "Je hebt gratis verzending ontgrendeld!",
+      "progress": "Voortgang gratis verzending"
+    },
+    "update": "Winkelwagen bijwerken",
+    "summary": "Besteloverzicht"
+  },
+  "search": {
+    "modal_title": "Zoeken",
+    "placeholder": "Zoek snacks, speeltjes en verzorgingsproducten",
+    "no_results": "Geen resultaten voor “{{ terms }}” — probeer een ander woord.",
+    "suggestions": "Suggesties",
+    "products": "Producten",
+    "more": "Collecties, pagina's en gidsen",
+    "view_all": "Alle resultaten voor ‘{{ terms }}’ bekijken",
+    "title": "Zoeken",
+    "results_for": "Resultaten voor ‘{{ terms }}’",
+    "count": {
+      "one": "{{ count }} resultaat",
+      "other": "{{ count }} resultaten"
+    },
+    "empty_text": "Probeer een ander woord, controleer de spelling of bekijk onze bestsellers.",
+    "type_article": "Verzorgingsgids",
+    "type_page": "Pagina",
+    "load_more": "Meer resultaten laden"
+  },
+  "collections": {
+    "title": "Collecties",
+    "count": {
+      "one": "{{ count }} leuke vondst",
+      "other": "{{ count }} leuke vondsten"
+    },
+    "filter": "Filteren",
+    "sort_by": "Sorteren op",
+    "remove_filter": "Filter verwijderen",
+    "clear_all": "Alles wissen",
+    "apply": "Toepassen",
+    "show_results": {
+      "one": "{{ count }} resultaat weergeven",
+      "other": "{{ count }} resultaten weergeven"
+    },
+    "price_from": "Vanaf",
+    "price_to": "Tot",
+    "load_more": "Meer kwispelplezier laden",
+    "showing": "{{ shown }} van {{ total }} weergegeven",
+    "empty": {
+      "title": "Hier is nog niets",
+      "text": "Deze collectie wordt nog aangevuld. Snuffel ondertussen eens rond bij de rest."
+    },
+    "empty_filtered": {
+      "title": "Geen resultaten met deze filters",
+      "text": "Verwijder een of twee filters — er is nog veel meer om blij van te worden."
+    }
+  },
+  "blogs": {
+    "tags": "Filter op onderwerp",
+    "all": "Alle",
+    "empty": "Nog geen berichten — kom binnenkort terug.",
+    "by": "door {{ author }}",
+    "reading_time": {
+      "one": "{{ count }} min. leestijd",
+      "other": "{{ count }} min. leestijd"
+    },
+    "share": "Delen",
+    "share_email": "Delen via e-mail",
+    "more": "Meer berichten",
+    "back": "Terug naar {{ blog }}",
+    "comments": {
+      "title": {
+        "one": "{{ count }} reactie",
+        "other": "{{ count }} reacties"
+      },
+      "leave": "Een reactie achterlaten",
+      "name": "Naam",
+      "email": "E-mail",
+      "message": "Reactie",
+      "post": "Reactie plaatsen",
+      "moderated": "Bedankt! Je reactie wordt weergegeven zodra deze is goedgekeurd.",
+      "posted": "Bedankt! Je reactie is geplaatst."
+    }
+  },
+  "contact": {
+    "title": "Contactformulier",
+    "name": "Naam",
+    "email": "E-mail",
+    "phone": "Telefoonnummer",
+    "message": "Bericht",
+    "send": "Bericht verzenden",
+    "success": "Bedankt voor je bericht — we nemen binnen één werkdag contact met je op."
+  },
+  "password": {
+    "owner": "Winkeleigenaar? Voer het wachtwoord in",
+    "label": "Wachtwoord",
+    "enter": "Invoeren",
+    "admin_html": "Ben je de winkeleigenaar? <a href=\"{{ link }}\">Log hier in</a>"
+  },
+  "gift_card": {
+    "title": "Je cadeaubon van {{ value }}",
+    "heading": "Hier is je cadeaubon",
+    "initial": "Oorspronkelijke waarde: {{ value }}",
+    "expired": "Verlopen",
+    "disabled": "Uitgeschakeld",
+    "expires": "Verloopt op {{ date }}",
+    "code": "Cadeauboncode",
+    "shop": "Begin met winkelen",
+    "print": "Afdrukken",
+    "wallet": "Toevoegen aan Apple Wallet"
+  },
+  "addons": {
+    "qb_heading": "Vul de voorraadpot met snacks",
+    "qb_each": "{{ price }} per stuk",
+    "bundle_kicker": "Nog leuker samen",
+    "bundle_this": "Dit artikel",
+    "bundle_save": "Bespaar {{ amount }}",
+    "bundle_total": "Bundeltotaal",
+    "bundle_add": "Bundel toevoegen aan winkelwagen",
+    "choose_options_for": "Kies opties voor {{ title }}",
+    "add_title": "{{ title }} toevoegen",
+    "reviews_more": "Meer reviews",
+    "reward_ship_html": "Je hoeft nog maar <strong>{{ amount }}</strong> te besteden voor gratis verzending.",
+    "reward_percent_html": "Je hoeft nog maar <strong>{{ amount }}</strong> te besteden voor {{ percent }}% korting.",
+    "reward_gift_html": "Je hoeft nog maar <strong>{{ amount }}</strong> te besteden voor een gratis cadeau.",
+    "reward_all": "Je hebt alle beloningen ontgrendeld.",
+    "reward_ship_short": "Gratis verzending",
+    "reward_percent_short": "{{ percent }}% korting",
+    "reward_gift_short": "Gratis cadeau",
+    "timer_default": "Je winkelwagen is opgeslagen voor {{ time }}",
+    "upsells_heading": "Ook hier gaan staarten van kwispelen",
+    "payment_methods": "Betaalmethoden die we accepteren",
+    "qb_save": "Bespaar {{ amount }}"
+  }
+}

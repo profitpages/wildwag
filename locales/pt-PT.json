@@ -1,0 +1,423 @@
+{
+  "general": {
+    "meta": {
+      "tagged_with": "Marcado com \"{{ tags }}\"",
+      "page": "Página {{ page }}"
+    },
+    "errors": {
+      "generic": "Algo deu errado — tente novamente."
+    },
+    "home": "Início",
+    "shop_all": "Comprar tudo",
+    "view_all": "Ver tudo",
+    "close": "Fechar",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "search": "Buscar",
+    "account": "Conta",
+    "cart": "Carrinho",
+    "menu": "Menu",
+    "update": "Atualizar",
+    "opens_new_window": "Abre em uma nova janela",
+    "page": "Página {{ page }}",
+    "image_placeholder": "Espaço reservado para imagem",
+    "product_details": "Detalhes do produto"
+  },
+  "accessibility": {
+    "skip_to_content": "Pular para o conteúdo",
+    "loading": "Carregando",
+    "breadcrumbs": "Navegação estrutural",
+    "pagination": "Paginação",
+    "primary_navigation": "Navegação principal",
+    "mobile_navigation": "Navegação para dispositivos móveis",
+    "cart_count": {
+      "one": "{{ count }} item no carrinho",
+      "other": "{{ count }} itens no carrinho"
+    },
+    "rating": "Avaliado em {{ rating }} de {{ max }}",
+    "slide": "Slide {{ index }} de {{ count }}"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Adicionar ao carrinho",
+      "added": "Adicionado!",
+      "sold_out": "Esgotado",
+      "unavailable": "Indisponível",
+      "quick_add": "Adicionar rapidamente",
+      "quick_add_title": "Adicionar {{ title }} rapidamente",
+      "choose_options": "Escolher opções",
+      "save_percent": "Economize {{ percent }}%",
+      "regular_price": "Preço normal",
+      "sale_price": "Preço promocional",
+      "from_price": "A partir de {{ price }}",
+      "quantity": "Quantidade",
+      "quantity_decrease": "Diminuir a quantidade de {{ product }}",
+      "quantity_increase": "Aumentar a quantidade de {{ product }}",
+      "reviews_count": {
+        "one": "{{ count }} avaliação",
+        "other": "{{ count }} avaliações"
+      },
+      "placeholder_title": "Seu produto",
+      "view_details": "Ver todos os detalhes",
+      "low_stock": "Estoque baixo: restam apenas {{ count }}",
+      "taxes_included": "Impostos incluídos.",
+      "taxes_at_checkout": "Impostos calculados no checkout.",
+      "shipping_policy": "Detalhes do frete",
+      "arrives": "Chega entre {{ start }} e {{ end }}"
+    },
+    "badges": {
+      "bestseller": "Mais vendido",
+      "sale": "Promoção",
+      "low_stock": "Estoque baixo",
+      "new": "Novo",
+      "sold_out": "Esgotado"
+    },
+    "gallery": {
+      "label": "Imagens do produto",
+      "thumbnails": "Miniaturas das imagens do produto",
+      "show": "Mostrar imagem {{ index }} de {{ count }}",
+      "zoom": "Ampliar imagem",
+      "view_3d": "Visualização 360°"
+    },
+    "subscription": {
+      "one_time": "Compra única",
+      "save": "Assine e economize {{ percent }}%",
+      "frequency": "Entregar a cada"
+    },
+    "reviews": {
+      "based_on": {
+        "one": "Com base em {{ count }} avaliação",
+        "other": "Com base em {{ count }} avaliações"
+      },
+      "setup_hint": "Adicione o bloco do seu app de avaliações a esta seção (Judge.me, Okendo, Loox, Yotpo ou Shopify Product Reviews). Nada será exibido aos clientes até que haja avaliações."
+    }
+  },
+  "newsletter": {
+    "label": "Endereço de e-mail",
+    "placeholder": "Seu endereço de e-mail",
+    "button": "Faça parte da matilha",
+    "success": "Você faz parte da matilha — seu presente de boas-vindas está a caminho!"
+  },
+  "sections": {
+    "style_guide": {
+      "eyebrow": "Painel de estilo · entrega para desenvolvimento",
+      "tagline": "aventuras de todos os dias, rabos mais felizes",
+      "colors": "Paleta de cores",
+      "type": "Escala tipográfica",
+      "h1_sample": "Petiscos, brinquedos e cuidados que vão fazer o rabo abanar.",
+      "h2_sample": "Alegria em grande. Pequenos rituais.",
+      "h3_sample": "O ritual de cinco minutos para um passeio feliz",
+      "body_sample": "Itens essenciais para o dia a dia, pensados para os pets que transformam dias comuns em pequenas aventuras.",
+      "accent_sample": "os cães adoram estes",
+      "eyebrow_sample": "Para todos os tipos de rabinho",
+      "buttons": "Botões",
+      "primary": "CTA principal",
+      "disabled": "Desativado",
+      "ghost": "Secundário transparente",
+      "teal": "Utilitário verde-azulado",
+      "cream": "Creme sobre verde-azulado",
+      "controls": "Pílulas, campos, selos, preço e avaliação",
+      "pills": "Opções de tamanho",
+      "surfaces": "Cartões e acordeões",
+      "card": "Cartão com cantos de 24 px",
+      "card_note": "Apenas sombra suave — sem bordas marcadas.",
+      "accordion": "Acordeão · toque para abrir",
+      "accordion_body": "Elemento details nativo com animação suave de altura, quando compatível."
+    },
+    "announcement": {
+      "label": "Avisos",
+      "previous": "Aviso anterior",
+      "next": "Próximo aviso"
+    },
+    "header": {
+      "view_all": "Comprar tudo de {{ title }}"
+    },
+    "footer": {
+      "country": "País/região",
+      "language": "Idioma",
+      "payment": "Formas de pagamento"
+    },
+    "shop_by_pet": {
+      "fallback_title": "Compre agora"
+    },
+    "reviews": {
+      "verified": "Comprador verificado",
+      "previous": "Avaliação anterior",
+      "next": "Próxima avaliação"
+    },
+    "recently_viewed": {
+      "clear": "Limpar"
+    },
+    "video_reviews": {
+      "customer": "cliente",
+      "play": "Reproduzir avaliação em vídeo de {{ name }}",
+      "shop": "Comprar {{ title }}"
+    },
+    "video": {
+      "play": "Reproduzir vídeo: {{ title }}"
+    },
+    "shoppable": {
+      "spot": "Produto {{ index }}",
+      "pick": "Escolha um produto para este espaço"
+    },
+    "countdown": {
+      "days": "Dias",
+      "hours": "Horas",
+      "minutes": "Min",
+      "seconds": "Seg"
+    },
+    "steps": {
+      "step": "Etapa {{ index }}"
+    },
+    "featured_product": {
+      "empty": "Escolha um produto no editor de temas para destacá-lo aqui."
+    },
+    "logo_list": {
+      "placeholder": "Logotipo"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Conta",
+      "hello": "Olá, {{ name }}!",
+      "logout": "Sair",
+      "back": "Voltar à sua conta"
+    },
+    "login": {
+      "title": "Entrar",
+      "submit": "Entrar",
+      "forgot": "Esqueceu sua senha?",
+      "new": "É sua primeira vez aqui?",
+      "guest_title": "Continuar como visitante",
+      "guest": "Ir para o checkout"
+    },
+    "fields": {
+      "email": "E-mail",
+      "password": "Senha",
+      "password_confirm": "Confirmar senha",
+      "first_name": "Nome",
+      "last_name": "Sobrenome",
+      "company": "Empresa",
+      "address1": "Endereço",
+      "address2": "Apartamento, sala, etc.",
+      "city": "Cidade",
+      "zip": "CEP",
+      "country": "País/região",
+      "province": "Estado / província",
+      "phone": "Telefone"
+    },
+    "recover": {
+      "title": "Redefina sua senha",
+      "text": "Enviaremos um link para você criar uma nova senha.",
+      "submit": "Enviar link de redefinição",
+      "success": "Confira sua caixa de entrada — o link de redefinição está a caminho."
+    },
+    "register": {
+      "title": "Criar uma conta",
+      "submit": "Criar conta",
+      "marketing": "Receba dicas de cuidados com pets e saiba primeiro sobre as novidades",
+      "have_account": "Já tem uma conta?"
+    },
+    "orders": {
+      "title": "Histórico de pedidos",
+      "order": "Pedido",
+      "date": "Data",
+      "payment": "Pagamento",
+      "fulfillment": "Processamento",
+      "total": "Total",
+      "none": "Você ainda não fez nenhum pedido — sua primeira aventura está esperando."
+    },
+    "order": {
+      "title": "Pedido {{ name }}",
+      "placed_html": "Feito em {{ date }}",
+      "cancelled": "Cancelado em {{ date }}",
+      "items": "Itens",
+      "product": "Produto",
+      "quantity": "Quantidade",
+      "fulfilled": "Processado em {{ date }}",
+      "track": "Rastrear envio",
+      "shipping": "Frete",
+      "billing": "Endereço de cobrança",
+      "shipping_address": "Endereço de entrega"
+    },
+    "addresses": {
+      "title": "Seus endereços",
+      "default": "Endereço padrão",
+      "none": "Você ainda não salvou nenhum endereço.",
+      "view": {
+        "one": "Gerenciar endereço ({{ count }})",
+        "other": "Gerenciar endereços ({{ count }})"
+      },
+      "add": "Adicionar novo endereço",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "save": "Salvar endereço",
+      "make_default": "Definir como endereço padrão",
+      "confirm_delete": "Excluir este endereço?"
+    },
+    "activate": {
+      "title": "Ativar sua conta",
+      "text": "Escolha uma senha para terminar de configurar sua conta.",
+      "submit": "Ativar conta",
+      "decline": "Recusar convite"
+    },
+    "reset": {
+      "title": "Escolha uma nova senha",
+      "text": "Digite uma nova senha para sua conta.",
+      "submit": "Redefinir senha"
+    }
+  },
+  "cart": {
+    "title": "Seu carrinho",
+    "note": "Deixe uma observação para nós",
+    "checkout": "Finalizar compra com segurança",
+    "view_cart": "Ver carrinho",
+    "continue": "Continuar comprando",
+    "empty": {
+      "title": "Seu carrinho está meio solitário",
+      "text": "Encha-o de petiscos, brinquedos e pequenas alegrias para o dia a dia.",
+      "cta": "Compre os mais vendidos",
+      "login_html": "Já tem uma conta? <a href=\"{{ link }}\">Entre</a> para ver seu carrinho salvo."
+    },
+    "remove": "Remover",
+    "remove_title": "Remover {{ title }}",
+    "upsell": "Combina bem com",
+    "items_subtotal": "Itens",
+    "discounts": "Descontos",
+    "subtotal": "Subtotal",
+    "taxes_included": "Impostos incluídos. Frete calculado na finalização da compra.",
+    "taxes_at_checkout": "Impostos e frete calculados na finalização da compra.",
+    "shipping": {
+      "threshold": "Frete grátis acima de {{ amount }}",
+      "remaining": "Faltam {{ amount }} para você ganhar frete grátis",
+      "unlocked": "Você ganhou frete grátis!",
+      "progress": "Progresso para frete grátis"
+    },
+    "update": "Atualizar carrinho",
+    "summary": "Resumo do pedido"
+  },
+  "search": {
+    "modal_title": "Buscar",
+    "placeholder": "Buscar petiscos, brinquedos e cuidados",
+    "no_results": "Nenhum resultado para “{{ terms }}” — tente outra palavra.",
+    "suggestions": "Sugestões",
+    "products": "Produtos",
+    "more": "Coleções, páginas e guias",
+    "view_all": "Ver todos os resultados para “{{ terms }}”",
+    "title": "Buscar",
+    "results_for": "Resultados para “{{ terms }}”",
+    "count": {
+      "one": "{{ count }} resultado",
+      "other": "{{ count }} resultados"
+    },
+    "empty_text": "Tente outra palavra, confira a ortografia ou explore nossos mais vendidos.",
+    "type_article": "Guia de cuidados",
+    "type_page": "Página",
+    "load_more": "Carregar mais resultados"
+  },
+  "collections": {
+    "title": "Coleções",
+    "count": {
+      "one": "{{ count }} achado especial",
+      "other": "{{ count }} achados especiais"
+    },
+    "filter": "Filtrar",
+    "sort_by": "Ordenar por",
+    "remove_filter": "Remover filtro",
+    "clear_all": "Limpar tudo",
+    "apply": "Aplicar",
+    "show_results": {
+      "one": "Mostrar {{ count }} resultado",
+      "other": "Mostrar {{ count }} resultados"
+    },
+    "price_from": "De",
+    "price_to": "Até",
+    "load_more": "Carregar mais favoritos dos pets",
+    "showing": "Exibindo {{ shown }} de {{ total }}",
+    "empty": {
+      "title": "Ainda não há nada por aqui",
+      "text": "Esta coleção ainda está crescendo. Enquanto isso, dê uma olhada em todo o resto."
+    },
+    "empty_filtered": {
+      "title": "Nenhum resultado para esses filtros",
+      "text": "Tente remover um ou dois filtros — há muito mais para descobrir."
+    }
+  },
+  "blogs": {
+    "tags": "Filtrar por assunto",
+    "all": "Todos",
+    "empty": "Ainda não há publicações — volte em breve.",
+    "by": "por {{ author }}",
+    "reading_time": {
+      "one": "Leitura de {{ count }} min",
+      "other": "Leitura de {{ count }} min"
+    },
+    "share": "Compartilhar",
+    "share_email": "Compartilhar por e-mail",
+    "more": "Mais publicações",
+    "back": "Voltar para {{ blog }}",
+    "comments": {
+      "title": {
+        "one": "{{ count }} comentário",
+        "other": "{{ count }} comentários"
+      },
+      "leave": "Deixe um comentário",
+      "name": "Nome",
+      "email": "E-mail",
+      "message": "Comentário",
+      "post": "Publicar comentário",
+      "moderated": "Obrigado! Seu comentário será publicado após a aprovação.",
+      "posted": "Obrigado! Seu comentário já está publicado."
+    }
+  },
+  "contact": {
+    "title": "Formulário de contato",
+    "name": "Nome",
+    "email": "E-mail",
+    "phone": "Número de telefone",
+    "message": "Mensagem",
+    "send": "Enviar mensagem",
+    "success": "Obrigado por entrar em contato — responderemos em até um dia útil."
+  },
+  "password": {
+    "owner": "Proprietário da loja? Digite a senha",
+    "label": "Senha",
+    "enter": "Entrar",
+    "admin_html": "Você é o proprietário da loja? <a href=\"{{ link }}\">Entre aqui</a>"
+  },
+  "gift_card": {
+    "title": "Seu cartão-presente de {{ value }}",
+    "heading": "Aqui está seu cartão-presente",
+    "initial": "Valor original: {{ value }}",
+    "expired": "Expirado",
+    "disabled": "Desativado",
+    "expires": "Vence em {{ date }}",
+    "code": "Código do cartão-presente",
+    "shop": "Começar a comprar",
+    "print": "Imprimir",
+    "wallet": "Adicionar à Apple Wallet"
+  },
+  "addons": {
+    "qb_heading": "Encha o pote de petiscos",
+    "qb_each": "{{ price }} cada",
+    "bundle_kicker": "Ficam ainda melhores juntos",
+    "bundle_this": "Este item",
+    "bundle_save": "Economize {{ amount }}",
+    "bundle_total": "Total do kit",
+    "bundle_add": "Adicionar o kit ao carrinho",
+    "choose_options_for": "Escolher opções para {{ title }}",
+    "add_title": "Adicionar {{ title }}",
+    "reviews_more": "Mais avaliações",
+    "reward_ship_html": "Faltam <strong>{{ amount }}</strong> para você ganhar frete grátis.",
+    "reward_percent_html": "Faltam <strong>{{ amount }}</strong> para você ganhar {{ percent }}% de desconto.",
+    "reward_gift_html": "Faltam <strong>{{ amount }}</strong> para você ganhar um brinde.",
+    "reward_all": "Você desbloqueou todas as recompensas.",
+    "reward_ship_short": "Frete grátis",
+    "reward_percent_short": "{{ percent }}% de desconto",
+    "reward_gift_short": "Brinde",
+    "timer_default": "Seu carrinho ficará salvo por {{ time }}",
+    "upsells_heading": "Estes também fazem sucesso",
+    "payment_methods": "Formas de pagamento aceitas",
+    "qb_save": "Economize {{ amount }}"
+  }
+}

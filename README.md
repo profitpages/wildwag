@@ -178,3 +178,21 @@ Things the Canva files didn't define, or where pages disagreed — chosen as fol
 - Lighthouse couldn't be run against the password-protected dev store; scores in §7 must be confirmed on a published or password-free preview.
 - 3D models, product videos and selling plans weren't exercised on the dev store (no such products yet).
 - Stores on **new customer accounts** use Shopify's hosted account pages; the classic `customers/*` templates only apply to classic accounts.
+
+## Keeping in step with the store builder
+
+The store builder's copy (`store-builder/themes/wildwag/src`) is the live version. It has these, applied there:
+- the hardening passes
+- the theme editor in nine languages (`t:` keys, `locales/*.schema.json`)
+- the add-ons kits in `scripts/theme-addons`, including the product-information blocks: Emoji benefits, Urgency text, Clickable discount, Shipping checkpoints and Quantity selector
+
+This repo was synced from that copy on 2026-10-15.
+
+After changing files here:
+1. Commit, then import the theme: `node scripts/import-theme.mjs wildwag ../wildwag-pet-theme`
+2. Key and translate any new editor labels:
+   - `node scripts/theme-schema-i18n.mjs wildwag`
+   - `railway run node scripts/i18n-translate.mjs schema`
+3. Copy `themes/wildwag/src` back here, so the two stay identical.
+
+Never import an older checkout of this repo: it would undo the fixes made in the app.

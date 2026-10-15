@@ -19,7 +19,9 @@
     "menu": "Menu",
     "update": "Update",
     "opens_new_window": "Opens in a new window",
-    "page": "Page {{ page }}"
+    "page": "Page {{ page }}",
+    "image_placeholder": "Image placeholder",
+    "product_details": "Product details"
   },
   "accessibility": {
     "skip_to_content": "Skip to content",
@@ -415,6 +417,7 @@
     "reward_gift_short": "Free gift",
     "timer_default": "Your cart is saved for {{ time }}",
     "upsells_heading": "Tails also wag for",
-    "payment_methods": "Payment methods we accept"
+    "payment_methods": "Payment methods we accept",
+    "qb_save": "Save {{ amount }}"
   }
 }

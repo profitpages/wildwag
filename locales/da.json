@@ -1,0 +1,423 @@
+{
+  "general": {
+    "meta": {
+      "tagged_with": "Tagget med \"{{ tags }}\"",
+      "page": "Side {{ page }}"
+    },
+    "errors": {
+      "generic": "Noget gik galt — prøv igen."
+    },
+    "home": "Hjem",
+    "shop_all": "Shop alle",
+    "view_all": "Se alle",
+    "close": "Luk",
+    "previous": "Forrige",
+    "next": "Næste",
+    "search": "Søg",
+    "account": "Konto",
+    "cart": "Kurv",
+    "menu": "Menu",
+    "update": "Opdater",
+    "opens_new_window": "Åbnes i et nyt vindue",
+    "page": "Side {{ page }}",
+    "image_placeholder": "Billedpladsholder",
+    "product_details": "Produktoplysninger"
+  },
+  "accessibility": {
+    "skip_to_content": "Gå til indhold",
+    "loading": "Indlæser",
+    "breadcrumbs": "Brødkrummer",
+    "pagination": "Sideinddeling",
+    "primary_navigation": "Primær navigation",
+    "mobile_navigation": "Mobilnavigation",
+    "cart_count": {
+      "one": "{{ count }} vare i kurven",
+      "other": "{{ count }} varer i kurven"
+    },
+    "rating": "Bedømt til {{ rating }} ud af {{ max }}",
+    "slide": "Dias {{ index }} af {{ count }}"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Læg i kurv",
+      "added": "Tilføjet!",
+      "sold_out": "Udsolgt",
+      "unavailable": "Ikke tilgængelig",
+      "quick_add": "Hurtig tilføjelse",
+      "quick_add_title": "Hurtig tilføjelse: {{ title }}",
+      "choose_options": "Vælg muligheder",
+      "save_percent": "Spar {{ percent }}%",
+      "regular_price": "Normalpris",
+      "sale_price": "Udsalgspris",
+      "from_price": "Fra {{ price }}",
+      "quantity": "Antal",
+      "quantity_decrease": "Reducer antal for {{ product }}",
+      "quantity_increase": "Øg antal for {{ product }}",
+      "reviews_count": {
+        "one": "{{ count }} anmeldelse",
+        "other": "{{ count }} anmeldelser"
+      },
+      "placeholder_title": "Dit produkt",
+      "view_details": "Se alle detaljer",
+      "low_stock": "Lav lagerbeholdning: kun {{ count }} tilbage",
+      "taxes_included": "Inklusive skatter.",
+      "taxes_at_checkout": "Skatter beregnes ved betaling.",
+      "shipping_policy": "Leveringsoplysninger",
+      "arrives": "Ankommer {{ start }} – {{ end }}"
+    },
+    "badges": {
+      "bestseller": "Bestseller",
+      "sale": "Udsalg",
+      "low_stock": "Få på lager",
+      "new": "Ny",
+      "sold_out": "Udsolgt"
+    },
+    "gallery": {
+      "label": "Produktbilleder",
+      "thumbnails": "Miniaturer af produktbilleder",
+      "show": "Vis billede {{ index }} af {{ count }}",
+      "zoom": "Zoom ind på billedet",
+      "view_3d": "360°-visning"
+    },
+    "subscription": {
+      "one_time": "Engangskøb",
+      "save": "Abonner og spar {{ percent }}%",
+      "frequency": "Lever hver"
+    },
+    "reviews": {
+      "based_on": {
+        "one": "Baseret på {{ count }} anmeldelse",
+        "other": "Baseret på {{ count }} anmeldelser"
+      },
+      "setup_hint": "Tilføj din anmeldelsesapps blok i denne sektion (Judge.me, Okendo, Loox, Yotpo eller Shopify Product Reviews). Kunderne ser ikke noget, før der er anmeldelser."
+    }
+  },
+  "newsletter": {
+    "label": "E-mailadresse",
+    "placeholder": "Din e-mailadresse",
+    "button": "Bliv en del af flokken",
+    "success": "Du er med i flokken – din velkomstgave er på vej!"
+  },
+  "sections": {
+    "style_guide": {
+      "eyebrow": "Stilguide · overdragelse til udvikler",
+      "tagline": "eventyr i hverdagen, gladere haler",
+      "colors": "Farvetokens",
+      "type": "Typografisk skala",
+      "h1_sample": "Godbidder, legetøj og pleje, der får halen til at logre.",
+      "h2_sample": "Stor glæde. Små ritualer.",
+      "h3_sample": "Fem minutters gåtur, der gør dagen god",
+      "body_sample": "Gennemtænkte hverdagsting til kæledyrene, der forvandler almindelige dage til små eventyr.",
+      "accent_sample": "hunde elsker dem her",
+      "eyebrow_sample": "Til alle slags logrende haler",
+      "buttons": "Knapper",
+      "primary": "Primær CTA",
+      "disabled": "Deaktiveret",
+      "ghost": "Sekundær, uden baggrund",
+      "teal": "Turkis hjælpefunktion",
+      "cream": "Creme på turkis",
+      "controls": "Pilleknapper, inputfelter, badges, pris og bedømmelse",
+      "pills": "Størrelsesmuligheder",
+      "surfaces": "Kort og harmonikaer",
+      "card": "Afrunding på kort: 24 px",
+      "card_note": "Kun blød skygge – ingen markante kanter.",
+      "accordion": "Harmonika · tryk for at åbne",
+      "accordion_body": "Indbygget details-element med jævn højdeanimation, hvor det understøttes."
+    },
+    "announcement": {
+      "label": "Meddelelser",
+      "previous": "Forrige meddelelse",
+      "next": "Næste meddelelse"
+    },
+    "header": {
+      "view_all": "Shop alle {{ title }}"
+    },
+    "footer": {
+      "country": "Land/område",
+      "language": "Sprog",
+      "payment": "Betalingsmetoder"
+    },
+    "shop_by_pet": {
+      "fallback_title": "Shop nu"
+    },
+    "reviews": {
+      "verified": "Bekræftet køber",
+      "previous": "Forrige anmeldelse",
+      "next": "Næste anmeldelse"
+    },
+    "recently_viewed": {
+      "clear": "Ryd"
+    },
+    "video_reviews": {
+      "customer": "kunde",
+      "play": "Afspil videoanmeldelse fra {{ name }}",
+      "shop": "Shop {{ title }}"
+    },
+    "video": {
+      "play": "Afspil video: {{ title }}"
+    },
+    "shoppable": {
+      "spot": "Produkt {{ index }}",
+      "pick": "Vælg et produkt til denne plads"
+    },
+    "countdown": {
+      "days": "Dage",
+      "hours": "Timer",
+      "minutes": "Min.",
+      "seconds": "Sek."
+    },
+    "steps": {
+      "step": "Trin {{ index }}"
+    },
+    "featured_product": {
+      "empty": "Vælg et produkt i temaeditoren, som skal vises her."
+    },
+    "logo_list": {
+      "placeholder": "Logo"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Konto",
+      "hello": "Hej {{ name }}!",
+      "logout": "Log ud",
+      "back": "Tilbage til din konto"
+    },
+    "login": {
+      "title": "Log ind",
+      "submit": "Log ind",
+      "forgot": "Glemt din adgangskode?",
+      "new": "Ny her?",
+      "guest_title": "Fortsæt som gæst",
+      "guest": "Fortsæt til betaling"
+    },
+    "fields": {
+      "email": "E-mail",
+      "password": "Adgangskode",
+      "password_confirm": "Bekræft adgangskode",
+      "first_name": "Fornavn",
+      "last_name": "Efternavn",
+      "company": "Virksomhed",
+      "address1": "Adresse",
+      "address2": "Lejlighed, etage osv.",
+      "city": "By",
+      "zip": "Postnummer",
+      "country": "Land/område",
+      "province": "Region / provins",
+      "phone": "Telefon"
+    },
+    "recover": {
+      "title": "Nulstil din adgangskode",
+      "text": "Vi sender dig et link til at oprette en ny adgangskode.",
+      "submit": "Send link til nulstilling",
+      "success": "Tjek din indbakke — linket til nulstilling er på vej."
+    },
+    "register": {
+      "title": "Opret en konto",
+      "submit": "Opret konto",
+      "marketing": "Send mig tips til kæledyrspleje og besked om nye produkter før alle andre",
+      "have_account": "Har du allerede en konto?"
+    },
+    "orders": {
+      "title": "Ordrehistorik",
+      "order": "Ordre",
+      "date": "Dato",
+      "payment": "Betaling",
+      "fulfillment": "Behandling",
+      "total": "I alt",
+      "none": "Du har ingen ordrer endnu — dit første eventyr venter."
+    },
+    "order": {
+      "title": "Ordre {{ name }}",
+      "placed_html": "Afgivet den {{ date }}",
+      "cancelled": "Annulleret den {{ date }}",
+      "items": "Varer",
+      "product": "Produkt",
+      "quantity": "Antal",
+      "fulfilled": "Behandlet {{ date }}",
+      "track": "Spor forsendelse",
+      "shipping": "Levering",
+      "billing": "Faktureringsadresse",
+      "shipping_address": "Leveringsadresse"
+    },
+    "addresses": {
+      "title": "Dine adresser",
+      "default": "Standardadresse",
+      "none": "Du har ikke gemt nogen adresser endnu.",
+      "view": {
+        "one": "Administrer adresse ({{ count }})",
+        "other": "Administrer adresser ({{ count }})"
+      },
+      "add": "Tilføj en ny adresse",
+      "edit": "Rediger",
+      "delete": "Slet",
+      "save": "Gem adresse",
+      "make_default": "Angiv som standardadresse",
+      "confirm_delete": "Slet denne adresse?"
+    },
+    "activate": {
+      "title": "Aktivér din konto",
+      "text": "Vælg en adgangskode for at færdiggøre opsætningen af din konto.",
+      "submit": "Aktivér konto",
+      "decline": "Afvis invitation"
+    },
+    "reset": {
+      "title": "Vælg en ny adgangskode",
+      "text": "Indtast en ny adgangskode til din konto.",
+      "submit": "Nulstil adgangskode"
+    }
+  },
+  "cart": {
+    "title": "Din kurv",
+    "note": "Skriv en besked til os",
+    "checkout": "Gå sikkert til betaling",
+    "view_cart": "Vis kurv",
+    "continue": "Fortsæt med at handle",
+    "empty": {
+      "title": "Din indkøbskurv føler sig lidt ensom",
+      "text": "Fyld den med godbidder, legetøj og små glæder til hverdag.",
+      "cta": "Køb bestsellere",
+      "login_html": "Har du en konto? <a href=\"{{ link }}\">Log ind</a> for at se din gemte indkøbskurv."
+    },
+    "remove": "Fjern",
+    "remove_title": "Fjern {{ title }}",
+    "upsell": "Passer godt sammen med",
+    "items_subtotal": "Varer",
+    "discounts": "Rabatter",
+    "subtotal": "Subtotal",
+    "taxes_included": "Moms inkluderet. Fragt beregnes ved betaling.",
+    "taxes_at_checkout": "Moms og fragt beregnes ved betaling.",
+    "shipping": {
+      "threshold": "Gratis fragt ved køb over {{ amount }}",
+      "remaining": "Du mangler {{ amount }} for at få gratis fragt",
+      "unlocked": "Du har fået gratis fragt!",
+      "progress": "Fremskridt mod gratis fragt"
+    },
+    "update": "Opdater indkøbskurv",
+    "summary": "Ordreoversigt"
+  },
+  "search": {
+    "modal_title": "Søg",
+    "placeholder": "Søg efter godbidder, legetøj og pleje",
+    "no_results": "Ingen resultater for “{{ terms }}” — prøv et andet ord.",
+    "suggestions": "Forslag",
+    "products": "Produkter",
+    "more": "Kollektioner, sider og guides",
+    "view_all": "Se alle resultater for “{{ terms }}”",
+    "title": "Søg",
+    "results_for": "Resultater for “{{ terms }}”",
+    "count": {
+      "one": "{{ count }} resultat",
+      "other": "{{ count }} resultater"
+    },
+    "empty_text": "Prøv et andet ord, tjek stavningen, eller se vores bestsellere.",
+    "type_article": "Plejevejledning",
+    "type_page": "Side",
+    "load_more": "Indlæs flere resultater"
+  },
+  "collections": {
+    "title": "Kollektioner",
+    "count": {
+      "one": "{{ count }} godt fund",
+      "other": "{{ count }} gode fund"
+    },
+    "filter": "Filter",
+    "sort_by": "Sortér efter",
+    "remove_filter": "Fjern filter",
+    "clear_all": "Ryd alle",
+    "apply": "Anvend",
+    "show_results": {
+      "one": "Vis {{ count }} resultat",
+      "other": "Vis {{ count }} resultater"
+    },
+    "price_from": "Fra",
+    "price_to": "Til",
+    "load_more": "Indlæs flere halelogrer",
+    "showing": "Viser {{ shown }} af {{ total }}",
+    "empty": {
+      "title": "Her er der ikke noget endnu",
+      "text": "Denne kollektion er stadig ved at blive fyldt op. Snus rundt blandt alt det andet imens."
+    },
+    "empty_filtered": {
+      "title": "Ingen resultater med disse filtre",
+      "text": "Prøv at fjerne et par filtre — der er masser mere at logre over."
+    }
+  },
+  "blogs": {
+    "tags": "Filtrer efter emne",
+    "all": "Alle",
+    "empty": "Der er ingen indlæg endnu — kig forbi igen snart.",
+    "by": "af {{ author }}",
+    "reading_time": {
+      "one": "{{ count }} min. læsning",
+      "other": "{{ count }} min. læsning"
+    },
+    "share": "Del",
+    "share_email": "Del via e-mail",
+    "more": "Flere indlæg",
+    "back": "Tilbage til {{ blog }}",
+    "comments": {
+      "title": {
+        "one": "{{ count }} kommentar",
+        "other": "{{ count }} kommentarer"
+      },
+      "leave": "Skriv en kommentar",
+      "name": "Navn",
+      "email": "E-mail",
+      "message": "Kommentar",
+      "post": "Send kommentar",
+      "moderated": "Tak! Din kommentar vises, når den er godkendt.",
+      "posted": "Tak! Din kommentar er nu synlig."
+    }
+  },
+  "contact": {
+    "title": "Kontaktformular",
+    "name": "Navn",
+    "email": "E-mail",
+    "phone": "Telefonnummer",
+    "message": "Besked",
+    "send": "Send besked",
+    "success": "Tak for din besked — vi vender tilbage inden for én hverdag."
+  },
+  "password": {
+    "owner": "Er du butiksejer? Indtast adgangskoden",
+    "label": "Adgangskode",
+    "enter": "Gå ind",
+    "admin_html": "Er du butiksejer? <a href=\"{{ link }}\">Log ind her</a>"
+  },
+  "gift_card": {
+    "title": "Dit gavekort på {{ value }}",
+    "heading": "Her er dit gavekort",
+    "initial": "Oprindelig værdi: {{ value }}",
+    "expired": "Udløbet",
+    "disabled": "Deaktiveret",
+    "expires": "Udløber {{ date }}",
+    "code": "Gavekortkode",
+    "shop": "Begynd at shoppe",
+    "print": "Udskriv",
+    "wallet": "Føj til Apple Wallet"
+  },
+  "addons": {
+    "qb_heading": "Fyld op på godbidder",
+    "qb_each": "{{ price }} pr. stk.",
+    "bundle_kicker": "Endnu bedre sammen",
+    "bundle_this": "Denne vare",
+    "bundle_save": "Spar {{ amount }}",
+    "bundle_total": "Pakkepris i alt",
+    "bundle_add": "Læg pakken i kurven",
+    "choose_options_for": "Vælg muligheder for {{ title }}",
+    "add_title": "Tilføj {{ title }}",
+    "reviews_more": "Flere anmeldelser",
+    "reward_ship_html": "Du mangler <strong>{{ amount }}</strong> for at få gratis fragt.",
+    "reward_percent_html": "Du mangler <strong>{{ amount }}</strong> for at få {{ percent }} % rabat.",
+    "reward_gift_html": "Du mangler <strong>{{ amount }}</strong> for at få en gratis gave.",
+    "reward_all": "Du har låst op for alle belønninger.",
+    "reward_ship_short": "Gratis fragt",
+    "reward_percent_short": "{{ percent }} % rabat",
+    "reward_gift_short": "Gratis gave",
+    "timer_default": "Din indkøbskurv er gemt i {{ time }}",
+    "upsells_heading": "Andre haler logrer også over",
+    "payment_methods": "Betalingsmetoder, vi accepterer",
+    "qb_save": "Spar {{ amount }}"
+  }
+}

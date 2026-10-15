@@ -1,0 +1,3360 @@
+{
+  "sections": {
+    "announcement_bar": {
+      "name": "Barra degli annunci",
+      "settings": {
+        "mode": {
+          "label": "Stile",
+          "options__1": {
+            "label": "Testo scorrevole"
+          },
+          "options__2": {
+            "label": "Messaggi a rotazione"
+          },
+          "options__3": {
+            "label": "Messaggio singolo"
+          }
+        },
+        "speed": {
+          "label": "Durata del ciclo scorrevole"
+        },
+        "interval": {
+          "label": "Ruota ogni"
+        },
+        "uppercase": {
+          "label": "Testo maiuscolo"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Verde petrolio"
+          },
+          "options__2": {
+            "label": "Albicocca"
+          },
+          "options__3": {
+            "label": "Menta"
+          },
+          "options__4": {
+            "label": "Avena"
+          }
+        }
+      },
+      "blocks": {
+        "message": {
+          "name": "Messaggio",
+          "settings": {
+            "text": {
+              "label": "Testo"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "icon": {
+              "label": "Icona",
+              "options__1": {
+                "label": "Nessuna"
+              },
+              "options__2": {
+                "label": "Scintilla"
+              },
+              "options__3": {
+                "label": "Zampa"
+              },
+              "options__4": {
+                "label": "Consegna"
+              },
+              "options__5": {
+                "label": "Regalo"
+              },
+              "options__6": {
+                "label": "Cuore"
+              },
+              "options__7": {
+                "label": "Foglia"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Barra degli annunci"
+      }
+    },
+    "brand_story": {
+      "name": "Storia del brand",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "benefits": {
+          "label": "Vantaggi",
+          "info": "Uno per riga."
+        },
+        "list_icon": {
+          "label": "Punto elenco",
+          "options__1": {
+            "label": "Scintilla"
+          },
+          "options__2": {
+            "label": "Spunta"
+          }
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante"
+        },
+        "header__1": {
+          "content": "Grafica"
+        },
+        "image": {
+          "label": "Immagine",
+          "info": "Un PNG trasparente del prodotto è adatto al piedistallo."
+        },
+        "video": {
+          "label": "Video in loop (facoltativo)"
+        },
+        "media_style": {
+          "label": "Stile immagine",
+          "options__1": {
+            "label": "Scontornata (senza cornice)"
+          },
+          "options__2": {
+            "label": "Foto arrotondata"
+          }
+        },
+        "pedestal": {
+          "label": "Mostra piedistallo"
+        },
+        "motion": {
+          "label": "Movimento immagine",
+          "options__1": {
+            "label": "Nessuna"
+          },
+          "options__2": {
+            "label": "Fluttuante"
+          },
+          "options__3": {
+            "label": "Oscillazione delicata"
+          }
+        },
+        "header__2": {
+          "content": "Layout"
+        },
+        "layout": {
+          "label": "Layout desktop",
+          "options__1": {
+            "label": "Grafica a sinistra"
+          },
+          "options__2": {
+            "label": "Grafica a destra"
+          }
+        },
+        "tone": {
+          "label": "Colore del pannello",
+          "options__1": {
+            "label": "Verde petrolio"
+          },
+          "options__2": {
+            "label": "Menta"
+          },
+          "options__3": {
+            "label": "Avena"
+          },
+          "options__4": {
+            "label": "Albicocca"
+          }
+        }
+      },
+      "presets": {
+        "name": "Storia del brand"
+      }
+    },
+    "card_product": {
+      "name": "Scheda prodotto"
+    },
+    "care_guides": {
+      "name": "Guide alla cura",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante",
+          "info": "Per impostazione predefinita, usa il blog."
+        },
+        "blog": {
+          "label": "Blog"
+        },
+        "count": {
+          "label": "Articoli da mostrare"
+        },
+        "show_excerpt": {
+          "label": "Mostra estratto"
+        },
+        "show_date": {
+          "label": "Mostra data"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          }
+        }
+      },
+      "presets": {
+        "name": "Guide alla cura"
+      }
+    },
+    "cart_drawer": {
+      "name": "Carrello laterale"
+    },
+    "cart_icon_bubble": {
+      "name": "Cart count"
+    },
+    "cart_upsell": {
+      "name": "Upsell nel carrello"
+    },
+    "comparison_table": {
+      "name": "Tabella comparativa",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "us_label": {
+          "label": "La tua colonna"
+        },
+        "them_label": {
+          "label": "Colonna di confronto"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          }
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Riga",
+          "settings": {
+            "feature": {
+              "label": "Caratteristica"
+            },
+            "us": {
+              "label": "Il tuo"
+            },
+            "them": {
+              "label": "Loro"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Tabella comparativa"
+      }
+    },
+    "contact_form": {
+      "name": "Modulo di contatto",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        }
+      },
+      "presets": {
+        "name": "Modulo di contatto"
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "note": {
+          "label": "Nota scritta a mano"
+        },
+        "note_link": {
+          "label": "Link della nota"
+        },
+        "open_first": {
+          "label": "Apri la prima domanda"
+        },
+        "schema": {
+          "label": "Aggiungi dati strutturati FAQ per i motori di ricerca",
+          "info": "Disattiva se un'altra FAQ nella stessa pagina li include già."
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Menta"
+          }
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Domanda",
+          "settings": {
+            "question": {
+              "label": "Domanda"
+            },
+            "answer": {
+              "label": "Risposta"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "FAQ"
+      }
+    },
+    "feature_panel": {
+      "name": "Pannello in evidenza",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "image": {
+          "label": "Immagine"
+        },
+        "use_product_image": {
+          "label": "Nelle pagine prodotto, se vuoto usa l'immagine del prodotto"
+        },
+        "float": {
+          "label": "Animazione fluttuante delicata"
+        },
+        "facts_title": {
+          "label": "Titolo della scheda con informazioni"
+        },
+        "use_metafield": {
+          "label": "Se disponibile, usa il metafield custom.nutrition del prodotto",
+          "info": "Testo su più righe, una coppia «Etichetta: valore» per riga."
+        },
+        "tone": {
+          "label": "Colore del pannello",
+          "options__1": {
+            "label": "Verde petrolio"
+          },
+          "options__2": {
+            "label": "Menta"
+          },
+          "options__3": {
+            "label": "Avena"
+          }
+        }
+      },
+      "blocks": {
+        "benefit": {
+          "name": "Vantaggio",
+          "settings": {
+            "icon": {
+              "label": "Icona",
+              "options__1": {
+                "label": "Pesce"
+              },
+              "options__2": {
+                "label": "Senza cereali"
+              },
+              "options__3": {
+                "label": "Obiettivo"
+              },
+              "options__4": {
+                "label": "Foglia"
+              },
+              "options__5": {
+                "label": "Cuore"
+              },
+              "options__6": {
+                "label": "Scudo"
+              },
+              "options__7": {
+                "label": "Germoglio"
+              },
+              "options__8": {
+                "label": "Osso"
+              },
+              "options__9": {
+                "label": "Zampa"
+              }
+            },
+            "title": {
+              "label": "Titolo"
+            },
+            "text": {
+              "label": "Testo"
+            }
+          }
+        },
+        "fact": {
+          "name": "Riga informativa",
+          "settings": {
+            "label": {
+              "label": "Etichetta"
+            },
+            "value": {
+              "label": "Valore"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Pannello in evidenza"
+      }
+    },
+    "featured_collection": {
+      "name": "Collezione in evidenza",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante",
+          "info": "Per impostazione predefinita, usa la collezione."
+        },
+        "collection": {
+          "label": "Collezione"
+        },
+        "products_to_show": {
+          "label": "Prodotti da mostrare"
+        },
+        "columns": {
+          "label": "Colonne su desktop",
+          "options__1": {
+            "label": "3"
+          },
+          "options__2": {
+            "label": "4"
+          }
+        },
+        "mobile_layout": {
+          "label": "Layout mobile",
+          "options__1": {
+            "label": "Riga scorrevole (1,3 schede)"
+          },
+          "options__2": {
+            "label": "Griglia a 2 colonne"
+          }
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Avena"
+          },
+          "options__2": {
+            "label": "Crema"
+          },
+          "options__3": {
+            "label": "Menta"
+          }
+        }
+      },
+      "presets": {
+        "name": "Collezione in evidenza"
+      }
+    },
+    "footer": {
+      "name": "Piè di pagina",
+      "settings": {
+        "tagline": {
+          "label": "Slogan"
+        },
+        "show_social": {
+          "label": "Mostra le icone social sotto lo slogan",
+          "info": "Aggiungi link in Impostazioni tema › Social media."
+        },
+        "signoff": {
+          "label": "Firma scritta a mano"
+        },
+        "show_payment": {
+          "label": "Mostra icone dei metodi di pagamento"
+        },
+        "show_policies": {
+          "label": "Mostra link alle informative"
+        },
+        "show_localization": {
+          "label": "Mostra i selettori di paese / lingua"
+        }
+      },
+      "blocks": {
+        "menu": {
+          "name": "Elenco link",
+          "settings": {
+            "heading": {
+              "label": "Titolo"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        },
+        "social": {
+          "name": "Link social",
+          "settings": {
+            "heading": {
+              "label": "Titolo"
+            }
+          }
+        },
+        "text": {
+          "name": "Testo",
+          "settings": {
+            "heading": {
+              "label": "Titolo"
+            },
+            "text": {
+              "label": "Testo"
+            }
+          }
+        },
+        "newsletter": {
+          "name": "Newsletter",
+          "settings": {
+            "heading": {
+              "label": "Titolo"
+            },
+            "button_label": {
+              "label": "Testo del pulsante"
+            }
+          }
+        }
+      }
+    },
+    "free_shipping": {
+      "name": "Free-shipping bar"
+    },
+    "header": {
+      "name": "Intestazione",
+      "settings": {
+        "menu": {
+          "label": "Menu",
+          "info": "I link nidificati diventano menu a discesa; un terzo livello diventa un mega menu."
+        },
+        "logo_position": {
+          "label": "Layout desktop",
+          "options__1": {
+            "label": "Logo a sinistra, menu al centro (homepage)"
+          },
+          "options__2": {
+            "label": "Menu a sinistra, logo al centro"
+          }
+        },
+        "sticky": {
+          "label": "Header fisso"
+        },
+        "show_search": {
+          "label": "Mostra ricerca"
+        },
+        "show_account": {
+          "label": "Mostra account"
+        },
+        "drawer_note": {
+          "label": "Nota del menu mobile"
+        }
+      },
+      "blocks": {
+        "promo": {
+          "name": "Promozione menu mega",
+          "settings": {
+            "menu_item": {
+              "label": "Mostra nella voce di menu",
+              "info": "Inserisci il titolo del menu di primo livello esattamente."
+            },
+            "image": {
+              "label": "Immagine"
+            },
+            "kicker": {
+              "label": "Sopratitolo"
+            },
+            "heading": {
+              "label": "Titolo"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      }
+    },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "header__1": {
+          "content": "Testo"
+        },
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "button_label": {
+          "label": "Etichetta pulsante principale"
+        },
+        "button_link": {
+          "label": "Link pulsante principale"
+        },
+        "button_label_2": {
+          "label": "Etichetta pulsante secondario"
+        },
+        "button_link_2": {
+          "label": "Link pulsante secondario"
+        },
+        "trust_points": {
+          "label": "Punti di fiducia",
+          "info": "Uno per riga. Usa dati reali: i clienti si affidano a queste affermazioni."
+        },
+        "scroll_cue": {
+          "label": "Invito a scorrere (desktop)"
+        },
+        "header__2": {
+          "content": "Grafica"
+        },
+        "image": {
+          "label": "Immagine",
+          "info": "PNG trasparente o foto, larga almeno 1400 px."
+        },
+        "image_mobile": {
+          "label": "Immagine per dispositivi mobili (facoltativa)"
+        },
+        "video": {
+          "label": "Video in loop (facoltativo)",
+          "info": "Sostituisce l'immagine. Senza audio, riproduzione automatica e in loop."
+        },
+        "media_shape": {
+          "label": "Cornice",
+          "options__1": {
+            "label": "Arco"
+          },
+          "options__2": {
+            "label": "Arrotondata"
+          },
+          "options__3": {
+            "label": "Nessuna (grafica trasparente)"
+          }
+        },
+        "float": {
+          "label": "Animazione fluttuante delicata"
+        },
+        "callout": {
+          "label": "Nota scritta a mano",
+          "info": "Nota facoltativa nel carattere decorativo, ad es. «scelte buone per cani buoni»."
+        },
+        "header__3": {
+          "content": "Layout"
+        },
+        "layout": {
+          "label": "Layout desktop",
+          "options__1": {
+            "label": "Testo a sinistra, grafica a destra"
+          },
+          "options__2": {
+            "label": "Grafica a sinistra, testo a destra"
+          }
+        },
+        "full_height": {
+          "label": "Adatta all'altezza dello schermo su desktop"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Menta"
+          }
+        }
+      },
+      "presets": {
+        "name": "Hero"
+      }
+    },
+    "main_404": {
+      "name": "Pagina 404",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "image": {
+          "label": "Immagine"
+        }
+      }
+    },
+    "main_account": {
+      "name": "Account cliente"
+    },
+    "main_activate_account": {
+      "name": "Attiva account"
+    },
+    "main_addresses": {
+      "name": "Indirizzi cliente"
+    },
+    "main_article": {
+      "name": "Articolo del blog",
+      "settings": {
+        "show_image": {
+          "label": "Mostra immagine in evidenza"
+        },
+        "show_author": {
+          "label": "Mostra autore"
+        },
+        "show_reading_time": {
+          "label": "Mostra tempo di lettura"
+        },
+        "show_share": {
+          "label": "Mostra pulsanti di condivisione"
+        }
+      }
+    },
+    "main_blog": {
+      "name": "Articoli del blog",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "intro": {
+          "label": "Introduzione"
+        },
+        "per_page": {
+          "label": "Articoli per pagina"
+        },
+        "show_tags": {
+          "label": "Mostra filtro per tag"
+        },
+        "show_excerpt": {
+          "label": "Mostra estratto"
+        },
+        "show_author": {
+          "label": "Mostra autore"
+        }
+      }
+    },
+    "main_cart": {
+      "name": "Carrello",
+      "settings": {
+        "show_shipping_bar": {
+          "label": "Mostra avanzamento della spedizione gratuita"
+        },
+        "show_note": {
+          "label": "Mostra nota dell'ordine"
+        },
+        "show_accelerated": {
+          "label": "Mostra pulsanti di pagamento accelerato"
+        },
+        "show_payment": {
+          "label": "Mostra icone dei metodi di pagamento"
+        }
+      }
+    },
+    "main_collection_banner": {
+      "name": "Banner collezione",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Mostra breadcrumb"
+        },
+        "callout": {
+          "label": "Nota scritta a mano",
+          "info": "Il metafield custom.callout della collezione lo sostituisce. Il metafield custom.headline sostituisce il titolo."
+        },
+        "show_description": {
+          "label": "Mostra descrizione della collezione"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante",
+          "info": "Per impostazione predefinita, usa la griglia prodotti qui sotto."
+        },
+        "header__1": {
+          "content": "Immagine"
+        },
+        "show_image": {
+          "label": "Mostra immagine"
+        },
+        "image_source": {
+          "label": "Origine immagine",
+          "options__1": {
+            "label": "Immagine della collezione"
+          },
+          "options__2": {
+            "label": "Immagine qui sotto"
+          }
+        },
+        "fallback_image": {
+          "label": "Immagine",
+          "info": "Usata se la collezione non ha un'immagine o sempre se selezionata sopra."
+        },
+        "media_style": {
+          "label": "Stile immagine",
+          "options__1": {
+            "label": "Scontornata (senza cornice)"
+          },
+          "options__2": {
+            "label": "Foto arrotondata"
+          }
+        },
+        "float": {
+          "label": "Animazione fluttuante delicata"
+        }
+      }
+    },
+    "main_collection_product_grid": {
+      "name": "Griglia prodotti",
+      "settings": {
+        "per_page": {
+          "label": "Prodotti per pagina"
+        },
+        "columns": {
+          "label": "Colonne su desktop",
+          "options__1": {
+            "label": "3"
+          },
+          "options__2": {
+            "label": "4"
+          }
+        },
+        "pagination": {
+          "label": "Impaginazione",
+          "options__1": {
+            "label": "Pulsante Carica altro"
+          },
+          "options__2": {
+            "label": "Numeri di pagina"
+          }
+        },
+        "sticky_toolbar": {
+          "label": "Barra degli strumenti fissa"
+        },
+        "header__1": {
+          "content": "Filtri e ordinamento"
+        },
+        "enable_filtering": {
+          "label": "Attiva i filtri",
+          "info": "Configura i filtri con l'app Shopify Search & Discovery."
+        },
+        "enable_sorting": {
+          "label": "Attiva l'ordinamento"
+        },
+        "open_filters": {
+          "label": "Gruppi di filtri aperti per impostazione predefinita"
+        },
+        "quick_filter": {
+          "label": "Filtro rapido: nome del filtro",
+          "info": "Mostra i valori di quel filtro come chip selezionabili con un tocco sotto la barra degli strumenti. Deve corrispondere a un nome filtro in Search & Discovery."
+        },
+        "quick_all_label": {
+          "label": "Etichetta chip «Tutti»",
+          "info": "Per impostazione predefinita, usa il titolo della collezione."
+        }
+      },
+      "blocks": {
+        "promo": {
+          "name": "Nota in linea",
+          "settings": {
+            "text": {
+              "label": "Testo"
+            },
+            "link_label": {
+              "label": "Testo del link"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "position": {
+              "label": "Mostra dopo il prodotto"
+            }
+          }
+        }
+      }
+    },
+    "main_list_collections": {
+      "name": "Elenco di collezioni"
+    },
+    "main_login": {
+      "name": "Accesso cliente"
+    },
+    "main_order": {
+      "name": "Ordine cliente"
+    },
+    "main_page": {
+      "name": "Pagina",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Mostra breadcrumb"
+        }
+      }
+    },
+    "main_password": {
+      "name": "Password page",
+      "settings": {
+        "callout": {
+          "label": "Nota scritta a mano"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "show_newsletter": {
+          "label": "Mostra iscrizione email"
+        }
+      }
+    },
+    "main_product": {
+      "name": "Informazioni sul prodotto",
+      "settings": {
+        "show_breadcrumbs": {
+          "label": "Mostra breadcrumb"
+        },
+        "header__1": {
+          "content": "Galleria"
+        },
+        "enable_zoom": {
+          "label": "Clicca per ingrandire"
+        },
+        "show_badge": {
+          "label": "Mostra badge sull'immagine"
+        },
+        "show_caption": {
+          "label": "Mostra descrizione dell'immagine sotto la galleria",
+          "info": "Usa il testo alternativo di ogni immagine."
+        },
+        "video_loop": {
+          "label": "Riproduci i video in loop"
+        },
+        "video_muted": {
+          "label": "Avvia i video senza audio"
+        },
+        "header__2": {
+          "content": "Riquadro acquisto"
+        },
+        "sticky_buy_box": {
+          "label": "Mantieni visibile il riquadro acquisto su desktop"
+        },
+        "sticky_atc": {
+          "label": "Barra Aggiungi al carrello fissa su mobile"
+        }
+      },
+      "blocks": {
+        "rating": {
+          "name": "Valutazione",
+          "settings": {
+            "reviews_anchor": {
+              "label": "Collegamento alla sezione con ID"
+            },
+            "paragraph__1": {
+              "content": "Mostra i metafield reviews.rating e reviews.rating_count inseriti dalle app di recensioni."
+            }
+          }
+        },
+        "title": {
+          "name": "Titolo"
+        },
+        "text": {
+          "name": "Testo",
+          "settings": {
+            "text": {
+              "label": "Testo",
+              "info": "Lascia vuoto per usare il metafield custom.subtitle del prodotto (stile sottotitolo) o custom.callout (stile richiamo)."
+            },
+            "style": {
+              "label": "Stile",
+              "options__1": {
+                "label": "Sottotitolo"
+              },
+              "options__2": {
+                "label": "Nota scritta a mano"
+              },
+              "options__3": {
+                "label": "Corpo del testo"
+              },
+              "options__4": {
+                "label": "Occhiello"
+              }
+            }
+          }
+        },
+        "inventory": {
+          "name": "Avviso scorte limitate",
+          "settings": {
+            "paragraph__1": {
+              "content": "Mostra «Scorte limitate: ne restano solo N» quando le scorte sono pari o inferiori alla soglia in Impostazioni tema › Schede prodotto."
+            }
+          }
+        },
+        "price": {
+          "name": "Prezzo",
+          "settings": {
+            "show_tax_note": {
+              "label": "Mostra nota su tasse e spedizione"
+            }
+          }
+        },
+        "variant_picker": {
+          "name": "Selettore di varianti"
+        },
+        "subscription": {
+          "name": "Abbonati e risparmia",
+          "settings": {
+            "note": {
+              "label": "Nota"
+            },
+            "default_subscribe": {
+              "label": "Preseleziona l'abbonamento"
+            },
+            "paragraph__1": {
+              "content": "Compare solo nei prodotti con un piano di vendita (ad es. tramite un'app di abbonamento)."
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Pulsanti di acquisto",
+          "settings": {
+            "show_quantity": {
+              "label": "Mostra quantità"
+            },
+            "price_in_button": {
+              "label": "Mostra il prezzo nel pulsante"
+            },
+            "show_dynamic_checkout": {
+              "label": "Mostra i pulsanti di checkout dinamico",
+              "info": "Shop Pay, Apple Pay e metodi simili, se attivati nelle impostazioni di pagamento."
+            },
+            "added_message": {
+              "label": "Messaggio dopo l'aggiunta"
+            }
+          }
+        },
+        "delivery": {
+          "name": "Stima di consegna",
+          "settings": {
+            "text": {
+              "label": "Testo"
+            },
+            "min_days": {
+              "label": "Arriva in almeno (giorni)",
+              "info": "Imposta entrambi i valori sopra 0 per mostrare le date calcolate invece del testo."
+            },
+            "max_days": {
+              "label": "Arriva in massimo (giorni)"
+            },
+            "skip_weekends": {
+              "label": "Conta solo i giorni lavorativi"
+            }
+          }
+        },
+        "shipping_bar": {
+          "name": "Free-shipping progress",
+          "settings": {
+            "paragraph__1": {
+              "content": "Usa la soglia in Impostazioni tema › Carrello e si aggiorna quando cambia il carrello."
+            }
+          }
+        },
+        "trust": {
+          "name": "Icone di fiducia",
+          "settings": {
+            "icon_1": {
+              "label": "Icona 1",
+              "options__1": {
+                "label": "Veterinario"
+              },
+              "options__2": {
+                "label": "Foglia"
+              },
+              "options__3": {
+                "label": "Scudo"
+              },
+              "options__4": {
+                "label": "Resi"
+              },
+              "options__5": {
+                "label": "Consegna"
+              },
+              "options__6": {
+                "label": "Cura"
+              },
+              "options__7": {
+                "label": "Badge"
+              }
+            },
+            "label_1": {
+              "label": "Etichetta 1"
+            },
+            "icon_2": {
+              "label": "Icona 2",
+              "options__1": {
+                "label": "Veterinario"
+              },
+              "options__2": {
+                "label": "Foglia"
+              },
+              "options__3": {
+                "label": "Scudo"
+              },
+              "options__4": {
+                "label": "Resi"
+              },
+              "options__5": {
+                "label": "Consegna"
+              },
+              "options__6": {
+                "label": "Cura"
+              },
+              "options__7": {
+                "label": "Badge"
+              }
+            },
+            "label_2": {
+              "label": "Etichetta 2"
+            },
+            "icon_3": {
+              "label": "Icona 3",
+              "options__1": {
+                "label": "Veterinario"
+              },
+              "options__2": {
+                "label": "Foglia"
+              },
+              "options__3": {
+                "label": "Scudo"
+              },
+              "options__4": {
+                "label": "Resi"
+              },
+              "options__5": {
+                "label": "Consegna"
+              },
+              "options__6": {
+                "label": "Cura"
+              },
+              "options__7": {
+                "label": "Badge"
+              }
+            },
+            "label_3": {
+              "label": "Etichetta 3"
+            },
+            "icon_4": {
+              "label": "Icona 4",
+              "options__1": {
+                "label": "Veterinario"
+              },
+              "options__2": {
+                "label": "Foglia"
+              },
+              "options__3": {
+                "label": "Scudo"
+              },
+              "options__4": {
+                "label": "Resi"
+              },
+              "options__5": {
+                "label": "Consegna"
+              },
+              "options__6": {
+                "label": "Cura"
+              },
+              "options__7": {
+                "label": "Badge"
+              }
+            },
+            "label_4": {
+              "label": "Etichetta 4"
+            }
+          }
+        },
+        "accordion": {
+          "name": "Fisarmonica",
+          "settings": {
+            "heading": {
+              "label": "Titolo"
+            },
+            "icon": {
+              "label": "Icona",
+              "options__1": {
+                "label": "Nessuna"
+              },
+              "options__2": {
+                "label": "Foglia"
+              },
+              "options__3": {
+                "label": "Zampa"
+              },
+              "options__4": {
+                "label": "Consegna"
+              },
+              "options__5": {
+                "label": "Cuore"
+              },
+              "options__6": {
+                "label": "Scudo"
+              },
+              "options__7": {
+                "label": "Germoglio"
+              }
+            },
+            "source": {
+              "label": "Contenuto",
+              "options__1": {
+                "label": "Testo sotto"
+              },
+              "options__2": {
+                "label": "Descrizione del prodotto"
+              },
+              "options__3": {
+                "label": "Metafield del prodotto"
+              }
+            },
+            "content": {
+              "label": "Testo",
+              "info": "Puoi anche collegare qui un metafield con il pulsante delle origini dinamiche."
+            },
+            "metafield": {
+              "label": "Metafield (namespace.key)",
+              "info": "Ad es. custom.ingredients — usato quando Contenuto è «Metafield del prodotto». Nascosto se vuoto."
+            },
+            "open": {
+              "label": "Apri per impostazione predefinita"
+            }
+          }
+        },
+        "custom_liquid": {
+          "name": "Liquid personalizzato",
+          "settings": {
+            "custom_liquid": {
+              "label": "Liquid"
+            }
+          }
+        }
+      }
+    },
+    "main_register": {
+      "name": "Registrazione cliente"
+    },
+    "main_reset_password": {
+      "name": "Reimposta password"
+    },
+    "main_search": {
+      "name": "Risultati di ricerca",
+      "settings": {
+        "per_page": {
+          "label": "Risultati per pagina"
+        },
+        "pagination": {
+          "label": "Impaginazione",
+          "options__1": {
+            "label": "Pulsante Carica altro"
+          },
+          "options__2": {
+            "label": "Numeri di pagina"
+          }
+        },
+        "enable_filtering": {
+          "label": "Attiva i filtri"
+        },
+        "enable_sorting": {
+          "label": "Attiva l'ordinamento"
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "success": {
+          "label": "Messaggio di conferma",
+          "info": "Per impostazione predefinita, viene usato il testo del file della lingua del theme."
+        },
+        "fine_print": {
+          "label": "Nota in piccolo",
+          "info": "Ad es. come viene applicato lo sconto o nota sulla disiscrizione."
+        },
+        "image": {
+          "label": "Immagine"
+        },
+        "media_style": {
+          "label": "Stile immagine",
+          "options__1": {
+            "label": "Scontornata (senza cornice)"
+          },
+          "options__2": {
+            "label": "Foto arrotondata"
+          }
+        },
+        "float": {
+          "label": "Animazione fluttuante delicata"
+        },
+        "tone": {
+          "label": "Colore del pannello",
+          "options__1": {
+            "label": "Verde petrolio"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Menta"
+          },
+          "options__4": {
+            "label": "Albicocca"
+          }
+        }
+      },
+      "presets": {
+        "name": "Newsletter"
+      }
+    },
+    "product_recommendations": {
+      "name": "Consigli sui prodotti",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "intent": {
+          "label": "Tipo di consiglio",
+          "options__1": {
+            "label": "Correlati (automatici)"
+          },
+          "options__2": {
+            "label": "Complementari (impostati in Search & Discovery)"
+          }
+        },
+        "limit": {
+          "label": "Prodotti da mostrare"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          }
+        }
+      },
+      "presets": {
+        "name": "Consigli sui prodotti"
+      }
+    },
+    "product_reviews": {
+      "name": "Recensioni prodotto",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "note": {
+          "label": "Nota scritta a mano sotto il punteggio"
+        },
+        "anchor": {
+          "label": "Nome ancora",
+          "info": "Il link alla valutazione in cima alla pagina rimanda qui."
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          }
+        }
+      },
+      "presets": {
+        "name": "Recensioni prodotto"
+      }
+    },
+    "quick_add": {
+      "name": "Aggiunta rapida"
+    },
+    "quiz_teaser": {
+      "name": "Anteprima del quiz",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante",
+          "info": "URL della pagina del quiz o della relativa app."
+        },
+        "note": {
+          "label": "Nota scritta a mano",
+          "info": "Riga facoltativa con carattere decorativo."
+        },
+        "anchor": {
+          "label": "Nome ancora",
+          "info": "Collega a questa sezione da qualsiasi punto con #pet-quiz."
+        },
+        "image": {
+          "label": "Immagine"
+        },
+        "media_style": {
+          "label": "Stile immagine",
+          "options__1": {
+            "label": "Scontornata (senza cornice)"
+          },
+          "options__2": {
+            "label": "Foto arrotondata"
+          }
+        },
+        "drift": {
+          "label": "Animazione delicata"
+        }
+      },
+      "presets": {
+        "name": "Anteprima del quiz"
+      }
+    },
+    "recently_viewed": {
+      "name": "Visti di recente",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        },
+        "limit": {
+          "label": "Prodotti da mostrare"
+        },
+        "show_clear": {
+          "label": "Mostra il link «Cancella»"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          }
+        }
+      },
+      "presets": {
+        "name": "Visti di recente"
+      }
+    },
+    "reviews_carousel": {
+      "name": "Carosello di recensioni",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "side_label": {
+          "label": "Etichetta del pannello laterale"
+        },
+        "side_text": {
+          "label": "Testo del pannello laterale"
+        },
+        "autoplay": {
+          "label": "Rotazione automatica",
+          "info": "Si interrompe al passaggio del mouse e quando riceve il focus; disattivata se il movimento ridotto è attivo."
+        },
+        "interval": {
+          "label": "Ruota ogni"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Avena"
+          },
+          "options__2": {
+            "label": "Crema"
+          },
+          "options__3": {
+            "label": "Menta"
+          }
+        }
+      },
+      "blocks": {
+        "review": {
+          "name": "Recensione",
+          "settings": {
+            "quote": {
+              "label": "Citazione",
+              "info": "Pubblica solo recensioni autentiche che hai il permesso di usare."
+            },
+            "name": {
+              "label": "Nome del recensore"
+            },
+            "rating": {
+              "label": "Stelle"
+            },
+            "verified": {
+              "label": "Acquirente verificato"
+            },
+            "product": {
+              "label": "Prodotto recensito"
+            },
+            "portrait": {
+              "label": "Ritratto (facoltativo)"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Carosello di recensioni"
+      }
+    },
+    "shop_by_pet": {
+      "name": "Acquista per animale",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Testo laterale"
+        },
+        "mobile_rail": {
+          "label": "Scorri la riga su mobile",
+          "info": "Disattivato: griglia a 2 colonne su mobile."
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          }
+        }
+      },
+      "blocks": {
+        "category": {
+          "name": "Categoria animale",
+          "settings": {
+            "collection": {
+              "label": "Collezione"
+            },
+            "title": {
+              "label": "Titolo",
+              "info": "Per impostazione predefinita, usa il titolo della collezione."
+            },
+            "image": {
+              "label": "Immagine",
+              "info": "Le immagini PNG trasparenti degli animali rendono meglio. Per impostazione predefinita, usa l'immagine della collezione."
+            },
+            "link": {
+              "label": "Sostituzione link"
+            },
+            "tone": {
+              "label": "Colore riquadro",
+              "options__1": {
+                "label": "Menta"
+              },
+              "options__2": {
+                "label": "Avena"
+              },
+              "options__3": {
+                "label": "Albicocca"
+              },
+              "options__4": {
+                "label": "Verde petrolio"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Acquista per animale"
+      }
+    },
+    "style_guide": {
+      "name": "Guida di stile",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Menta"
+          }
+        }
+      },
+      "presets": {
+        "name": "Guida di stile"
+      }
+    },
+    "subscribe_banner": {
+      "name": "Banner abbonamento",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante",
+          "info": "Collegalo a un prodotto o a una collezione in abbonamento."
+        },
+        "image": {
+          "label": "Immagine"
+        },
+        "media_style": {
+          "label": "Stile immagine",
+          "options__1": {
+            "label": "Scontornata (senza cornice)"
+          },
+          "options__2": {
+            "label": "Foto arrotondata"
+          }
+        },
+        "tilt": {
+          "label": "Inclinazione giocosa"
+        },
+        "float": {
+          "label": "Animazione fluttuante delicata"
+        },
+        "tone": {
+          "label": "Colore del pannello",
+          "options__1": {
+            "label": "Albicocca"
+          },
+          "options__2": {
+            "label": "Menta"
+          },
+          "options__3": {
+            "label": "Avena"
+          },
+          "options__4": {
+            "label": "Verde petrolio"
+          }
+        }
+      },
+      "presets": {
+        "name": "Banner abbonamento"
+      }
+    },
+    "trust_strip": {
+      "name": "Barra di fiducia",
+      "settings": {
+        "style": {
+          "label": "Stile",
+          "options__1": {
+            "label": "Riquadri con icone e testo"
+          },
+          "options__2": {
+            "label": "Nastro compatto"
+          }
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Menta"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Crema"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Punto di fiducia",
+          "settings": {
+            "icon": {
+              "label": "Icona",
+              "options__1": {
+                "label": "Scudo"
+              },
+              "options__2": {
+                "label": "Foglia"
+              },
+              "options__3": {
+                "label": "Resi"
+              },
+              "options__4": {
+                "label": "Consegna"
+              },
+              "options__5": {
+                "label": "Cuore"
+              },
+              "options__6": {
+                "label": "Cura"
+              },
+              "options__7": {
+                "label": "Veterinario"
+              },
+              "options__8": {
+                "label": "Badge"
+              },
+              "options__9": {
+                "label": "Regalo"
+              },
+              "options__10": {
+                "label": "Zampa"
+              },
+              "options__11": {
+                "label": "Germoglio"
+              }
+            },
+            "title": {
+              "label": "Titolo"
+            },
+            "text": {
+              "label": "Testo"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Barra di fiducia"
+      }
+    },
+    "ugc_grid": {
+      "name": "Griglia community",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante",
+          "info": "Per impostazione predefinita, usa il link Instagram nelle Impostazioni tema."
+        },
+        "columns": {
+          "label": "Colonne su desktop",
+          "options__1": {
+            "label": "4"
+          },
+          "options__2": {
+            "label": "6"
+          }
+        },
+        "new_tab": {
+          "label": "Apri i link in una nuova scheda"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Menta"
+          },
+          "options__2": {
+            "label": "Crema"
+          },
+          "options__3": {
+            "label": "Avena"
+          }
+        }
+      },
+      "blocks": {
+        "tile": {
+          "name": "Foto",
+          "settings": {
+            "image": {
+              "label": "Immagine",
+              "info": "Pubblica solo foto per cui hai il permesso del proprietario."
+            },
+            "alt": {
+              "label": "Descrizione (testo alternativo)"
+            },
+            "caption": {
+              "label": "Tag della didascalia",
+              "info": "Ad es. @handle · giornata al parco"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Griglia community"
+      }
+    },
+    "countdown_banner": {
+      "name": "Countdown banner",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "end_date": {
+          "label": "Data di fine",
+          "info": "Formato AAAA-MM-GG."
+        },
+        "end_time": {
+          "label": "Ora di fine",
+          "info": "Formato 24 ore HH:MM, nel fuso orario del cliente."
+        },
+        "ended": {
+          "label": "Quando il conto alla rovescia termina",
+          "options__1": {
+            "label": "Mostra un messaggio"
+          },
+          "options__2": {
+            "label": "Nascondi la sezione"
+          }
+        },
+        "ended_message": {
+          "label": "Messaggio finale"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante"
+        },
+        "image": {
+          "label": "Immagine"
+        },
+        "float": {
+          "label": "Animazione fluttuante delicata"
+        },
+        "tone": {
+          "label": "Colore del pannello",
+          "options__1": {
+            "label": "Albicocca"
+          },
+          "options__2": {
+            "label": "Verde petrolio"
+          },
+          "options__3": {
+            "label": "Menta"
+          },
+          "options__4": {
+            "label": "Avena"
+          }
+        }
+      },
+      "presets": {
+        "name": "Countdown banner"
+      }
+    },
+    "expert_quote": {
+      "name": "Citazione dell'esperto",
+      "settings": {
+        "image": {
+          "label": "Ritratto"
+        },
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "quote": {
+          "label": "Citazione",
+          "info": "Cita solo persone reali e con il loro permesso."
+        },
+        "signature": {
+          "label": "Firma scritta a mano"
+        },
+        "name": {
+          "label": "Nome"
+        },
+        "role": {
+          "label": "Ruolo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Menta"
+          },
+          "options__2": {
+            "label": "Crema"
+          },
+          "options__3": {
+            "label": "Avena"
+          },
+          "options__4": {
+            "label": "Verde petrolio"
+          }
+        }
+      },
+      "presets": {
+        "name": "Citazione dell'esperto"
+      }
+    },
+    "featured_product": {
+      "name": "Prodotto in evidenza",
+      "settings": {
+        "product": {
+          "label": "Prodotto"
+        },
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "show_description": {
+          "label": "Mostra descrizione breve"
+        },
+        "description_words": {
+          "label": "Lunghezza descrizione (parole)"
+        },
+        "layout": {
+          "label": "Layout desktop",
+          "options__1": {
+            "label": "Immagine a sinistra"
+          },
+          "options__2": {
+            "label": "Immagine a destra"
+          }
+        },
+        "panel_tone": {
+          "label": "Colore del pannello",
+          "options__1": {
+            "label": "Avena"
+          },
+          "options__2": {
+            "label": "Menta"
+          },
+          "options__3": {
+            "label": "Crema"
+          }
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          }
+        }
+      },
+      "presets": {
+        "name": "Prodotto in evidenza"
+      }
+    },
+    "logo_list": {
+      "name": "Elenco loghi",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        },
+        "mono": {
+          "label": "Mostra i loghi in un solo colore"
+        },
+        "marquee": {
+          "label": "Scorrimento lento",
+          "info": "Statico per i visitatori che preferiscono il movimento ridotto."
+        },
+        "speed": {
+          "label": "Durata del ciclo di scorrimento"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Menta"
+          }
+        }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Logo",
+          "settings": {
+            "image": {
+              "label": "Logo",
+              "info": "PNG trasparente o SVG, largo circa 320 px."
+            },
+            "name": {
+              "label": "Nome (testo alternativo)"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Elenco loghi"
+      }
+    },
+    "multicolumn": {
+      "name": "Più colonne",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Introduzione"
+        },
+        "columns": {
+          "label": "Colonne su desktop",
+          "options__1": {
+            "label": "2"
+          },
+          "options__2": {
+            "label": "3"
+          },
+          "options__3": {
+            "label": "4"
+          }
+        },
+        "style": {
+          "label": "Stile",
+          "options__1": {
+            "label": "Schede delicate"
+          },
+          "options__2": {
+            "label": "Semplice"
+          }
+        },
+        "align": {
+          "label": "Allineamento",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Centro"
+          }
+        },
+        "image_ratio": {
+          "label": "Forma dell'immagine",
+          "options__1": {
+            "label": "Orizzontale"
+          },
+          "options__2": {
+            "label": "Quadrato"
+          },
+          "options__3": {
+            "label": "Ritratto"
+          }
+        },
+        "mobile_rail": {
+          "label": "Scorri la riga su mobile"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Menta"
+          },
+          "options__4": {
+            "label": "Verde petrolio"
+          }
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Colonna",
+          "settings": {
+            "icon": {
+              "label": "Icona",
+              "options__1": {
+                "label": "Nessuna"
+              },
+              "options__2": {
+                "label": "Zampa"
+              },
+              "options__3": {
+                "label": "Cuore"
+              },
+              "options__4": {
+                "label": "Foglia"
+              },
+              "options__5": {
+                "label": "Veterinario"
+              },
+              "options__6": {
+                "label": "Consegna"
+              },
+              "options__7": {
+                "label": "Abbonamento"
+              },
+              "options__8": {
+                "label": "Regalo"
+              },
+              "options__9": {
+                "label": "Scudo"
+              },
+              "options__10": {
+                "label": "Osso"
+              },
+              "options__11": {
+                "label": "Sorriso"
+              },
+              "options__12": {
+                "label": "Scintilla"
+              }
+            },
+            "image": {
+              "label": "Immagine",
+              "info": "Sostituisce l'icona."
+            },
+            "title": {
+              "label": "Titolo"
+            },
+            "text": {
+              "label": "Testo"
+            },
+            "link_label": {
+              "label": "Testo del link"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Più colonne"
+      }
+    },
+    "multirow": {
+      "name": "Multiriga",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "first_image": {
+          "label": "Posizione della prima immagine",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Destra"
+          }
+        },
+        "alternate": {
+          "label": "Lati alternati"
+        },
+        "image_style": {
+          "label": "Stile immagine",
+          "options__1": {
+            "label": "Foto arrotondata"
+          },
+          "options__2": {
+            "label": "Scontornata (senza cornice)"
+          },
+          "options__3": {
+            "label": "Arco"
+          }
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          }
+        }
+      },
+      "blocks": {
+        "row": {
+          "name": "Riga",
+          "settings": {
+            "image": {
+              "label": "Immagine"
+            },
+            "video": {
+              "label": "Video in loop (facoltativo)"
+            },
+            "float": {
+              "label": "Animazione fluttuante delicata"
+            },
+            "eyebrow": {
+              "label": "Occhiello"
+            },
+            "title": {
+              "label": "Titolo"
+            },
+            "text": {
+              "label": "Testo"
+            },
+            "accent": {
+              "label": "Nota scritta a mano"
+            },
+            "button_label": {
+              "label": "Testo del pulsante"
+            },
+            "button_link": {
+              "label": "Link del pulsante"
+            },
+            "tone": {
+              "label": "Colore del pannello",
+              "options__1": {
+                "label": "Nessuno (sfondo della sezione)"
+              },
+              "options__2": {
+                "label": "Menta"
+              },
+              "options__3": {
+                "label": "Avena"
+              },
+              "options__4": {
+                "label": "Albicocca"
+              },
+              "options__5": {
+                "label": "Verde petrolio"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Multiriga"
+      }
+    },
+    "promo_tiles": {
+      "name": "Riquadri promozionali",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          }
+        }
+      },
+      "blocks": {
+        "tile": {
+          "name": "Riquadro",
+          "settings": {
+            "image": {
+              "label": "Immagine",
+              "info": "Le immagini PNG trasparenti dei prodotti rendono meglio."
+            },
+            "float": {
+              "label": "Animazione fluttuante delicata"
+            },
+            "eyebrow": {
+              "label": "Occhiello"
+            },
+            "title": {
+              "label": "Titolo"
+            },
+            "text": {
+              "label": "Testo"
+            },
+            "button_label": {
+              "label": "Testo del pulsante"
+            },
+            "link": {
+              "label": "Link",
+              "info": "È possibile fare clic su tutto il riquadro."
+            },
+            "tone": {
+              "label": "Colore riquadro",
+              "options__1": {
+                "label": "Menta"
+              },
+              "options__2": {
+                "label": "Albicocca"
+              },
+              "options__3": {
+                "label": "Verde petrolio"
+              },
+              "options__4": {
+                "label": "Avena"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Riquadri promozionali"
+      }
+    },
+    "rich_text": {
+      "name": "Testo formattato",
+      "settings": {
+        "align": {
+          "label": "Allineamento",
+          "options__1": {
+            "label": "Centro"
+          },
+          "options__2": {
+            "label": "Sinistra"
+          }
+        },
+        "width": {
+          "label": "Larghezza",
+          "options__1": {
+            "label": "Stretto"
+          },
+          "options__2": {
+            "label": "Largo"
+          }
+        },
+        "panel": {
+          "label": "Mostra su un pannello colorato"
+        },
+        "panel_tone": {
+          "label": "Colore del pannello",
+          "options__1": {
+            "label": "Menta"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Albicocca"
+          },
+          "options__4": {
+            "label": "Verde petrolio"
+          }
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Menta"
+          },
+          "options__4": {
+            "label": "Verde petrolio"
+          }
+        }
+      },
+      "blocks": {
+        "eyebrow": {
+          "name": "Occhiello",
+          "settings": {
+            "text": {
+              "label": "Testo"
+            }
+          }
+        },
+        "heading": {
+          "name": "Titolo",
+          "settings": {
+            "heading": {
+              "label": "Titolo"
+            },
+            "size": {
+              "label": "Dimensione",
+              "options__1": {
+                "label": "Media"
+              },
+              "options__2": {
+                "label": "Grande"
+              }
+            }
+          }
+        },
+        "text": {
+          "name": "Testo",
+          "settings": {
+            "text": {
+              "label": "Testo"
+            }
+          }
+        },
+        "accent": {
+          "name": "Nota scritta a mano",
+          "settings": {
+            "text": {
+              "label": "Testo"
+            }
+          }
+        },
+        "buttons": {
+          "name": "Pulsanti",
+          "settings": {
+            "label_1": {
+              "label": "Etichetta del primo pulsante"
+            },
+            "link_1": {
+              "label": "Link del primo pulsante"
+            },
+            "label_2": {
+              "label": "Etichetta del secondo pulsante"
+            },
+            "link_2": {
+              "label": "Link del secondo pulsante"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Testo formattato"
+      }
+    },
+    "scrolling_text": {
+      "name": "Testo scorrevole",
+      "settings": {
+        "size": {
+          "label": "Dimensione testo",
+          "options__1": {
+            "label": "Media"
+          },
+          "options__2": {
+            "label": "Grande"
+          }
+        },
+        "icon": {
+          "label": "Separatore",
+          "options__1": {
+            "label": "Zampa"
+          },
+          "options__2": {
+            "label": "Scintilla"
+          },
+          "options__3": {
+            "label": "Cuore"
+          },
+          "options__4": {
+            "label": "Osso"
+          },
+          "options__5": {
+            "label": "Nessuna"
+          }
+        },
+        "speed": {
+          "label": "Durata del ciclo"
+        },
+        "direction": {
+          "label": "Direzione",
+          "options__1": {
+            "label": "Sinistra"
+          },
+          "options__2": {
+            "label": "Destra"
+          }
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Albicocca"
+          },
+          "options__2": {
+            "label": "Verde petrolio"
+          },
+          "options__3": {
+            "label": "Menta"
+          },
+          "options__4": {
+            "label": "Avena"
+          }
+        }
+      },
+      "blocks": {
+        "phrase": {
+          "name": "Frase",
+          "settings": {
+            "text": {
+              "label": "Testo"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Testo scorrevole"
+      }
+    },
+    "shoppable_image": {
+      "name": "Immagine acquistabile",
+      "settings": {
+        "image": {
+          "label": "Immagine"
+        },
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "text": {
+          "label": "Testo"
+        },
+        "show_list": {
+          "label": "Elenca i prodotti accanto all'immagine"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante"
+        },
+        "layout": {
+          "label": "Layout desktop",
+          "options__1": {
+            "label": "Immagine a sinistra"
+          },
+          "options__2": {
+            "label": "Immagine a destra"
+          }
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Menta"
+          }
+        }
+      },
+      "blocks": {
+        "hotspot": {
+          "name": "Punto interattivo",
+          "settings": {
+            "product": {
+              "label": "Prodotto"
+            },
+            "x": {
+              "label": "Posizione orizzontale"
+            },
+            "y": {
+              "label": "Posizione verticale"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Immagine acquistabile"
+      }
+    },
+    "stats_band": {
+      "name": "Fascia statistiche",
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        },
+        "note": {
+          "label": "Nota a piè di pagina",
+          "info": "Ad es. da dove provengono i numeri."
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Verde petrolio"
+          },
+          "options__2": {
+            "label": "Albicocca"
+          },
+          "options__3": {
+            "label": "Menta"
+          },
+          "options__4": {
+            "label": "Avena"
+          }
+        }
+      },
+      "blocks": {
+        "stat": {
+          "name": "Statistica",
+          "settings": {
+            "value": {
+              "label": "Numero",
+              "info": "Le cifre aumentano; il testo come «k+», «%» o «★» resta invariato."
+            },
+            "label": {
+              "label": "Etichetta"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Fascia statistiche"
+      }
+    },
+    "steps": {
+      "name": "Come funziona",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "button_label": {
+          "label": "Testo del pulsante"
+        },
+        "button_link": {
+          "label": "Link del pulsante"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Menta"
+          },
+          "options__3": {
+            "label": "Avena"
+          }
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Passaggio",
+          "settings": {
+            "icon": {
+              "label": "Icona",
+              "options__1": {
+                "label": "Zampa"
+              },
+              "options__2": {
+                "label": "Sorriso"
+              },
+              "options__3": {
+                "label": "Regalo"
+              },
+              "options__4": {
+                "label": "Calendario"
+              },
+              "options__5": {
+                "label": "Consegna"
+              },
+              "options__6": {
+                "label": "Ripeti"
+              },
+              "options__7": {
+                "label": "Cuore"
+              },
+              "options__8": {
+                "label": "Osso"
+              },
+              "options__9": {
+                "label": "Spunta"
+              }
+            },
+            "image": {
+              "label": "Immagine (sostituisce l'icona)"
+            },
+            "title": {
+              "label": "Titolo"
+            },
+            "text": {
+              "label": "Testo"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Come funziona"
+      }
+    },
+    "video_reviews": {
+      "name": "Recensioni video",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "autoplay_previews": {
+          "label": "Riproduci le anteprime senza audio mentre sono visibili",
+          "info": "Non viene mai riprodotto per i visitatori che preferiscono il movimento ridotto o quando le animazioni sono disattivate."
+        },
+        "show_rating": {
+          "label": "Mostra valutazione in stelle"
+        },
+        "show_product": {
+          "label": "Mostra il prodotto recensito"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Menta"
+          },
+          "options__4": {
+            "label": "Verde petrolio"
+          }
+        }
+      },
+      "blocks": {
+        "clip": {
+          "name": "Recensione video",
+          "settings": {
+            "video": {
+              "label": "Video verticale (9:16)",
+              "info": "Carica il video del creator. Usa solo video che hai il permesso di condividere."
+            },
+            "poster": {
+              "label": "Immagine di copertina (senza video)"
+            },
+            "handle": {
+              "label": "Nome utente del creator"
+            },
+            "quote": {
+              "label": "Citazione breve"
+            },
+            "rating": {
+              "label": "Stelle",
+              "info": "0 nasconde le stelle."
+            },
+            "product": {
+              "label": "Prodotto nel video"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Recensioni video"
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "eyebrow": {
+          "label": "Occhiello"
+        },
+        "heading": {
+          "label": "Titolo"
+        },
+        "video": {
+          "label": "Video ospitato su Shopify"
+        },
+        "video_url": {
+          "label": "Oppure link YouTube / Vimeo"
+        },
+        "cover": {
+          "label": "Immagine di copertina"
+        },
+        "alt": {
+          "label": "Descrizione del video",
+          "info": "Letto dagli screen reader."
+        },
+        "ambient": {
+          "label": "Riproduci il video ospitato in loop silenzioso sullo sfondo",
+          "info": "Senza audio né controlli; rispetta la preferenza per la riduzione del movimento."
+        },
+        "ratio": {
+          "label": "Forma",
+          "options__1": {
+            "label": "16:9"
+          },
+          "options__2": {
+            "label": "21:9"
+          },
+          "options__3": {
+            "label": "Quadrato"
+          }
+        },
+        "full_width": {
+          "label": "Larghezza intera"
+        },
+        "caption": {
+          "label": "Didascalia scritta a mano"
+        },
+        "tone": {
+          "label": "Sfondo",
+          "options__1": {
+            "label": "Crema"
+          },
+          "options__2": {
+            "label": "Avena"
+          },
+          "options__3": {
+            "label": "Verde petrolio"
+          }
+        }
+      },
+      "presets": {
+        "name": "Video"
+      }
+    },
+    "main-product": {
+      "blocks": {
+        "quantity_breaks": {
+          "name": "Sconti quantità",
+          "settings": {
+            "heading": {
+              "label": "Titolo"
+            },
+            "paragraph__2": {
+              "content": "Mostra le fasce impostate in Profit Pages → Offerte bundle → Sconti quantità. Nascosto per i prodotti senza regole."
+            }
+          }
+        },
+        "bundle": {
+          "name": "Acquistati insieme",
+          "settings": {
+            "heading": {
+              "label": "Titolo"
+            },
+            "paragraph__2": {
+              "content": "Mostra il bundle impostato in Profit Pages → Offerte bundle → Acquistati insieme. Nascosto per i prodotti senza bundle."
+            }
+          }
+        },
+        "benefit_list": {
+          "name": "Vantaggi con emoji",
+          "settings": {
+            "source": {
+              "label": "Vantaggi",
+              "options__1": {
+                "label": "Caratteristiche del prodotto, altrimenti l'elenco qui sotto"
+              },
+              "options__2": {
+                "label": "Sempre l'elenco qui sotto"
+              }
+            },
+            "items": {
+              "label": "Elenco",
+              "info": "Una per riga. Inizia la riga con un'emoji per usarla come indicatore."
+            },
+            "marker": {
+              "label": "Indicatore",
+              "options__1": {
+                "label": "Emoji all'inizio della riga"
+              },
+              "options__2": {
+                "label": "Spunta"
+              },
+              "options__3": {
+                "label": "Punto"
+              }
+            }
+          }
+        },
+        "urgency": {
+          "name": "Testo di urgenza",
+          "settings": {
+            "paragraph__1": {
+              "content": "Solo urgenza reale: un conto alla rovescia fino all'orario limite per le spedizioni giornaliere oppure una tua frase veritiera. Non inventare scorte o conteggi di visitatori."
+            },
+            "mode": {
+              "label": "Mostra",
+              "options__1": {
+                "label": "Conto alla rovescia fino all'orario limite per le spedizioni"
+              },
+              "options__2": {
+                "label": "La mia frase"
+              }
+            },
+            "cutoff_hour": {
+              "label": "Orario limite per le spedizioni (ora del negozio)"
+            },
+            "weekdays_only": {
+              "label": "Spedisci solo nei giorni feriali"
+            },
+            "before_text": {
+              "label": "Prima dell'orario limite",
+              "info": "[time] diventa il conto alla rovescia."
+            },
+            "after_text": {
+              "label": "Dopo l'orario limite"
+            },
+            "text": {
+              "label": "La mia frase"
+            },
+            "icon": {
+              "label": "Icona",
+              "options__1": {
+                "label": "Orologio"
+              },
+              "options__2": {
+                "label": "Consegna"
+              },
+              "options__3": {
+                "label": "Scatola"
+              },
+              "options__4": {
+                "label": "Fulmine"
+              },
+              "options__5": {
+                "label": "Regalo"
+              },
+              "options__6": {
+                "label": "Scintilla"
+              }
+            }
+          }
+        },
+        "discount_code": {
+          "name": "Sconto cliccabile",
+          "settings": {
+            "paragraph__1": {
+              "content": "Crea prima il codice nell'admin Shopify › Sconti. Toccando il pulsante, il codice viene copiato e applicato al checkout."
+            },
+            "code": {
+              "label": "Codice sconto"
+            },
+            "title": {
+              "label": "Titolo"
+            },
+            "text": {
+              "label": "Linea"
+            },
+            "button_label": {
+              "label": "Testo del pulsante"
+            },
+            "applied_label": {
+              "label": "Etichetta applicato"
+            }
+          }
+        },
+        "checkpoints": {
+          "name": "Fasi della spedizione",
+          "settings": {
+            "paragraph__1": {
+              "content": "Le date si calcolano da oggi, in base al fuso orario del tuo negozio. Imposta i tempi effettivi di spedizione e consegna."
+            },
+            "ship_days": {
+              "label": "Giorni prima della spedizione"
+            },
+            "min_days": {
+              "label": "Consegnato dopo almeno (giorni)"
+            },
+            "max_days": {
+              "label": "Consegnato dopo al massimo (giorni)"
+            },
+            "skip_weekends": {
+              "label": "Conta solo i giorni lavorativi"
+            },
+            "ordered_label": {
+              "label": "Prima fase"
+            },
+            "shipped_label": {
+              "label": "Seconda fase"
+            },
+            "delivered_label": {
+              "label": "Terza fase"
+            }
+          }
+        },
+        "quantity": {
+          "name": "Selettore quantità",
+          "settings": {
+            "paragraph__1": {
+              "content": "Quando usi questo blocco, la quantità nei pulsanti di acquisto viene nascosta automaticamente."
+            },
+            "label": {
+              "label": "Etichetta"
+            }
+          }
+        }
+      }
+    }
+  },
+  "settings_schema": {
+    "brand": {
+      "name": "Brand",
+      "settings": {
+        "logo": {
+          "label": "Logo",
+          "info": "Lascia vuoto per mostrare il nome del negozio con il logo testuale Fraunces."
+        },
+        "logo_width": {
+          "label": "Larghezza del logo"
+        },
+        "logo_inverse": {
+          "label": "Logo su sfondi verde petrolio",
+          "info": "Usato nel footer e in altri pannelli verde petrolio."
+        },
+        "favicon": {
+          "label": "Favicon",
+          "info": "PNG da 32 × 32 px."
+        }
+      }
+    },
+    "colors": {
+      "name": "Colori",
+      "settings": {
+        "paragraph__1": {
+          "content": "Wildwag usa sette colori del brand. Le sezioni scelgono un tono di sfondo (crema, avena, menta, albicocca o verde petrolio) e il colore del testo si adatta automaticamente. Evita il nero e il bianco puri."
+        },
+        "color_cream": {
+          "label": "Crema — sfondo della pagina"
+        },
+        "color_oat": {
+          "label": "Avena — sezioni alternate"
+        },
+        "color_teal": {
+          "label": "Verde petrolio — primario, titoli, header e footer"
+        },
+        "color_apricot": {
+          "label": "Albicocca — accenti e badge"
+        },
+        "color_coral": {
+          "label": "Corallo — solo inviti all'azione principali"
+        },
+        "coral_text": {
+          "label": "Testo sui pulsanti corallo",
+          "info": "Il testo crema sul corallo predefinito ha un contrasto di 2,7:1, inferiore al minimo di accessibilità di 4,5:1. L'inchiostro ha un contrasto di 5,2:1.",
+          "options__1": {
+            "label": "Inchiostro (contrasto conforme a WCAG AA)"
+          },
+          "options__2": {
+            "label": "Crema (stile Canva, contrasto basso)"
+          }
+        },
+        "color_mint": {
+          "label": "Menta — card morbide e tinte"
+        },
+        "color_ink": {
+          "label": "Inchiostro — testo principale"
+        },
+        "header__2": {
+          "content": "Dettagli"
+        },
+        "color_stars": {
+          "label": "Stelle delle valutazioni",
+          "info": "Un'albicocca più intensa mantiene il contrasto delle stelle a 3:1 sul crema."
+        },
+        "color_sale": {
+          "label": "Sfondo dell'etichetta sconto %"
+        }
+      }
+    },
+    "typography": {
+      "name": "Tipografia",
+      "settings": {
+        "font_source": {
+          "label": "Font",
+          "info": "I font di Wildwag sono Fraunces, DM Sans e Caveat, ospitati localmente in formato WOFF2 con font-display: swap. Scegli la libreria di font di Shopify per usare i selettori qui sotto.",
+          "options__1": {
+            "label": "Font Wildwag (ospitati localmente)"
+          },
+          "options__2": {
+            "label": "Libreria di font Shopify"
+          }
+        },
+        "font_heading": {
+          "label": "Font dei titoli"
+        },
+        "font_body": {
+          "label": "Font per testo e interfaccia"
+        },
+        "font_accent": {
+          "label": "Font decorativo (scritto a mano)"
+        },
+        "heading_scale": {
+          "label": "Dimensione dei titoli"
+        },
+        "body_scale": {
+          "label": "Dimensione del testo"
+        }
+      }
+    },
+    "layout": {
+      "name": "Layout",
+      "settings": {
+        "page_width": {
+          "label": "Larghezza dei contenuti",
+          "info": "A 1440 px di larghezza, mantiene i margini laterali di 120 px del design."
+        },
+        "section_space_desktop": {
+          "label": "Spaziatura delle sezioni (desktop)"
+        },
+        "section_space_mobile": {
+          "label": "Spaziatura delle sezioni (dispositivi mobili)"
+        }
+      }
+    },
+    "shapes_shadows": {
+      "name": "Forme e ombre",
+      "settings": {
+        "radius_card": {
+          "label": "Raggio degli angoli delle schede"
+        },
+        "radius_panel": {
+          "label": "Raggio del pannello grande"
+        },
+        "radius_button": {
+          "label": "Raggio degli angoli dei pulsanti",
+          "info": "40 = forma a pillola completamente arrotondata, come nel design."
+        },
+        "radius_input": {
+          "label": "Raggio dei campi"
+        },
+        "shadow_strength": {
+          "label": "Intensità dell'ombra",
+          "info": "Ombre morbide con sfumatura verde petrolio. Wildwag non usa bordi netti."
+        },
+        "button_shadow": {
+          "label": "Ombra netta sotto i pulsanti principali"
+        }
+      }
+    },
+    "animation": {
+      "name": "Animazione",
+      "settings": {
+        "animations_enabled": {
+          "label": "Attiva le animazioni",
+          "info": "Fluttuazione, deriva, comparsa durante lo scorrimento, testo scorrevole e sollevamento al passaggio del mouse. Sempre disattivato per chi chiede al proprio dispositivo di ridurre il movimento."
+        },
+        "reveal_on_scroll": {
+          "label": "Fai salire e dissolvere le sezioni durante lo scorrimento"
+        },
+        "hover_lift": {
+          "label": "Solleva le card al passaggio del mouse"
+        }
+      }
+    },
+    "product_cards": {
+      "name": "Schede prodotto",
+      "settings": {
+        "card_ratio": {
+          "label": "Proporzioni immagine",
+          "options__1": {
+            "label": "Quadrato"
+          },
+          "options__2": {
+            "label": "Verticale 4:5"
+          },
+          "options__3": {
+            "label": "Orizzontale 6:5"
+          }
+        },
+        "card_show_secondary": {
+          "label": "Mostra la seconda immagine al passaggio del mouse"
+        },
+        "card_show_vendor": {
+          "label": "Mostra venditore"
+        },
+        "card_show_rating": {
+          "label": "Mostra valutazione in stelle",
+          "info": "Legge il metafield reviews.rating compilato dalle app di recensioni. Senza dati, non viene mostrato nulla."
+        },
+        "card_show_badges": {
+          "label": "Mostra badge"
+        },
+        "low_stock_threshold": {
+          "label": "Badge scorte limitate sotto",
+          "info": "Si applica quando Shopify traccia l'inventario. Il metafield custom.low_stock (true/false) ha la precedenza."
+        },
+        "card_show_quick_add": {
+          "label": "Mostra aggiunta rapida"
+        }
+      }
+    },
+    "cart": {
+      "name": "Carrello",
+      "settings": {
+        "cart_type": {
+          "label": "Tipo di carrello",
+          "options__1": {
+            "label": "Drawer"
+          },
+          "options__2": {
+            "label": "Pagina"
+          }
+        },
+        "free_shipping_threshold": {
+          "label": "Soglia per la spedizione gratuita",
+          "info": "Nella valuta del tuo negozio. 0 nasconde la barra di avanzamento."
+        },
+        "cart_upsell": {
+          "label": "Mostra prodotti upsell nel drawer",
+          "info": "Usa i suggerimenti di prodotto di Shopify per il primo articolo nel carrello."
+        },
+        "cart_upsell_products": {
+          "label": "Oppure scegli i prodotti upsell"
+        },
+        "cart_note": {
+          "label": "Attiva le note sull'ordine"
+        },
+        "cart_reassurance": {
+          "label": "Messaggio rassicurante"
+        }
+      }
+    },
+    "search": {
+      "name": "Cerca",
+      "settings": {
+        "predictive_search": {
+          "label": "Suggerimenti di ricerca durante la digitazione"
+        }
+      }
+    },
+    "social_media": {
+      "name": "Social media",
+      "settings": {
+        "social_instagram": {
+          "label": "Instagram",
+          "placeholder": "https://instagram.com/"
+        },
+        "social_tiktok": {
+          "label": "TikTok",
+          "placeholder": "https://tiktok.com/@"
+        },
+        "social_pinterest": {
+          "label": "Pinterest",
+          "placeholder": "https://pinterest.com/"
+        },
+        "social_facebook": {
+          "label": "Facebook",
+          "placeholder": "https://facebook.com/"
+        },
+        "social_youtube": {
+          "label": "YouTube",
+          "placeholder": "https://youtube.com/"
+        }
+      }
+    },
+    "group_8": {
+      "settings": {
+        "card_ratio": {
+          "options__1": {
+            "label": "Adatta all'immagine"
+          }
+        },
+        "card_image_fit": {
+          "label": "Adattamento immagine scheda",
+          "options__1": {
+            "label": "Mostra immagine intera"
+          },
+          "options__2": {
+            "label": "Riempi cornice (ritaglia)"
+          }
+        },
+        "product_image_fit": {
+          "label": "Adattamento immagine galleria prodotto",
+          "options__1": {
+            "label": "Mostra immagine intera"
+          },
+          "options__2": {
+            "label": "Riempi cornice (ritaglia)"
+          },
+          "options__3": {
+            "label": "Adatta all'immagine"
+          }
+        }
+      }
+    }
+  }
+}

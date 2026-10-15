@@ -1,0 +1,423 @@
+{
+  "general": {
+    "meta": {
+      "tagged_with": "Taggad med \"{{ tags }}\"",
+      "page": "Sida {{ page }}"
+    },
+    "errors": {
+      "generic": "Något gick fel – försök igen."
+    },
+    "home": "Hem",
+    "shop_all": "Handla allt",
+    "view_all": "Visa alla",
+    "close": "Stäng",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "search": "Sök",
+    "account": "Konto",
+    "cart": "Varukorg",
+    "menu": "Meny",
+    "update": "Uppdatera",
+    "opens_new_window": "Öppnas i ett nytt fönster",
+    "page": "Sida {{ page }}",
+    "image_placeholder": "Platshållare för bild",
+    "product_details": "Produktinformation"
+  },
+  "accessibility": {
+    "skip_to_content": "Hoppa till innehållet",
+    "loading": "Laddar",
+    "breadcrumbs": "Brödsmulor",
+    "pagination": "Sidnumrering",
+    "primary_navigation": "Huvudnavigering",
+    "mobile_navigation": "Mobilmeny",
+    "cart_count": {
+      "one": "{{ count }} vara i varukorgen",
+      "other": "{{ count }} varor i varukorgen"
+    },
+    "rating": "Betyg {{ rating }} av {{ max }}",
+    "slide": "Bild {{ index }} av {{ count }}"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Lägg i varukorgen",
+      "added": "Tillagd!",
+      "sold_out": "Slutsåld",
+      "unavailable": "Inte tillgänglig",
+      "quick_add": "Snabbtillägg",
+      "quick_add_title": "Lägg till {{ title }} snabbt",
+      "choose_options": "Välj alternativ",
+      "save_percent": "Spara {{ percent }} %",
+      "regular_price": "Ordinarie pris",
+      "sale_price": "Reapris",
+      "from_price": "Från {{ price }}",
+      "quantity": "Antal",
+      "quantity_decrease": "Minska antalet för {{ product }}",
+      "quantity_increase": "Öka antalet för {{ product }}",
+      "reviews_count": {
+        "one": "{{ count }} recension",
+        "other": "{{ count }} recensioner"
+      },
+      "placeholder_title": "Din produkt",
+      "view_details": "Visa alla detaljer",
+      "low_stock": "Få kvar i lager: {{ count }} st",
+      "taxes_included": "Skatter ingår.",
+      "taxes_at_checkout": "Skatter beräknas i kassan.",
+      "shipping_policy": "Leveransinformation",
+      "arrives": "Levereras {{ start }} – {{ end }}"
+    },
+    "badges": {
+      "bestseller": "Bästsäljare",
+      "sale": "Rea",
+      "low_stock": "Få kvar i lager",
+      "new": "Ny",
+      "sold_out": "Slutsåld"
+    },
+    "gallery": {
+      "label": "Produktbilder",
+      "thumbnails": "Miniatyrbilder av produkten",
+      "show": "Visa bild {{ index }} av {{ count }}",
+      "zoom": "Zooma bild",
+      "view_3d": "360°-vy"
+    },
+    "subscription": {
+      "one_time": "Engångsköp",
+      "save": "Prenumerera och spara {{ percent }}%",
+      "frequency": "Leverera var"
+    },
+    "reviews": {
+      "based_on": {
+        "one": "Baserat på {{ count }} recension",
+        "other": "Baserat på {{ count }} recensioner"
+      },
+      "setup_hint": "Lägg till blocket från din recensionsapp i det här avsnittet (Judge.me, Okendo, Loox, Yotpo eller Shopify Product Reviews). Kunderna ser inget förrän det finns recensioner."
+    }
+  },
+  "newsletter": {
+    "label": "E-postadress",
+    "placeholder": "Din e-postadress",
+    "button": "Gå med i gänget",
+    "success": "Du är med i gänget – din välkomstgåva är på väg!"
+  },
+  "sections": {
+    "style_guide": {
+      "eyebrow": "Stilguide · överlämning till utvecklare",
+      "tagline": "vardagsäventyr, gladare svansar",
+      "colors": "Färgtokens",
+      "type": "Typografisk skala",
+      "h1_sample": "Godis, leksaker och skötsel som får svansen att vifta.",
+      "h2_sample": "Stor glädje. Små ritualer.",
+      "h3_sample": "En femminuters nystart för den härliga promenaden",
+      "body_sample": "Genomtänkta vardagsfavoriter för husdjuren som gör vanliga dagar till små äventyr.",
+      "accent_sample": "hundar älskar de här",
+      "eyebrow_sample": "För alla sorters svansviftningar",
+      "buttons": "Knappar",
+      "primary": "Primär CTA",
+      "disabled": "Inaktiverad",
+      "ghost": "Sekundär knapp utan bakgrund",
+      "teal": "Turkos verktygsknapp",
+      "cream": "Gräddvit på turkos",
+      "controls": "Piller, inmatningsfält, märken, pris och betyg",
+      "pills": "Storleksalternativ",
+      "surfaces": "Kort och dragspel",
+      "card": "Kort med 24 px hörnradie",
+      "card_note": "Bara mjuk skugga – inga skarpa ramar.",
+      "accordion": "Dragspel · tryck för att öppna",
+      "accordion_body": "Inbyggt details-element med mjuk höjdanimering där det stöds."
+    },
+    "announcement": {
+      "label": "Meddelanden",
+      "previous": "Föregående meddelande",
+      "next": "Nästa meddelande"
+    },
+    "header": {
+      "view_all": "Handla alla {{ title }}"
+    },
+    "footer": {
+      "country": "Land/region",
+      "language": "Språk",
+      "payment": "Betalningsmetoder"
+    },
+    "shop_by_pet": {
+      "fallback_title": "Handla nu"
+    },
+    "reviews": {
+      "verified": "Verifierad köpare",
+      "previous": "Föregående recension",
+      "next": "Nästa recension"
+    },
+    "recently_viewed": {
+      "clear": "Rensa"
+    },
+    "video_reviews": {
+      "customer": "kund",
+      "play": "Spela upp videorecension från {{ name }}",
+      "shop": "Shoppa {{ title }}"
+    },
+    "video": {
+      "play": "Spela upp video: {{ title }}"
+    },
+    "shoppable": {
+      "spot": "Produkt {{ index }}",
+      "pick": "Välj en produkt för den här platsen"
+    },
+    "countdown": {
+      "days": "Dagar",
+      "hours": "Timmar",
+      "minutes": "Min",
+      "seconds": "Sek"
+    },
+    "steps": {
+      "step": "Steg {{ index }}"
+    },
+    "featured_product": {
+      "empty": "Välj en produkt i temaredigeraren för att visa den här."
+    },
+    "logo_list": {
+      "placeholder": "Logotyp"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Konto",
+      "hello": "Hej {{ name }}!",
+      "logout": "Logga ut",
+      "back": "Tillbaka till ditt konto"
+    },
+    "login": {
+      "title": "Logga in",
+      "submit": "Logga in",
+      "forgot": "Glömt lösenordet?",
+      "new": "Ny här?",
+      "guest_title": "Fortsätt som gäst",
+      "guest": "Fortsätt till kassan"
+    },
+    "fields": {
+      "email": "E-post",
+      "password": "Lösenord",
+      "password_confirm": "Bekräfta lösenord",
+      "first_name": "Förnamn",
+      "last_name": "Efternamn",
+      "company": "Företag",
+      "address1": "Adress",
+      "address2": "Lägenhet, svit osv.",
+      "city": "Ort",
+      "zip": "Postnummer",
+      "country": "Land/region",
+      "province": "Län / region",
+      "phone": "Telefon"
+    },
+    "recover": {
+      "title": "Återställ ditt lösenord",
+      "text": "Vi mejlar dig en länk för att skapa ett nytt lösenord.",
+      "submit": "Skicka återställningslänk",
+      "success": "Kolla inkorgen – en återställningslänk är på väg."
+    },
+    "register": {
+      "title": "Skapa ett konto",
+      "submit": "Skapa konto",
+      "marketing": "Skicka tips om djurvård och ge mig förtur till nya produkter",
+      "have_account": "Har du redan ett konto?"
+    },
+    "orders": {
+      "title": "Beställningshistorik",
+      "order": "Beställning",
+      "date": "Datum",
+      "payment": "Betalning",
+      "fulfillment": "Fullgörande",
+      "total": "Totalt",
+      "none": "Inga ordrar ännu – ditt första äventyr väntar."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "placed_html": "Beställd {{ date }}",
+      "cancelled": "Avbeställd {{ date }}",
+      "items": "Varor",
+      "product": "Produkt",
+      "quantity": "Antal",
+      "fulfilled": "Fullgjord {{ date }}",
+      "track": "Spåra försändelse",
+      "shipping": "Frakt",
+      "billing": "Faktureringsadress",
+      "shipping_address": "Leveransadress"
+    },
+    "addresses": {
+      "title": "Dina adresser",
+      "default": "Standardadress",
+      "none": "Ingen adress sparad ännu.",
+      "view": {
+        "one": "Hantera adress ({{ count }})",
+        "other": "Hantera adresser ({{ count }})"
+      },
+      "add": "Lägg till en ny adress",
+      "edit": "Redigera",
+      "delete": "Ta bort",
+      "save": "Spara adress",
+      "make_default": "Ange som standardadress",
+      "confirm_delete": "Ta bort den här adressen?"
+    },
+    "activate": {
+      "title": "Aktivera ditt konto",
+      "text": "Välj ett lösenord för att slutföra konfigurationen av ditt konto.",
+      "submit": "Aktivera konto",
+      "decline": "Tacka nej till inbjudan"
+    },
+    "reset": {
+      "title": "Välj ett nytt lösenord",
+      "text": "Ange ett nytt lösenord för ditt konto.",
+      "submit": "Återställ lösenord"
+    }
+  },
+  "cart": {
+    "title": "Din varukorg",
+    "note": "Lägg till en kommentar till oss",
+    "checkout": "Gå till säker kassa",
+    "view_cart": "Visa varukorg",
+    "continue": "Fortsätt handla",
+    "empty": {
+      "title": "Din varukorg känner sig ensam",
+      "text": "Fyll den med godsaker, leksaker och små glädjeämnen i vardagen.",
+      "cta": "Handla bästsäljare",
+      "login_html": "Har du ett konto? <a href=\"{{ link }}\">Logga in</a> för att se din sparade varukorg."
+    },
+    "remove": "Ta bort",
+    "remove_title": "Ta bort {{ title }}",
+    "upsell": "Passar bra ihop med",
+    "items_subtotal": "Varor",
+    "discounts": "Rabatter",
+    "subtotal": "Delsumma",
+    "taxes_included": "Skatter ingår. Frakt beräknas i kassan.",
+    "taxes_at_checkout": "Skatter och frakt beräknas i kassan.",
+    "shipping": {
+      "threshold": "Fri frakt över {{ amount }}",
+      "remaining": "Du behöver handla för {{ amount }} till för att få fri frakt",
+      "unlocked": "Du har fått fri frakt!",
+      "progress": "Framsteg mot fri frakt"
+    },
+    "update": "Uppdatera varukorgen",
+    "summary": "Ordersammanfattning"
+  },
+  "search": {
+    "modal_title": "Sök",
+    "placeholder": "Sök efter godsaker, leksaker och vårdprodukter",
+    "no_results": "Inga resultat för ”{{ terms }}” – prova ett annat ord.",
+    "suggestions": "Förslag",
+    "products": "Produkter",
+    "more": "Produktserier, sidor och guider",
+    "view_all": "Se alla resultat för ”{{ terms }}”",
+    "title": "Sök",
+    "results_for": "Resultat för ”{{ terms }}”",
+    "count": {
+      "one": "{{ count }} resultat",
+      "other": "{{ count }} resultat"
+    },
+    "empty_text": "Prova ett annat ord, kontrollera stavningen eller bläddra bland våra bästsäljare.",
+    "type_article": "Skötselguide",
+    "type_page": "Sida",
+    "load_more": "Ladda fler resultat"
+  },
+  "collections": {
+    "title": "Kollektioner",
+    "count": {
+      "one": "{{ count }} genomtänkt fynd",
+      "other": "{{ count }} genomtänkta fynd"
+    },
+    "filter": "Filtrera",
+    "sort_by": "Sortera efter",
+    "remove_filter": "Ta bort filter",
+    "clear_all": "Rensa alla",
+    "apply": "Använd",
+    "show_results": {
+      "one": "Visa {{ count }} resultat",
+      "other": "Visa {{ count }} resultat"
+    },
+    "price_from": "Från",
+    "price_to": "Till",
+    "load_more": "Ladda fler svansviftare",
+    "showing": "Visar {{ shown }} av {{ total }}",
+    "empty": {
+      "title": "Inget här ännu",
+      "text": "Den här produktserien fylls fortfarande på. Snuffa runt bland allt annat så länge."
+    },
+    "empty_filtered": {
+      "title": "Inga träffar för de här filtren",
+      "text": "Prova att ta bort ett eller två filter – det finns mycket mer att vifta på svansen åt."
+    }
+  },
+  "blogs": {
+    "tags": "Filtrera efter ämne",
+    "all": "Alla",
+    "empty": "Inga inlägg ännu – kika in snart igen.",
+    "by": "av {{ author }}",
+    "reading_time": {
+      "one": "{{ count }} min läsning",
+      "other": "{{ count }} min läsning"
+    },
+    "share": "Dela",
+    "share_email": "Dela via e-post",
+    "more": "Fler inlägg",
+    "back": "Tillbaka till {{ blog }}",
+    "comments": {
+      "title": {
+        "one": "{{ count }} kommentar",
+        "other": "{{ count }} kommentarer"
+      },
+      "leave": "Skriv en kommentar",
+      "name": "Namn",
+      "email": "E-post",
+      "message": "Kommentar",
+      "post": "Publicera kommentar",
+      "moderated": "Tack! Din kommentar visas när den har godkänts.",
+      "posted": "Tack! Din kommentar är publicerad."
+    }
+  },
+  "contact": {
+    "title": "Kontaktformulär",
+    "name": "Namn",
+    "email": "E-post",
+    "phone": "Telefonnummer",
+    "message": "Meddelande",
+    "send": "Skicka meddelande",
+    "success": "Tack för att du hörde av dig – vi svarar inom en arbetsdag."
+  },
+  "password": {
+    "owner": "Butiksägare? Ange lösenordet",
+    "label": "Lösenord",
+    "enter": "Gå in",
+    "admin_html": "Är du butiksägaren? <a href=\"{{ link }}\">Logga in här</a>"
+  },
+  "gift_card": {
+    "title": "Ditt presentkort på {{ value }}",
+    "heading": "Här är ditt presentkort",
+    "initial": "Ursprungligt värde: {{ value }}",
+    "expired": "Har gått ut",
+    "disabled": "Inaktiverad",
+    "expires": "Går ut {{ date }}",
+    "code": "Presentkortskod",
+    "shop": "Börja handla",
+    "print": "Skriv ut",
+    "wallet": "Lägg till i Apple Wallet"
+  },
+  "addons": {
+    "qb_heading": "Fyll på godisburken",
+    "qb_each": "{{ price }} styck",
+    "bundle_kicker": "Bättre tillsammans",
+    "bundle_this": "Den här produkten",
+    "bundle_save": "Spara {{ amount }}",
+    "bundle_total": "Paketets totalsumma",
+    "bundle_add": "Lägg till paketet i varukorgen",
+    "choose_options_for": "Välj alternativ för {{ title }}",
+    "add_title": "Lägg till {{ title }}",
+    "reviews_more": "Fler recensioner",
+    "reward_ship_html": "Du är <strong>{{ amount }}</strong> från fri frakt.",
+    "reward_percent_html": "Du är <strong>{{ amount }}</strong> från {{ percent }} % rabatt.",
+    "reward_gift_html": "Du är <strong>{{ amount }}</strong> från en gratisgåva.",
+    "reward_all": "Du har låst upp alla belöningar.",
+    "reward_ship_short": "Fri frakt",
+    "reward_percent_short": "{{ percent }} % rabatt",
+    "reward_gift_short": "Gratisgåva",
+    "timer_default": "Din varukorg sparas i {{ time }}",
+    "upsells_heading": "Svansar viftar också åt",
+    "payment_methods": "Betalningsmetoder vi accepterar",
+    "qb_save": "Spara {{ amount }}"
+  }
+}
